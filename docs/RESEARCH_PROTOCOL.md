@@ -11532,6 +11532,18 @@ more expensive, because it produces publishable-looking nulls.
   - Step 3 spend: b1 metered $0.12 this month (both kill tests), within Cam's $0.15.
   - From now on every Modal launch in this chain goes through deploy + spawn: `scripts/modal_spawn_twin.py` (twin) and `scripts/modal_spawn_seed.py` (seeds; the same run-id guard, `modal_seeds.py`'s image and function). `modal run --detach` is retired for real runs. Stop each deployed app after its run (`modal app stop -y <name>`).
   - TWIN-K2 resumes now: same run ID, same ledger (/twin/k2, 4,757 s left), from the iteration-320 checkpoint. Item watch cap $1.39 (= $1.5 minus the ~$0.11 already on the ledger); the ledger enforces the total.
+- **RULING (entry stamped Dec 09 21:13:33 EST): Cam ~02:05Z Dec 10 accepts the restart work; two launch rules, no new spend.**
+  - ACCEPTED: the root cause reproduced (kill test 1); deploy + spawn passes (kill test 2); the old route retired; guard $27; the image unchanged; 52d53b6 on the remote; TWIN-K2 resumed from iteration 320. Test spend $0.12 of $0.15.
+  - RULE 1: the spawner EXITS right after placing the call. Watch only through the volume and `modal app logs`, never through a held client connection.
+    - Already true for the TWIN-K2 resume: `modal_spawn_twin.py` ran without `--wait` and returned. `pgrep` shows no local spawner or modal client process while TWIN-K2 runs, so its whole remaining run is clientless.
+    - Its DONE is the long-duration proof of the route; test 2's 138 s margin alone is thin.
+  - RULE 2: at each seed launch (free), report "launched" only after all three hold:
+    - the cap line within 2 min;
+    - the local spawner process has exited;
+    - the container crosses its first leg boundary (1e7) on its own.
+    Same retries (1) and ledger as the twin (`modal_seeds.py`'s run_seed: Retries(max_retries=1), ledger /seeds/s<S>/ledger.json).
+  - Unchanged: stop the twin's deployed app once its life file exists; spawn seeds 11 / 12 ($6 each); seed 10 vs TWIN-K2 as information; branches, the v3 reading and the predictions as registered.
+  - TWIN-K2 progress: leg 1 (1e7) done, frontier 23.0. That is about 900 iterations in about 1,040 s since the resume. Projection: about 4,100 s of 5,128 s on the ledger at DONE.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
