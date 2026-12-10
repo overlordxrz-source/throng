@@ -1,0 +1,71 @@
+20:12:39 launched client pid 4080
+20:13:08 container start seen: === container start 01:12:54 twin cap $0.1 = 341s used 0s remaining 341s sha 52d53b6 env {'LEGSTEP': '491520', 'NLEG': '3', 'CHUNK': '3000', 'OUTTAG': 'killtest_dec10a'}
+20:14:10 client pid 4080 killed (-9)
+20:14:10 no local modal killtest process remains
+20:14:13 "used_s": 76.19714522361755 | 
+20:14:35 "used_s": 98.45335936546326 | 
+20:14:57 "used_s": 120.80910754203796 | 
+20:15:20 "used_s": 143.42801213264465 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:15:42 "used_s": 165.56355571746826 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:16:05 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:16:27 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:16:50 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:17:14 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:17:37 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:18:00 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:18:23 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:18:45 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:19:07 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:19:29 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:19:52 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:20:14 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:20:36 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:20:58 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:21:20 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:21:42 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:22:04 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:22:26 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:22:48 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:23:11 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:23:33 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:23:55 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:24:17 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:24:39 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:25:01 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:25:24 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:25:45 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:26:07 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:26:29 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:26:51 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:27:13 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:27:35 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:27:57 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:28:18 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:28:40 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:29:02 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:29:25 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:29:47 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:30:09 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:30:31 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:30:53 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:31:15 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:31:38 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:32:00 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:32:23 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:32:45 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:33:07 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:33:30 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:33:52 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:34:13 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:34:35 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:34:57 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:35:19 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:35:41 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+20:36:03 "used_s": 176.80875325202942 | TWIN 1e7 done frontier 2.0 01:15:04 
+twin/killtest_dec10a/tw.log
+twin/killtest_dec10a/tw.ckpt
+twin/killtest_dec10a/ledger.json
+twin/killtest_dec10a/tw_ckpt_1e7.ckpt
+twin/killtest_dec10a/tw_1e7.params
+twin/killtest_dec10a/run.out
+20:36:23 KT DRIVER DONE

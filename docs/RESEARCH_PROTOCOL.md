@@ -11514,6 +11514,18 @@ more expensive, because it produces publishable-looking nulls.
     - FAIL -> move the chain server-side (`modal deploy` + spawn one orchestrator function) and repeat the test.
     - My p: PASS .45 (Modal documents --detach as surviving the client, but the Nov 25 container did not).
   - IMAGE (3c): the launch log shows whether the base image (git clone + pinned pip) rebuilt. A rebuild -> the 3-iteration bitwise twin control in-container before resuming; the same image -> skip.
+- **RESULT + REGISTERED BEFORE DATA (entry stamped Dec 09 20:37:38 EST): client-kill test 1 FAILS (`modal run --detach` dies with its client); the server-side route and kill test 2.** Files `docs/data/modal_b1/killtest/` (times there are copied from those logs).
+  - Test 1 (app ap-MJ9PvDe6h0SWYA1cDmruNj): launched like the real runs.
+    - The client was kill -9'd 60 s after the container's start line; the ledger read 76 s at the kill.
+    - The container finished leg 1 ("TWIN 1e7 done"), then died with its ledger at 177 s, about 100 s after the kill. `run.out` has NO "container exit" line, so it was killed from outside.
+    - Modal's record: state stopped, stopped_at 2 min 48 s after the kill. Our guard and the item watch did not act (est $0.07 < the $0.125 stop).
+    - Prediction PASS .45: MISS (it failed).
+  - So Nov 25's root cause is the client's death, now shown directly and not only by elimination: the same lag, the same missing exit line. Modal's warning printed at every launch says detached mode keeps only "the last triggered Modal function" alive, and that did not hold here.
+  - IMAGE (3c): the kill-test launch rebuilt only the env and copy layers; the base (git clone 52d53b6 + pinned pip) came from cache, as on Nov 25. Same image, so no bitwise rerun.
+  - ROUTE 2, Cam's fallback (`scripts/modal_spawn_twin.py`): it imports `modal_twin.py` (the same image and function; legs, retry, ledger, server timeout and life eval all run in the container), DEPLOYS the app and SPAWNS one call. The run-id guard is unchanged (it refuses before deploying).
+  - Kill test 2, cap $0.07 (server timeout 239 s; step 3's $0.15 total minus test 1's ~$0.07 metered). Deploy + spawn as above, with the client blocking on the call; kill -9 it 20 s after the container's start line. 2 legs of 20 iterations + the life eval: about 215 s, i.e. about 195 s after the kill, well past test 1's death at about 100 s.
+    - PASS = TWIN_K2_DONE + `tw_k2_eval_d12.json` + a container exit 0 line.
+    - My p PASS: .85.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
