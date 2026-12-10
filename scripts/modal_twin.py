@@ -94,6 +94,20 @@ def main(run_id: str = ""):
     print(run_twin.remote({}))
 
 
+KILLTEST_ENV = dict(LEGSTEP="491520", NLEG="3", CHUNK="3000")   # 3 legs of 60 iterations (~200 s of training) + the life eval
+
+
+@app.local_entrypoint()
+def killtest(tag: str):
+    """Cam Dec 10 ~01:20Z item 3b: the CLIENT-KILL test. Launched exactly like main (one detached .remote call; legs, retry
+    and eval all run in the container), but on tiny legs under /twin/killtest_<tag>. The operator kill -9's this local
+    process ~60 s in; PASS = the container still crosses the leg boundaries, writes tw_k2_eval_d12.json and TWIN_K2_DONE."""
+    if len(SHA) != 40:
+        print("REFUSED: TW_SHA is not a full commit SHA"); return
+    print(f"killtest {tag}: cap ${CAP} (server-side timeout {CAP_S} s)", flush=True)
+    print(run_twin.remote(dict(KILLTEST_ENV, OUTTAG=f"killtest_{tag}")))
+
+
 @app.local_entrypoint()
 def smoke():
     """In-container smoke: 2 tiny legs; call 1 hard-killed 30 s after leg 1; call 2 must skip leg 1, resume leg 2 from the

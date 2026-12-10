@@ -11500,6 +11500,20 @@ more expensive, because it produces publishable-looking nulls.
   - Spend: b1 was metered $13.93 after the kill (about $0.12 for the twin). The guard now reads $0.01: the billing month has reset, so its CAP of $41 no longer counts November's $13.93. Before any further launch, the guard's cap must be set against the remaining budget, not the monthly meter.
   - Timing measured before the kill: about 1.0-1.1 s per iteration (8,192 steps each). The rest of the twin is about 3,340 iterations (about 3,700 s) plus the life eval, against 4,757 s left on the ledger. It fits, with about 1,000 s of margin.
   - Seed 10's K = 2 life eval (laptop, free) finished: life 3000.0 over 32 worlds (it lived the whole eval), no errors. Prediction (life >= 2990, p .85): HIT. The ratio vs TWIN-K2 waits for the twin.
+- **REGISTERED BEFORE DATA (entry stamped Dec 09 20:12:27 EST): Cam's restart steps (~01:20Z Dec 10), the root cause of the Nov 25 stop and the CLIENT-KILL test.**
+  - GUARD re-based: b1 CAP 27.0 = $41 - November's $13.93; the same $42 budget. Set in `~/throng-smoke/guard_run.sh`; the guard was restarted by the supervisor. Re-base again at each month reset (next Jan 1). NEW STANDING RULE (Cam): after ANY laptop restart, the first action is `modal app list` + the guard state, then report what is alive.
+  - PUSH: not blocking. The runs clone v3-k2 52d53b6, and `git ls-remote` shows refs/heads/v3-k2 = 52d53b6a66e273eefd7acff73b12bb2a2b603d25 on the remote. Local throng commits wait for M to unlock the keychain.
+  - ROOT CAUSE (3a), from the records that still exist: Modal's record of app ap-8TwP3JN4nkWe68rISrxTjG is GONE (`modal app list --limit 0` is empty; `modal app logs` says "No App ... found"), so Modal's own stop reason cannot be read. Our side:
+    - The laptop rebooted (`last reboot`: Nov 25 00:57 EST). The item watch's last poll and the guard's last heartbeat came a few minutes before that.
+    - The container's ledger (written every 10 s) stopped at 371 s after its start, i.e. it died during the reboot window, before the cron / supervisor brought the guards back.
+    - The guard and the item watch logged NO stop. The server timeout (5128 s) and the ledger cap were not reached. `run.out` has no "container exit" line, so the container was killed from outside, not by our wrapper.
+    - Inference, by elimination and NOT from Modal's record: the app was stopped because its client disappeared, a minute or two after the laptop went down. The kill test below tests this directly.
+  - CLIENT-KILL TEST (3b), cap $0.10 (server timeout 341 s): `modal_twin.py::killtest`, launched exactly like main (`nohup modal run --detach`, one `.remote` call; the legs, the retry and the eval all run in the container). 3 legs of 60 iterations + the life eval under `/twin/killtest_<tag>`. I kill -9 the local modal process 60 s after the container starts.
+    - PASS = the container crosses both leg boundaries after the kill, writes `tw_k2_eval_d12.json` and TWIN_K2_DONE.
+    - This must outlast the Nov 25 lag: there the container died within about 2.5 min of the laptop going down, and this test runs about 3.5 min after the kill.
+    - FAIL -> move the chain server-side (`modal deploy` + spawn one orchestrator function) and repeat the test.
+    - My p: PASS .45 (Modal documents --detach as surviving the client, but the Nov 25 container did not).
+  - IMAGE (3c): the launch log shows whether the base image (git clone + pinned pip) rebuilt. A rebuild -> the 3-iteration bitwise twin control in-container before resuming; the same image -> skip.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
