@@ -11526,6 +11526,12 @@ more expensive, because it produces publishable-looking nulls.
   - Kill test 2, cap $0.07 (server timeout 239 s; step 3's $0.15 total minus test 1's ~$0.07 metered). Deploy + spawn as above, with the client blocking on the call; kill -9 it 20 s after the container's start line. 2 legs of 20 iterations + the life eval: about 215 s, i.e. about 195 s after the kill, well past test 1's death at about 100 s.
     - PASS = TWIN_K2_DONE + `tw_k2_eval_d12.json` + a container exit 0 line.
     - My p PASS: .85.
+- **RESULT (entry stamped Dec 09 20:41:48 EST): client-kill test 2 PASSES on route 2 (deploy + spawn); TWIN-K2 resumes on that route.** Files `docs/data/modal_b1/killtest/kt2_*`.
+  - The spawning client was kill -9'd 20 s after the container's start line (ledger 33 s). The container then finished leg 1 and leg 2, ran the life eval (life 289 on the tiny legs), wrote `tw_k2_eval_d12.json` + TWIN_K2_DONE, and logged "container exit 0", 138 s after the kill. Test 1's container had died about 100 s after its kill.
+  - Margin: 138 s survived vs a death about 100 s after the kill on the failing route. The deployed app stayed "deployed" with a live task the whole time; the driver stopped it afterwards. Prediction PASS .85: HIT.
+  - Step 3 spend: b1 metered $0.12 this month (both kill tests), within Cam's $0.15.
+  - From now on every Modal launch in this chain goes through deploy + spawn: `scripts/modal_spawn_twin.py` (twin) and `scripts/modal_spawn_seed.py` (seeds; the same run-id guard, `modal_seeds.py`'s image and function). `modal run --detach` is retired for real runs. Stop each deployed app after its run (`modal app stop -y <name>`).
+  - TWIN-K2 resumes now: same run ID, same ledger (/twin/k2, 4,757 s left), from the iteration-320 checkpoint. Item watch cap $1.39 (= $1.5 minus the ~$0.11 already on the ledger); the ledger enforces the total.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

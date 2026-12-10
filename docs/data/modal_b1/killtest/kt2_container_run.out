@@ -1,0 +1,7 @@
+=== container start 01:38:02 twin cap $0.07 = 239s used 0s remaining 239s sha 52d53b6 env {'LEGSTEP': '163840', 'NLEG': '2', 'CHUNK': '3000', 'OUTTAG': 'killtest_dec10b'}
+TWIN-K2 start 01:38:02 legs 2 x 163840 chunk 3000 sched /mnt/runs/oracle/o0/f3s0_10e7_train.json
+TWIN 1e7 done frontier 1.0 01:39:13
+TWIN 2e7 done frontier 1.0 01:40:11
+TWIN eval life 289.1566162109375 hungry_2nd 0.0 nd 0.0 demo_bouts 7079.0 01:40:52
+TWIN_K2_DONE 01:40:52
+=== container exit 0  01:40:54

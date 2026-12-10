@@ -1,0 +1,24 @@
+20:37:51 launched client pid 9369
+20:38:14 container start seen: === container start 01:38:02 twin cap $0.07 = 239s used 0s remaining 239s sha 52d53b6 env {'LEGSTEP': '163840', 'NLEG': '2', 'CHUNK': '3000', 'OUTTAG': 'killtest_dec10b'}
+20:38:36 client pid 9369 killed (-9)
+20:38:36 no local spawn process remains
+20:38:39 "used_s": 32.95986747741699 | 
+20:39:01 "used_s": 55.46982741355896 | 
+20:39:24 "used_s": 66.97979187965393 | 
+20:39:46 "used_s": 91.23777532577515 | TWIN 1e7 done frontier 1.0 01:39:13 
+20:40:08 "used_s": 113.83844208717346 | TWIN 1e7 done frontier 1.0 01:39:13 
+20:40:31 "used_s": 136.51358699798584 | TWIN 1e7 done frontier 1.0 01:39:13 TWIN 2e7 done frontier 1.0 01:40:11 
+20:40:53 "used_s": 159.55217862129211 | TWIN 1e7 done frontier 1.0 01:39:13 TWIN 2e7 done frontier 1.0 01:40:11 
+20:41:16 "used_s": 172.34228563308716 | TWIN 1e7 done frontier 1.0 01:39:13 TWIN 2e7 done frontier 1.0 01:40:11 TWIN eval life 289.1566162109375 hungry_2nd 0.0 nd 0.0 demo_bouts 7079.0 01:40:52 TWIN_K2_DONE 01:40:52 === container exit 0  01:40:54 
+{'app_id': 'ap-UZlZr3Jh4cm2to3pbMRNKF', 'description': 'throng-twkill2', 'state': 'deployed', 'tasks': '1', 'created_at': '2026-12-09 20:37:51-05:00', 'stopped_at': None}
+twin/killtest_dec10b/run.out
+twin/killtest_dec10b/ledger.json
+twin/killtest_dec10b/tw_k2_eval_d12.json
+twin/killtest_dec10b/tw.log
+twin/killtest_dec10b/tw_train.json
+twin/killtest_dec10b/tw_ckpt_2e7.ckpt
+twin/killtest_dec10b/tw_2e7.params
+twin/killtest_dec10b/tw.ckpt
+twin/killtest_dec10b/tw_ckpt_1e7.ckpt
+twin/killtest_dec10b/tw_1e7.params
+20:41:17 KT2 DRIVER DONE (deployed app stopped)
