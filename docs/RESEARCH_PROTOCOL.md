@@ -11494,6 +11494,12 @@ more expensive, because it produces publishable-looking nulls.
   - Known before (old data): seed 10 at K = 1 lived the whole 3000-step eval (life 3000); the old undemonstrated twin lived 492.94.
   - My p: seed 10 at K = 2 lives the whole eval (life >= 2990): .85. Against TWIN-K2 (when it exists), ratio >= 1.3 with bootstrap LB > 1: .85; ratio >= 3: .55.
   - TWIN-K2 launched at the ruling entry above (app ap-8TwP3JN4nkWe68rISrxTjG); its cap line is checked in the container log on the volume.
+- **OBSERVATION (entry stamped Dec 09 20:08:08 EST): TWIN-K2 was killed about 6 minutes in by a laptop restart (Nov 25); the seeds never launched; nothing has run since.**
+  - Evidence (volume throng-runs-b1, `/twin/k2/`): the ledger shows used 371 s of 5128 s; `tw.log` ends at training iteration 325 (the CURVE at iteration 320 is frontier 10.0, 2,621,440 steps); `run.out` has the start line but no "container exit" and no leg done. The checkpoint `tw.ckpt` is written every 20 iterations, so it holds iteration 320.
+  - Cause: the laptop restarted (`guard_restarts.log`: the supervisor restarted all guards shortly afterwards). The local `modal run --detach` client and the item watch died with it, and the app is gone from `modal app list`. Detached mode did not keep the function alive through the client's death, so `--detach` alone does not protect a run against a laptop restart.
+  - Spend: b1 was metered $13.93 after the kill (about $0.12 for the twin). The guard now reads $0.01: the billing month has reset, so its CAP of $41 no longer counts November's $13.93. Before any further launch, the guard's cap must be set against the remaining budget, not the monthly meter.
+  - Timing measured before the kill: about 1.0-1.1 s per iteration (8,192 steps each). The rest of the twin is about 3,340 iterations (about 3,700 s) plus the life eval, against 4,757 s left on the ledger. It fits, with about 1,000 s of margin.
+  - Seed 10's K = 2 life eval (laptop, free) finished: life 3000.0 over 32 worlds (it lived the whole eval), no errors. Prediction (life >= 2990, p .85): HIT. The ratio vs TWIN-K2 waits for the twin.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
