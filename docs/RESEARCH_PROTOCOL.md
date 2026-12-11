@@ -11578,6 +11578,20 @@ more expensive, because it produces publishable-looking nulls.
   - Runs: S12 at 8e7 (good: .971) and at 1e8 (bad: .761), and S11 at 1e8 (passing control).
   - Prediction: the lost reach from S12 8e7 to 1e8 sits mainly (>= 60% of the loss) in later_solved_right bouts (a solved record is present and the head is right, but the young fails to reach): p .70. The failed-only share rising instead: p .25.
   - Also predicted: at S12 1e8 the diagonal reach in later_solved_right is lower than the cardinal reach (p .70).
+- **RESULT (entry stamped Dec 11 08:51:50 EST): seed 12's late reach decline is MOTOR, mostly diagonal. Both registered predictions HIT.** Files `docs/data/port_w2/v3/dx12/` (`bar_pop.py` on mem-audit trajs; K = 2 world, d12, 24k, mode 0; diag worktree 76c11ca).
+  - CONTROLS:
+    - The traj rebuild equals the eval JSON's hungry 2nd-half reach and bout count exactly on all three runs (.9803 / .8745 / .9590).
+    - The laptop's non-demonstrated reach tracks Modal's bar: S12 8e7 .9711 vs .9707; S12 1e8 .7775 vs .7607; S11 1e8 .9261 vs .9235. The gap is CPU vs GPU numerics on a different number of bouts; the picture is the same.
+  - On the verdict's population (hungry, 2nd half, d12, 24k, non-demonstrated later hearings), S12's reach drops .9711 -> .7775 (.1935). The lost reach by class (share of the drop):
+    - solved record + right head, DIAGONAL: lost .0199 -> .1561 (70%); reach .959 -> .678;
+    - solved record + right head, CARDINAL: lost .0051 -> .0536 (25%); reach .990 -> .893;
+    - failed-only records: lost .0034 -> .0083 (3%; share of bouts .4% -> .9%: K = 2 keeps the D1 state small);
+    - solved record + wrong head: 2%.
+  - The passing control S11 at 1e8 has the same shape, much milder: solved-right diagonal .910, cardinal .956.
+  - SCORES: the loss sits in solved-record + right-head bouts (>= 60%): 95%, HIT (p .70). At S12 1e8 the diagonal reach is lower than the cardinal reach: .678 vs .893, HIT (p .70).
+  - READING: S12 at 1e8 hears the word and holds the solved record, but its 4-way motor policy loses diagonal (and partly cardinal) approaches late in training. This is not a listening failure.
+  - LINK (no action): the parked 8-way gate (Nov 23) found that diagonals gain +.01 to +.03 with 8-way moves while cardinals lose .07 to .10. It stays parked; Cam's call.
+  - Nothing bought; the branch is unchanged (seed 13 decides).
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
