@@ -1,0 +1,58 @@
+=== container start 02:47:43 seed 11 cap $6.0 = 20512s used 0s remaining 20512s env {'XT_EXTRA': '--offset-proj --demo-hearings 2', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/twin/k2/tw_k2_eval_d12.json'}
+J1L S11 start 02:47:43
+J1L S11 1e7 frontier 11.0 03:13:11
+  later_right  reach by sector 0.88 0.88 0.91 0.91 0.94 0.88 0.92 0.93  n [140, 142, 153, 152, 122, 146, 110, 135]
+  later_right  reach by sector 0.91 0.83 0.90 0.76 0.88 0.73 0.90 0.83  n [183, 161, 172, 183, 177, 140, 149, 174]
+  later_right  reach by sector 0.61 0.33 0.58 0.31 0.58 0.43 0.58 0.46  n [51, 46, 50, 45, 45, 47, 50, 28]
+J1L S11 1e7 WATCH head_later {"s11_1e7_traj_d3_m0.npz": {"acc": 0.979, "n": 1124}, "s11_1e7_traj_d12_m0.npz": {"acc": 0.996, "n": 1345}, "s11_1e7_traj_d21_m0.npz": {"acc": 0.931, "n": 390}} cut this-leg 0.458 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 2e7 frontier 24.0 03:35:10
+  later_right  reach by sector 0.82 0.79 0.82 0.77 0.83 0.78 0.82 0.77  n [159, 168, 152, 166, 153, 156, 159, 142]
+  later_right  reach by sector 0.88 0.74 0.82 0.74 0.92 0.70 0.94 0.71  n [147, 133, 123, 142, 123, 168, 116, 167]
+  later_right  reach by sector 0.79 0.41 0.88 0.44 0.79 0.45 0.83 0.51  n [99, 85, 84, 59, 117, 77, 96, 83]
+J1L S11 2e7 WATCH head_later {"s11_2e7_traj_d3_m0.npz": {"acc": 0.955, "n": 1314}, "s11_2e7_traj_d12_m0.npz": {"acc": 0.988, "n": 1133}, "s11_2e7_traj_d21_m0.npz": {"acc": 0.982, "n": 720}} cut this-leg 0.544 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 3e7 frontier 24.0 04:01:20
+  later_right  reach by sector 0.91 0.88 0.87 0.81 0.84 0.77 0.82 0.85  n [241, 214, 230, 219, 228, 198, 193, 226]
+  later_right  reach by sector 0.94 0.89 0.91 0.88 0.94 0.89 0.90 0.89  n [161, 167, 111, 154, 161, 164, 144, 149]
+  later_right  reach by sector 0.81 0.78 0.87 0.72 0.85 0.69 0.86 0.84  n [79, 88, 83, 68, 86, 65, 107, 92]
+J1L S11 3e7 WATCH head_later {"s11_3e7_traj_d3_m0.npz": {"acc": 0.925, "n": 1890}, "s11_3e7_traj_d12_m0.npz": {"acc": 0.993, "n": 1219}, "s11_3e7_traj_d21_m0.npz": {"acc": 0.999, "n": 669}} cut this-leg 0.400 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 3e7 head later d=3 0.9307931661605835
+J1L S11 4e7 frontier 24.0 04:28:06
+  later_right  reach by sector 0.94 0.80 0.93 0.75 0.94 0.79 0.95 0.78  n [281, 269, 276, 268, 286, 287, 260, 297]
+  later_right  reach by sector 0.93 0.88 0.95 0.86 0.90 0.85 0.94 0.85  n [222, 176, 214, 214, 201, 170, 173, 204]
+  later_right  reach by sector 0.86 0.57 0.88 0.55 0.82 0.56 0.86 0.73  n [83, 82, 82, 69, 89, 80, 84, 66]
+J1L S11 4e7 WATCH head_later {"s11_4e7_traj_d3_m0.npz": {"acc": 0.991, "n": 2244}, "s11_4e7_traj_d12_m0.npz": {"acc": 1.0, "n": 1574}, "s11_4e7_traj_d21_m0.npz": {"acc": 0.995, "n": 639}} cut this-leg 0.422 (n_it 1220; chunk restarts replay <= 20 its)
+J1L S11 5e7 frontier 24.0 04:54:35
+  later_right  reach by sector 0.91 0.86 0.90 0.86 0.91 0.90 0.90 0.91  n [261, 272, 260, 236, 302, 270, 248, 315]
+  later_right  reach by sector 0.96 0.92 0.93 0.94 0.94 0.92 0.91 0.90  n [182, 163, 149, 195, 176, 171, 165, 187]
+  later_right  reach by sector 0.81 0.73 0.86 0.69 0.83 0.71 0.72 0.69  n [62, 90, 73, 59, 103, 93, 81, 84]
+J1L S11 5e7 WATCH head_later {"s11_5e7_traj_d3_m0.npz": {"acc": 0.974, "n": 2222}, "s11_5e7_traj_d12_m0.npz": {"acc": 0.999, "n": 1389}, "s11_5e7_traj_d21_m0.npz": {"acc": 0.994, "n": 649}} cut this-leg 0.358 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 6e7 frontier 24.0 05:20:27
+  later_right  reach by sector 0.94 0.69 0.94 0.69 0.95 0.71 0.96 0.76  n [287, 321, 342, 324, 334, 357, 329, 282]
+  later_right  reach by sector 0.93 0.80 0.94 0.87 0.94 0.79 0.93 0.81  n [216, 166, 195, 183, 201, 211, 155, 198]
+  later_right  reach by sector 0.76 0.59 0.84 0.61 0.83 0.65 0.88 0.56  n [89, 87, 81, 70, 83, 68, 69, 52]
+J1L S11 6e7 WATCH head_later {"s11_6e7_traj_d3_m0.npz": {"acc": 0.997, "n": 2584}, "s11_6e7_traj_d12_m0.npz": {"acc": 0.999, "n": 1527}, "s11_6e7_traj_d21_m0.npz": {"acc": 0.997, "n": 602}} cut this-leg 0.389 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 7e7 frontier 24.0 05:49:03
+  later_right  reach by sector 0.77 0.86 0.76 0.81 0.76 0.81 0.75 0.85  n [361, 316, 377, 369, 340, 312, 343, 344]
+  later_right  reach by sector 0.95 0.87 0.96 0.89 0.96 0.91 0.92 0.87  n [186, 154, 139, 184, 184, 170, 208, 194]
+  later_right  reach by sector 0.70 0.60 0.80 0.69 0.79 0.68 0.87 0.62  n [71, 68, 64, 62, 77, 74, 61, 60]
+J1L S11 7e7 WATCH head_later {"s11_7e7_traj_d3_m0.npz": {"acc": 0.984, "n": 2807}, "s11_7e7_traj_d12_m0.npz": {"acc": 0.999, "n": 1421}, "s11_7e7_traj_d21_m0.npz": {"acc": 0.993, "n": 541}} cut this-leg 0.289 (n_it 1220; chunk restarts replay <= 20 its)
+J1L S11 8e7 frontier 24.0 06:16:35
+  later_right  reach by sector 0.90 0.64 0.87 0.54 0.85 0.61 0.88 0.60  n [153, 145, 170, 164, 167, 153, 144, 159]
+  later_right  reach by sector 0.89 0.62 0.92 0.66 0.90 0.66 0.83 0.73  n [142, 96, 101, 127, 132, 145, 107, 142]
+  later_right  reach by sector 0.78 0.59 0.81 0.64 0.70 0.59 0.71 0.68  n [64, 51, 47, 53, 37, 54, 42, 72]
+J1L S11 8e7 WATCH head_later {"s11_8e7_traj_d3_m0.npz": {"acc": 0.99, "n": 1268}, "s11_8e7_traj_d12_m0.npz": {"acc": 0.994, "n": 998}, "s11_8e7_traj_d21_m0.npz": {"acc": 0.991, "n": 424}} cut this-leg 0.323 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 9e7 frontier 24.0 06:44:51
+  later_right  reach by sector 0.93 0.91 0.93 0.84 0.93 0.88 0.94 0.84  n [291, 327, 281, 306, 270, 315, 255, 276]
+  later_right  reach by sector 0.88 0.87 0.92 0.86 0.93 0.89 0.92 0.84  n [130, 141, 132, 162, 164, 142, 131, 153]
+  later_right  reach by sector 0.87 0.59 0.84 0.60 0.76 0.59 0.79 0.66  n [52, 69, 74, 65, 68, 63, 66, 68]
+J1L S11 9e7 WATCH head_later {"s11_9e7_traj_d3_m0.npz": {"acc": 0.981, "n": 2366}, "s11_9e7_traj_d12_m0.npz": {"acc": 0.991, "n": 1165}, "s11_9e7_traj_d21_m0.npz": {"acc": 0.994, "n": 530}} cut this-leg 0.293 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S11 10e7 frontier 24.0 07:14:01
+  later_right  reach by sector 0.87 0.70 0.84 0.76 0.87 0.79 0.87 0.75  n [214, 228, 292, 209, 229, 235, 227, 212]
+  later_right  reach by sector 0.83 0.79 0.95 0.81 0.92 0.79 0.90 0.79  n [159, 154, 135, 166, 134, 154, 152, 135]
+  later_right  reach by sector 0.69 0.57 0.77 0.64 0.70 0.50 0.74 0.56  n [62, 63, 66, 56, 84, 66, 66, 54]
+J1L S11 10e7 WATCH head_later {"s11_10e7_traj_d3_m0.npz": {"acc": 0.972, "n": 1899}, "s11_10e7_traj_d12_m0.npz": {"acc": 0.998, "n": 1191}, "s11_10e7_traj_d21_m0.npz": {"acc": 0.989, "n": 525}} cut this-leg 0.263 (n_it 1221; chunk restarts replay <= 20 its)
+V3 S11 8e7 BAR {'true_nd': 0.905434787273407, 'shuffled_nd': 0.12006578594446182, 'wiped_nd': 0.054857898503541946, 'need': 0.8937799394130707, 'life_ratio': 1.6328125, 'life_lb': 1.5234375, 'head_later': 0.968886137008667, 'bouts_nd': {'0': 3680.0, '3': 1216.0, '4': 1513.0}, 'PASS': True} 07:22:07
+V3 S11 9e7 BAR {'true_nd': 0.9660651087760925, 'shuffled_nd': 0.13515624403953552, 'wiped_nd': 0.09137380123138428, 'need': 0.8937799394130707, 'life_ratio': 1.6328125, 'life_lb': 1.5234375, 'head_later': 0.9634146094322205, 'bouts_nd': {'0': 5098.0, '3': 1280.0, '4': 1565.0}, 'PASS': True} 07:30:13
+V3 S11 10e7 BAR {'true_nd': 0.9235074520111084, 'shuffled_nd': 0.12072893232107162, 'wiped_nd': 0.0725235864520073, 'need': 0.8937799394130707, 'life_ratio': 1.62015503875969, 'life_lb': 1.515625, 'head_later': 0.985318124294281, 'bouts_nd': {'0': 4288.0, '3': 1317.0, '4': 1696.0}, 'PASS': True} 07:38:16
+V3 S11 VERDICT {'mean_true': 0.9316691160202026, 'mean_shuffled': 0.12531698743502298, 'mean_wiped': 0.07291842872897784, 'need': 0.8937799394130707, 'c_reach': True, 'c_shuf30': True, 'c_2x': True, 'mean_life_ratio': 1.62859334625323, 'life_lbs': [1.5234375, 1.5234375, 1.515625], 'c_life': True, 'final_dead': [], 'PASS': True} 07:38:16
+=== container exit 0  07:38:18

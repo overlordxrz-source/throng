@@ -1,0 +1,10 @@
+=== container start 05:49:20 twin cap $1.5 = 5128s used 0s remaining 5128s sha 52d53b6 env {}
+TWIN-K2 start 05:49:20 legs 3 x 1e7 chunk 3000 sched /mnt/runs/oracle/o0/f3s0_10e7_train.json
+=== container start 01:41:55 twin cap $1.5 = 5128s used 371s remaining 4757s sha 52d53b6 env {}
+TWIN-K2 start 01:41:55 legs 3 x 1e7 chunk 3000 sched /mnt/runs/oracle/o0/f3s0_10e7_train.json
+TWIN 1e7 done frontier 23.0 01:59:19
+TWIN 2e7 done frontier 24.0 02:20:44
+TWIN 3e7 done frontier 24.0 02:43:20
+TWIN eval life 1837.320556640625 hungry_2nd 0.40388548374176025 nd 0.0 demo_bouts 2394.0 02:44:08
+TWIN_K2_DONE 02:44:08
+=== container exit 0  02:44:19

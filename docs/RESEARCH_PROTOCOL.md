@@ -11544,6 +11544,33 @@ more expensive, because it produces publishable-looking nulls.
     Same retries (1) and ledger as the twin (`modal_seeds.py`'s run_seed: Retries(max_retries=1), ledger /seeds/s<S>/ledger.json).
   - Unchanged: stop the twin's deployed app once its life file exists; spawn seeds 11 / 12 ($6 each); seed 10 vs TWIN-K2 as information; branches, the v3 reading and the predictions as registered.
   - TWIN-K2 progress: leg 1 (1e7) done, frontier 23.0. That is about 900 iterations in about 1,040 s since the resume. Projection: about 4,100 s of 5,128 s on the ledger at DONE.
+- **RESULT (entry stamped Dec 11 04:03:09 EST): F3-K2 chain step c: TWIN-K2 life 1837; seed 11 PASS, seed 12 FAIL (reach only) -> SPLIT -> seed 13 decides, as registered.** Files `docs/data/modal_b1/twk2/`, `docs/data/modal_b1/f3k2/` (+ full copies `~/throng-backup/modal_b1/{twk2,f3k2}/`).
+  - TWIN-K2 (resumed on deploy + spawn, no client attached for its whole last hour): 3 legs done, life eval, exit 0.
+    - Life 1837.3 (3000-step eval, K = 2 world). Its hungry 2nd-half reach (all bouts) .404, of which the non-demonstrated reach is .000: the deaf twin reaches only through the parent's led meals.
+    - Ledger about 4,100 s of 5,128. The route's long-duration proof (Cam's rule 1): PASS.
+  - Seeds 11 / 12 (deploy + spawn; spawners exited; cap lines $6.0 = 20512 s; both crossed 1e7 on their own; chain driver log `chain_driver.out`). Ledgers 17,435 s / 18,651 s of 20,512.
+  - SEED 11: PASS.
+    - Non-demonstrated d12 reach at 8e7 / 9e7 / 1e8: .905 / .966 / .924, mean .932 vs need .894.
+    - Shuffled mean .125, wiped .073. Life ratio vs TWIN-K2 1.63 (LBs 1.52 / 1.52 / 1.52).
+    - 1e8 sectors (d12, non-demonstrated) .874-.962, none < .30. Head later .969 / .963 / .985.
+  - SEED 12: FAIL on reach only.
+    - Reach .971 / .839 / .761, mean .857 < .894. Shuffled .094, wiped .042; 2x and +.30 pass. Life ratio 1.59 (LBs 1.52 / 1.44 / 1.46), pass.
+    - 1e8 sectors .532-.931 (diagonal sectors 1 / 3 / 5 / 7 lowest: .708 / .711 / .626 / .532), none < .30.
+    - Head later .981 / .985 / .973: it still HEARS the word. The loss is motor, late in training. At 1e8 the d3 right-head reach is .57-.71 in every sector (at 8e7 it was .89-.98), and the demonstrated d3 reach stays .88-.96.
+  - d3 per-sector right-head table (information, Cam): S11 8e7 .54-.90, 9e7 .84-.94, 1e8 .70-.87 (odd = diagonal sectors lower); S12 8e7 .89-.98, 9e7 .71-.97, 1e8 .57-.71.
+  - Seed 10 (1e8, K = 2 world) vs TWIN-K2, information only: life 3000 vs 1837.3, ratio 1.633, bootstrap LB 1.523. Prediction ratio >= 1.3 with LB > 1 (p .85): HIT; ratio >= 3 (p .55): MISS.
+  - SCORES (mine / Cam):
+    - TWIN-K2 life > 493: HIT (.65 / .80).
+    - Each seed PASS: 1 of 2 (.70 / .60).
+    - CONFIRMED (both): MISS (.55 / .55).
+    - Life PASS: HIT, both (.85 / .85).
+    - Later P(right) >= .97 at 1e8: HIT, both (.985 / .973) (.75 / .70).
+  - Past life premiums (5.89, 6.09) were measured against an undemonstrated twin. Against the K = 2 twin, the life premium is about 1.6.
+  - BRANCH: split -> seed 13 decides (run ID F3K2-S13-C6, cap $6.0), launched on this entry by deploy + spawn with Cam's three checks.
+    - My p seed 13 PASS, revised now before its data: .60 (was .70 per seed), because seed 12 shows a late motor decline the protocol does not guard against.
+    - FREE diagnosis of seed 12's decline (laptop, eval only) in parallel; it does not change the branch.
+  - Spend: b1 December metered $11.26 (+ November $13.93 = $25.19 of $41). Seed 13 brings it to at most about $31.2.
+  - Guard note: the b1 / r3 guards were restarted many times by the supervisor (stale heartbeats of 120-600 s while both seeds ran; the laptop probably slept). The guards themselves never failed to start, and no stop was due.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

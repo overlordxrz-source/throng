@@ -1,0 +1,15 @@
+== s11_8e7_traj_d3_m0.npz
+  dem          reach by sector 0.96 0.95 0.93 0.93 0.94 0.95 0.97 0.92  n [182, 172, 184, 175, 173, 173, 180, 165]
+  later_right  reach by sector 0.90 0.64 0.87 0.54 0.85 0.61 0.88 0.60  n [153, 145, 170, 164, 167, 153, 144, 159]
+  later_wrong  reach by sector 0.00 0.00 0.00 0.25 0.00 0.00 0.00 0.25  n [0, 0, 1, 4, 1, 0, 3, 4]
+  head (later) by previous same-sector bout: {'prev_solved': '0.997 (n1023)', 'prev_unsolved': '0.959 (n245)'}
+== s11_8e7_traj_d12_m0.npz
+  dem          reach by sector 0.89 0.87 0.93 0.88 0.94 0.86 0.91 0.88  n [174, 183, 174, 177, 178, 192, 175, 184]
+  later_right  reach by sector 0.89 0.62 0.92 0.66 0.90 0.66 0.83 0.73  n [142, 96, 101, 127, 132, 145, 107, 142]
+  later_wrong  reach by sector 0.00 0.00 0.00 0.00 0.00 0.20 0.00 0.00  n [0, 0, 1, 0, 0, 5, 0, 0]
+  head (later) by previous same-sector bout: {'prev_solved': '1.000 (n861)', 'prev_unsolved': '0.956 (n137)'}
+== s11_8e7_traj_d21_m0.npz
+  dem          reach by sector 0.85 0.77 0.85 0.70 0.82 0.76 0.86 0.75  n [136, 152, 121, 149, 146, 138, 129, 152]
+  later_right  reach by sector 0.78 0.59 0.81 0.64 0.70 0.59 0.71 0.68  n [64, 51, 47, 53, 37, 54, 42, 72]
+  later_wrong  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 1.00 0.00  n [1, 0, 0, 1, 1, 0, 1, 0]
+  head (later) by previous same-sector bout: {'prev_unsolved': '0.983 (n59)', 'prev_solved': '0.992 (n365)'}
