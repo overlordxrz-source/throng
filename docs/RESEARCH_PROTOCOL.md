@@ -11592,6 +11592,26 @@ more expensive, because it produces publishable-looking nulls.
   - READING: S12 at 1e8 hears the word and holds the solved record, but its 4-way motor policy loses diagonal (and partly cardinal) approaches late in training. This is not a listening failure.
   - LINK (no action): the parked 8-way gate (Nov 23) found that diagonals gain +.01 to +.03 with 8-way moves while cardinals lose .07 to .10. It stays parked; Cam's call.
   - Nothing bought; the branch is unchanged (seed 13 decides).
+- **RULING + REGISTERED BEFORE DATA (entry stamped Dec 11 08:59:31 EST): Cam ~14:05Z Dec 11, free checks a-d, housekeeping.**
+  - Cam ACCEPTED the S12 anatomy (motor, ~70% diagonal, read intact; K = 2 keeps failed-only records at .4-.9%) and the S13 spawn checks.
+  - 8-WAY STAYS PARKED: the decline hits both orbits (cardinal 25%), and 8-way costs cardinals.
+  - SEED 13: branches as registered, unchanged. Cam's p .60 per seed stands. Whatever the verdict, CONFIRMED is not revisited for drift. Late stability becomes a stage-2 prerequisite.
+  - FREE CHECKS (eval or logs only, laptop; reported with S13's verdict; nothing blocks on them). My p, before the data:
+    - a. Trend of nd reach on the bar population at 8e7 / 9e7 / 1e8 for S11 / S12 / S13, with solved-right diagonal and cardinal at each.
+      - Seeds that end at 1e8 below their own 8e7-9e7 peak by >= .03: at least 2 of 3, p .55 (S11 already shows .966 -> .924; S13 is not yet seen).
+    - b. S12 vs S11 PPO log, 6e7 -> 1e8: in-bout entropy, median KL, target-KL cut fraction, clipfrac.
+      - Cam p .55: a late hardening (entropy down or cut fraction up) precedes S12's decline. Mine: .45.
+    - c. S12 1e8 failed solved-right diagonal bouts, bar population (hungry at close, age >= 1500, sated excluded), via diag_motor.py's measures (a wrapper restricted to that population; the npz has no head-prob field, so p-saturation is skipped).
+      - Stall (seed-10 type: high stay / away share, ends far along-track) vs drift / overshoot (seed-9 type: cross-track error, axis imbalance). My p stall .55.
+    - d. Status: `--lr-anneal` EXISTS in v3-k2 52d53b6 (rl2 and port_w2, w2/lr_anneal.py; commit 78e50bf: lr -> 3e-5 linear over 5e7 from max(5e7, t24 at frontier 24), applied through the target-KL update). The Nov 17 checks found that the x1.0 scale broke bitwise identity; it was fixed by keeping the original update for the flag-off path. I re-run the flag-off identity check on 52d53b6 now (no runs on Modal).
+  - HOUSEKEEPING:
+    - The local S13 driver died at the Claude desktop app's update relaunch (main.log: quit cleanup at 06:34:49 EST, "stealth-relaunch"). The quit kills processes started from the app's shells, as on Nov 21; the driver's last log was 06:25.
+      - The guard supervisor (started by cron) survived.
+      - The S13 finish-watch is now in the cron keep-alive's active_run slot, so a quit cannot strand it.
+    - Load: the laptop's load average is about 48 from processes outside THRONG: three Autodesk / FlexNet licensing services under Wine (about 325% CPU for 28-31 h), another project's evals, Roblox.
+      - Under that load one guard tick took more than 120 s, so the supervisor killed every guard mid-tick (dozens of stale-heartbeat restarts; the b1 guard logged no heartbeat after 08:51).
+      - Fix: the supervisor's stale limit is 120 -> 420 s (`~/throng-smoke/guard_supervise.sh`, backup .bak_dec11). This makes the guard able to finish ticks; a hung guard is now caught within 7 min instead of 2.
+      - S13's own spend stays bounded by its server-side timeout and ledger ($6.0).
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
