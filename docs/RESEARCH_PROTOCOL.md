@@ -11612,6 +11612,33 @@ more expensive, because it produces publishable-looking nulls.
       - Under that load one guard tick took more than 120 s, so the supervisor killed every guard mid-tick (dozens of stale-heartbeat restarts; the b1 guard logged no heartbeat after 08:51).
       - Fix: the supervisor's stale limit is 120 -> 420 s (`~/throng-smoke/guard_supervise.sh`, backup .bak_dec11). This makes the guard able to finish ticks; a hung guard is now caught within 7 min instead of 2.
       - S13's own spend stays bounded by its server-side timeout and ledger ($6.0).
+- **RESULT (entry stamped Dec 11 09:17:58 EST): SEED 13 PASS -> 2 of 3 -> F3-K2 CONFIRMED = STAGE 1 DONE (as registered; not revisited for drift, Cam). Free checks a-d.** Files `docs/data/modal_b1/f3k2/s13_*`, `v3_s13_*`; `docs/data/port_w2/v3/dx12/`.
+  - SEED 13 (F3K2-S13-C6; deploy + spawn; Cam's 3 launch checks passed; ledger 18,795 s of 20,512):
+    - nd d12 24k reach .981 / .984 / .985, mean .984 vs need .894. Shuffled .122, wiped .044.
+    - Life 1.63 vs TWIN-K2 (LBs 1.52 / 1.52 / 1.51). 1e8 sectors .979-.993. Head later .979 / .984 / .976.
+    - PASS. Prediction PASS .60 (mine, revised) / .60 (Cam): HIT.
+  - CHAIN: seeds 11 PASS, 12 FAIL (reach only), 13 PASS -> CONFIRMED. CONFIRMED predictions (.55 / .55) were for "both 11 and 12 pass": MISS. The registered branch (split -> seed 13 decides) gives CONFIRMED.
+  - a. TREND (Modal's own 24k evals, nd by orbit, bout-weighted; `trend_orbit.json`). nd at 8e7 / 9e7 / 1e8 (cardinal | diagonal):
+    - S11 .905 / .966 / .924 (card .987 / .987 / .950 | diag .822 / .946 / .896);
+    - S12 .971 / .839 / .761 (card .990 / .986 / .872 | diag .951 / .682 / .644);
+    - S13 .981 / .984 / .985 (card .985 / .992 / .990 | diag .978 / .976 / .981).
+    - Answer: NOT all three drift. S12 is a strong late collapse (diagonal first at 9e7, cardinal at 1e8). S11 shows a smaller diagonal swing (up then down). S13 is flat and stable.
+    - Prediction ">= 2 of 3 end >= .03 below their own 8e7-9e7 peak" (S11 -.043, S12 -.21, S13 none): HIT (p .55).
+  - b. PPO LOGS (`ppo_legs.txt`; rl2 logs record the target-KL cut, KL at the cut and dparam ONLY; entropy, median KL over minibatches and clipfrac are not logged).
+    - The cut fraction FALLS late in all three seeds (6e7 -> 1e8: S11 .389 -> .263; S12 .322 -> .245; S13 .320 -> .292). KL at the cut is flat at .0167-.0171; dparam rises similarly in all three.
+    - Nothing in the logged statistics separates S12 (collapsed) from S13 (stable).
+    - Cam's p .55 "a late hardening (entropy down or cut fraction up) precedes S12's decline": the cut-fraction arm is a MISS; the entropy arm is UNTESTED (not logged). Mine .45: same.
+  - c. MOTOR (S12 1e8, bar population, solved-right; `dx_motor.py`, `*_motor.json`):
+    - All failed diagonal bouts are timeouts (n 564). They are the seed-9 type, DRIFT / OVERSHOOT, not stall:
+      - 79% end PAST the item (along-track -13.1); they end 17.4 cells away;
+      - cross-track error 7.4 (3.4 at 8e7); axis imbalance .30 (toward-y .456 vs toward-x .327);
+      - stay .069, away .049.
+    - Cardinal failures also overshoot (58% past). The young walks past without coming within sight (Chebyshev 1).
+    - My p stall .55: MISS.
+  - d. `--lr-anneal`: EXISTS in v3-k2 52d53b6 (78e50bf + the flag-off fix 393558d, both ancestors).
+    - The G2 run checks passed 14/14 on Nov 17 (`e1/g2_checks/RESULT_run2.txt`), incl. "rl2 flag-off == pre-merge". At 52d53b6 the flag-off path calls the original `upd_kl`; `upd_kl_sc` is used only with --lr-anneal (rl2 line 434).
+    - CORRECTION to my registration above: I did NOT re-run a flag-off identity run on 52d53b6. A meaningful rerun has no pre-anneal baseline for the D4 ep learner; the Nov 17 checks + the code read are the evidence. No code was built (none needed).
+  - Spend: b1 Dec about $17.2 + Nov $13.93, about $31 of $41. Guard CAP 27 (re-base Jan 1). Nothing else is running after S13's app stop.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

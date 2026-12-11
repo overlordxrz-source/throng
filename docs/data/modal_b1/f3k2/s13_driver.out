@@ -1,0 +1,10 @@
+Dec 11 04:03:34 S13 spawner exit code 0: deploying throng-f3k2s13: seed 13, f3k2-learner@52d53b6, cap $6.0 (server-side timeout 20512 s), env {'XT_EXTRA': '--offset-proj --demo-hearings 2', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/twin/k2/tw_k2_eval_d12.json'} SPAWNED throng-f3k2s13 run_seed call fc-01M9J5FVMM82NFFJ1J20Z4J1KM (run-id F3K2-S13-C6) 
+Dec 11 04:03:35 S13 spawner process has exited
+Dec 11 04:03:55 S13 CAP LINE (19 s after the spawn): === container start 09:03:37 seed 13 cap $6.0 = 20512s used 0s remaining 20512s env {'XT_EXTRA': '--offset-proj --demo-hearings 2', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/twin/k2/tw_k2_eval_d12.json'}
+Dec 11 04:33:46 S13 LAUNCHED: crossed 1e7 on its own: J1L S13 1e7 frontier 19.0 09:32:34
+Dec 11 04:33:55 S13 J1L S13 1e7 frontier 19.0 09:32:34
+Dec 11 04:59:54 S13 J1L S13 2e7 frontier 24.0 09:58:32
+Dec 11 05:25:01 S13 J1L S13 3e7 frontier 24.0 10:24:54
+Dec 11 05:55:09 S13 J1L S13 4e7 frontier 24.0 10:54:31
+Dec 11 06:25:18 S13 J1L S13 5e7 frontier 24.0 11:23:24
+Dec 11 08:52:12 S13 finish-watch restarted (driver had died)

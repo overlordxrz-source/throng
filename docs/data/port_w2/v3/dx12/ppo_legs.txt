@@ -1,0 +1,33 @@
+s11.log legs 10
+   1e7 n_it 1221 cut 0.458 its_cut 0.704 kl_at_cut_med 0.0177 dparam_med 82.8
+   2e7 n_it 1221 cut 0.544 its_cut 0.805 kl_at_cut_med 0.0180 dparam_med 65.1
+   3e7 n_it 1221 cut 0.400 its_cut 0.690 kl_at_cut_med 0.0173 dparam_med 109.2
+   4e7 n_it 1220 cut 0.422 its_cut 0.712 kl_at_cut_med 0.0174 dparam_med 104.8
+   5e7 n_it 1221 cut 0.358 its_cut 0.646 kl_at_cut_med 0.0172 dparam_med 125.6
+   6e7 n_it 1221 cut 0.389 its_cut 0.694 kl_at_cut_med 0.0171 dparam_med 112.2
+   7e7 n_it 1220 cut 0.289 its_cut 0.578 kl_at_cut_med 0.0169 dparam_med 146.5
+   8e7 n_it 1221 cut 0.323 its_cut 0.646 kl_at_cut_med 0.0168 dparam_med 137.5
+   9e7 n_it 1221 cut 0.293 its_cut 0.593 kl_at_cut_med 0.0170 dparam_med 144.1
+  10e7 n_it 1221 cut 0.263 its_cut 0.601 kl_at_cut_med 0.0167 dparam_med 150.3
+s12.log legs 10
+   1e7 n_it 1221 cut 0.251 its_cut 0.427 kl_at_cut_med 0.0178 dparam_med 118.4
+   2e7 n_it 1221 cut 0.595 its_cut 0.878 kl_at_cut_med 0.0180 dparam_med 55.1
+   3e7 n_it 1221 cut 0.350 its_cut 0.630 kl_at_cut_med 0.0172 dparam_med 128.0
+   4e7 n_it 1220 cut 0.387 its_cut 0.668 kl_at_cut_med 0.0175 dparam_med 120.9
+   5e7 n_it 1221 cut 0.357 its_cut 0.635 kl_at_cut_med 0.0172 dparam_med 133.0
+   6e7 n_it 1221 cut 0.322 its_cut 0.612 kl_at_cut_med 0.0169 dparam_med 140.8
+   7e7 n_it 1220 cut 0.274 its_cut 0.549 kl_at_cut_med 0.0169 dparam_med 152.9
+   8e7 n_it 1221 cut 0.244 its_cut 0.512 kl_at_cut_med 0.0167 dparam_med 157.9
+   9e7 n_it 1221 cut 0.245 its_cut 0.540 kl_at_cut_med 0.0169 dparam_med 152.3
+  10e7 n_it 1221 cut 0.245 its_cut 0.545 kl_at_cut_med 0.0168 dparam_med 154.3
+s13.log legs 10
+   1e7 n_it 1221 cut 0.348 its_cut 0.609 kl_at_cut_med 0.0175 dparam_med 111.9
+   2e7 n_it 1221 cut 0.417 its_cut 0.695 kl_at_cut_med 0.0175 dparam_med 104.7
+   3e7 n_it 1221 cut 0.403 its_cut 0.677 kl_at_cut_med 0.0174 dparam_med 112.3
+   4e7 n_it 1220 cut 0.353 its_cut 0.634 kl_at_cut_med 0.0173 dparam_med 125.1
+   5e7 n_it 1221 cut 0.317 its_cut 0.597 kl_at_cut_med 0.0172 dparam_med 140.3
+   6e7 n_it 1221 cut 0.320 its_cut 0.617 kl_at_cut_med 0.0171 dparam_med 140.3
+   7e7 n_it 1220 cut 0.267 its_cut 0.572 kl_at_cut_med 0.0169 dparam_med 151.2
+   8e7 n_it 1221 cut 0.255 its_cut 0.558 kl_at_cut_med 0.0169 dparam_med 154.8
+   9e7 n_it 1221 cut 0.290 its_cut 0.636 kl_at_cut_med 0.0169 dparam_med 142.8
+  10e7 n_it 1221 cut 0.292 its_cut 0.625 kl_at_cut_med 0.0167 dparam_med 146.0

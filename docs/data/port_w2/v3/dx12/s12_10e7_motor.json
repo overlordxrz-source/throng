@@ -1,0 +1,52 @@
+{
+ "card_ate": {
+  "n": 1615,
+  "mean_len": 14.1,
+  "share_toward_x": 0.414,
+  "share_toward_y": 0.46,
+  "share_away": 0.038,
+  "share_stay": 0.009,
+  "share_eat": 0.08,
+  "axis_imbalance": 1.0
+ },
+ "card_timeout": {
+  "n": 193,
+  "mean_len": 48.0,
+  "share_toward_x": 0.397,
+  "share_toward_y": 0.126,
+  "share_away": 0.144,
+  "share_stay": 0.123,
+  "share_eat": 0.211,
+  "axis_imbalance": 0.948,
+  "end_along_mean": -11.42,
+  "end_along_neg_share(past the item)": 0.58,
+  "end_cross_mean": 3.63,
+  "end_cheb_mean": 19.03,
+  "end_cheb_le1": 0.005
+ },
+ "diag_ate": {
+  "n": 1185,
+  "mean_len": 18.6,
+  "share_toward_x": 0.445,
+  "share_toward_y": 0.455,
+  "share_away": 0.025,
+  "share_stay": 0.013,
+  "share_eat": 0.062,
+  "axis_imbalance": 0.022
+ },
+ "diag_timeout": {
+  "n": 564,
+  "mean_len": 48.0,
+  "share_toward_x": 0.327,
+  "share_toward_y": 0.456,
+  "share_away": 0.049,
+  "share_stay": 0.069,
+  "share_eat": 0.099,
+  "axis_imbalance": 0.301,
+  "end_along_mean": -13.09,
+  "end_along_neg_share(past the item)": 0.794,
+  "end_cross_mean": 7.4,
+  "end_cheb_mean": 17.41,
+  "end_cheb_le1": 0.002
+ }
+}
