@@ -11571,6 +11571,13 @@ more expensive, because it produces publishable-looking nulls.
     - FREE diagnosis of seed 12's decline (laptop, eval only) in parallel; it does not change the branch.
   - Spend: b1 December metered $11.26 (+ November $13.93 = $25.19 of $41). Seed 13 brings it to at most about $31.2.
   - Guard note: the b1 / r3 guards were restarted many times by the supervisor (stale heartbeats of 120-600 s while both seeds ran; the laptop probably slept). The guards themselves never failed to start, and no stop was due.
+- **REGISTERED BEFORE DATA (entry stamped Dec 11 04:04:00 EST): free diagnosis of seed 12's late reach decline (laptop, eval only; it does not change the branch).**
+  - Population (Cam's standing rule): the verdict's own population, i.e. hungry bouts closing in the 2nd half of life, d12, a 24k-step mode-0 eval, K = 2 world (`--demo-hearings 2`), non-demonstrated later hearings.
+  - Tool: `bar_pop.py` (D1/D2's bar-population split). Later hearings are split by memory state (a solved record for the word / failed records only) x head right / wrong x orbit (cardinal / diagonal).
+  - Code: the diag worktree (diag-d1 76c11ca: `--mem-audit`), as for D1 / D4.
+  - Runs: S12 at 8e7 (good: .971) and at 1e8 (bad: .761), and S11 at 1e8 (passing control).
+  - Prediction: the lost reach from S12 8e7 to 1e8 sits mainly (>= 60% of the loss) in later_solved_right bouts (a solved record is present and the head is right, but the young fails to reach): p .70. The failed-only share rising instead: p .25.
+  - Also predicted: at S12 1e8 the diagonal reach in later_solved_right is lower than the cardinal reach (p .70).
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
