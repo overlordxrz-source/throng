@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--learner", default="rec", choices=["rec", "ep"]); ap.add_argument("--slots", type=int, default=128)
     ap.add_argument("--hindsight", type=float, default=0.0); ap.add_argument("--shared-tok", action="store_true")
     ap.add_argument("--gate", default="old", choices=["old", "honest"]); ap.add_argument("--parent-waits", action="store_true", help="Cam Nov 15 ~12:05: the scripted parent never gets more than 2 cells ahead of its young")
+    ap.add_argument("--head-any-meal", action="store_true", help="Cam Dec 12 ~20:10Z item 2 (stage 2.0): the head label closes at the bout's NEXT MEAL OF ANY FOOD, as --mem-any-meal does: target = that meal's sector from the bout start (NI.sector_of), labelled iff the bout's next end is that meal (T_max / death / none in the sequence -> unlabelled). Needs --mem-any-meal; replaces --head-own-meal's called-item label; not with --head-relabel-token")
     ap.add_argument("--head-own-meal", action="store_true", help="Cam Nov 15 ~11:05: label the head only on bouts the agent ENDED BY EATING the item (own-experience hindsight, as in the toy); bouts closed by T_max / death or not closed within the chunk are unlabelled")
     ap.add_argument("--demonstrator", action="store_true"); ap.add_argument("--demo-hearings", type=int, default=1)
     ap.add_argument("--policy", default="learner", choices=["learner", "follower", "copyparent"]); ap.add_argument("--head-only", action="store_true")
@@ -103,6 +104,7 @@ def main():
     ap.add_argument("--tkl-synthetic-shift", type=float, default=0.0, help="E1 CHECK ONLY: subtract this from the batch's old log-probs (a synthetic high-KL batch)")
     ap.add_argument("--moves8", action="store_true", help="Cam Nov 17 ~13:00Z L2: 8-way movement (actions 6..9 = diagonal steps, a cardinal step's energy cost); prev-action columns 6..9 appended at x[126:130]; the parent stays 4-way")
     a = ap.parse_args()
+    assert not a.head_any_meal or (a.mem_any_meal and a.learner == "ep" and not a.head_relabel_token), "--head-any-meal needs --mem-any-meal, --learner ep, no --head-relabel-token"
     assert not (a.offset_proj and a.offset_wide), '--offset-proj and --offset-wide are exclusive'
     S = a.item_size; gated = a.hunger_gate; ep = a.learner == "ep"; KV = not os.environ.get("KV_OFF")
     cfg = env.Cfg(L=96, N=a.N, patch_sigma=1.0, reproduce=False, A_max=3000, moves8=a.moves8, **world_kw(a.world)); L, W, N, T = cfg.L, a.W, a.N, a.T
@@ -212,7 +214,7 @@ def main():
         info_ = dict(x=x, act=act, lp=lp, v=v, r=r, dead=dead.astype(jnp.float32), h=h, ate=on_item & ~dead, closed=closed & ~dead, gain=gain, pd=pd,
                      es=item["es"], d=item["d"], inb=item["act"], dem=c["dem_on"] & item["act"], hear=hear_now, first=first_hear, sec=item["sec"], hl=hl, age=age_close, alive=s.alive,
                      wflag=wflag, wslot=wslot, wrec=wrec, hung=closed & ~dead & ~item["sat"], hate=on_item & ~dead & ~item["sat"],
-                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), solw=wflag & wate, solwrong=wflag & wate & ~jnp.all(s3.pos == item["pos"], -1), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now)
+                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), solw=wflag & wate, solwrong=wflag & wate & ~jnp.all(s3.pos == item["pos"], -1), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now, **(dict(msec=NI.sector_of(NI.torus(s3.pos - item["start"], L))) if a.head_any_meal else {}))
         return c2, info_
 
     def rollout_world(pp_, c, key, dfront):
@@ -425,6 +427,13 @@ def main():
             h0f = R_["h"][:, 0].reshape(W * N, Hd); m0 = h0f[:, HG: HG + a.slots * 11]; p0 = h0f[:, HG + a.slots * 11]
             RT, RM, _, RST = RL.relabel(sq(R_["hear"]), sq(R_["x"])[..., 100:108], m0, p0, sq(R_["wflag"]), sq(R_["wrec"]), sq(R_["dead"]) > 0, a.slots)
             HEAR = RM; TGT = np.where(RM, RT, 0).astype(np.int32); RLST = RST
+        elif a.head_any_meal:                                                # Cam Dec 12 ~20:10Z: "where my next meal was" (any food)
+            hr_, wf_ = sq(R_["hear"]), sq(R_["wflag"]); ml_ = sq(R_["solw"]); wr_ = sq(R_["solwrong"])
+            HEAR, TGT = NI.any_meal_head_label(hr_, wf_ | sq(R_["closed"]) | (sq(R_["dead"]) > 0), ml_, sq(R_["msec"])); TGT = TGT.astype(np.int32); RLST = None
+            _, wl_ = NI.any_meal_head_label(hr_, wf_ | sq(R_["closed"]) | (sq(R_["dead"]) > 0), ml_ & wr_, np.ones_like(TGT))   # labels whose meal was world food
+            wl_ = HEAR & (wl_ > 0); il_ = HEAR & ~wl_; sc_ = sq(R_["sec"])
+            print("HEADLBL", json.dumps(dict(it=it, hear=int(hr_.sum()), labelled=int(HEAR.sum()), item_meal=int(il_.sum()), item_meal_label_ne_called=int((il_ & (TGT != sc_)).sum()),
+                                             world_meal=int(wl_.sum()), world_meal_label_ne_called=int((wl_ & (TGT != sc_)).sum()))), flush=True)
         else:
             HEAR = own_meal_mask(sq(R_["hear"]), sq(R_["closed"]), sq(R_["ate"]), sq(R_["dead"]) > 0) if a.head_own_meal else sq(R_["hear"])
             TGT = sq(R_["sec"]); RLST = None

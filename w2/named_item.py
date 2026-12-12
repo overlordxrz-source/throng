@@ -11,6 +11,7 @@ Gate off: a new bout opens at every close (the original necessity / oracle #1 de
 PAID INTAKE = energy gained below the setpoint: per step max(0, min(E_pre + gain, E_set) - min(E_pre, E_set)).
 """
 import jax
+import numpy as np
 import jax.numpy as jnp
 
 from w2 import env
@@ -143,3 +144,23 @@ def any_meal_write(item_act, recw, on_item, took, closed, dead):
     meal = item_act & ~recw & (on_item | took) & ~dead
     write = meal | (closed & ~dead & ~recw)
     return write, meal, (recw | meal) & ~closed & ~dead
+
+
+def sector_of(disp):
+    """8-way sector of a bout-start displacement (..., 2): round(atan2(dy, dx) / (pi / 4)) mod 8, the inverse of place()
+    (an item placed in sector k at any distance 1..24 maps back to k exactly); -1 for a zero displacement (no direction)."""
+    s = jnp.round(jnp.arctan2(disp[..., 1].astype(jnp.float32), disp[..., 0].astype(jnp.float32)) / (jnp.pi / 4)).astype(jnp.int32) % 8
+    return jnp.where(jnp.all(disp == 0, -1), -1, s)
+
+
+def any_meal_head_label(hear, ev, meal, msec):
+    """Stage 2.0 head label (Cam Dec 12 ~20:10Z item 2): "where my next meal was". (B, T) numpy arrays. ev = the end
+    events of a bout (record write | close | death); meal = the event is the bout's first meal of ANY food (= the
+    any-meal memory write with ate 1); msec = the meal's sector from the bout start (sector_of, -1 = none).
+    A hearing step takes its bout's next event at or after it: labelled iff that event is a meal with a direction, target
+    = that meal's sector. T_max / death / no event within the sequence -> unlabelled (as own_meal_mask)."""
+    B_, T_ = hear.shape; ok = np.zeros(B_, bool); sc = np.zeros(B_, np.int64); mk = np.zeros((B_, T_), bool); tg = np.zeros((B_, T_), np.int64)
+    for t in range(T_ - 1, -1, -1):
+        e = ev[:, t]; ok = np.where(e, meal[:, t] & (msec[:, t] >= 0), ok); sc = np.where(e, msec[:, t], sc)
+        mk[:, t] = hear[:, t] & ok; tg[:, t] = np.where(mk[:, t], sc, 0)
+    return mk, tg
