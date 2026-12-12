@@ -54,7 +54,10 @@ def run_arm(arm: str) -> str:
     os.chdir("/root/tt")
     assert subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() == K2_SHA
     assert hashlib.sha256(open("w2/learner_w2_rl2.py", "rb").read()).hexdigest() == LEARNER_SHA256
-    out = f"{VOL}/rescue/{arm}"; os.makedirs(out, exist_ok=True); led = f"{out}/ledger.json"; volume.reload()
+    out = f"{VOL}/rescue/{arm}"; os.makedirs(out, exist_ok=True); led = f"{out}/ledger.json"
+    if os.path.exists(f"{out}/RESULTS_DONE"):                                # Cam Dec 12 ~07:15Z item 3: a retry exits 0 without work (checked
+        return f"{out}: results already exist (RESULTS_DONE); retry skipped"   # before volume.reload or any open of the item's files)
+    volume.reload()
     used = json.load(open(led))["used_s"] if os.path.exists(led) else 0.0; remaining = CAP_S - used
     log = open(f"{out}/run.out", "a"); log.write(f"=== container start {time.strftime('%H:%M:%S')} arm {arm} extra '{ARM_EXTRA}' cap ${CAP} = {CAP_S}s used {used:.0f}s remaining {remaining:.0f}s\n"); log.flush()
     if remaining <= 0:

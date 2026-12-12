@@ -17,14 +17,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modal_seeds as S  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--seed", type=int, required=True); ap.add_argument("--run-id", required=True)
+ap.add_argument("--seed", type=int, required=True); ap.add_argument("--run-id", required=True); ap.add_argument("--smoke", action="store_true")
 a = ap.parse_args()
 why = S._registered(a.run_id, a.seed)
+if why:
+    sys.exit(f"REFUSED: {why}. Nothing deployed.")
+import remote_sha  # noqa: E402
+why = remote_sha.on_remote(S.SHA)                                     # Cam Dec 12 standing rule: images build only from a pushed SHA
 if why:
     sys.exit(f"REFUSED: {why}. Nothing deployed.")
 name = S.app.name
 print(f"deploying {name}: seed {a.seed}, {S.RECIPE}, cap ${S.CAP} (server-side timeout {S.CAP_S} s), env {S.VARIANT_ENV}", flush=True)
 with modal.enable_output():
     S.app.deploy()
-call = modal.Function.from_name(name, "run_seed").spawn(a.seed, S.VARIANT_ENV)
+if a.smoke:                                                                  # server-side smoke chain (kill, resume, retry-skip)
+    env = {**S.SMOKE_ENV, **S.VARIANT_ENV, "OUTTAG": f"smoke_{S.VARIANT}", "V3_KS": "1 2 2", "V3_ES": "3000", "TWIN_FILE": "/mnt/runs/oracle/o0/tw_eval_d12.json"}
+    call = modal.Function.from_name(name, "smoke_chain").spawn(a.seed, env)
+else:
+    call = modal.Function.from_name(name, "run_seed").spawn(a.seed, S.VARIANT_ENV)
 print(f"SPAWNED {name} run_seed call {call.object_id} (run-id {a.run_id})", flush=True)

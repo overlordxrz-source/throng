@@ -27,6 +27,10 @@ ap.add_argument("--legstep", default="163840"); ap.add_argument("--nleg", defaul
 a = ap.parse_args()
 if len(T.SHA) != 40:
     sys.exit("REFUSED: TW_SHA is not a full commit SHA. Nothing deployed.")
+import remote_sha  # noqa: E402
+why_r = remote_sha.on_remote(T.SHA)                                         # Cam Dec 12 standing rule: images build only from a pushed SHA
+if why_r:
+    sys.exit(f"REFUSED: {why_r}. Nothing deployed.")
 if a.killtest:
     env = dict(LEGSTEP=a.legstep, NLEG=a.nleg, CHUNK="3000", OUTTAG=f"killtest_{a.killtest}")
 else:

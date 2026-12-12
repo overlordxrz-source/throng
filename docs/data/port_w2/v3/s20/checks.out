@@ -1,0 +1,19 @@
+new 3979abf dirty:  M w2/learner_w2_rl2.py  M w2/learner_w2_rl_traj.py  M w2/named_item.py ?? w2/test_any_meal.py  | ref 3979abf 02:05:17
+ALL PASS
+ref done 02:16:52
+new done 02:24:26
+PASS flag-off scratch params bitwise
+FAIL flag-off resumed
+PASS flag-off eval: shared keys equal 30 differ [] | new keys ['solved_records', 'solved_records_dem', 'solved_records_wrong', 'solved_records_wrong_dem', 'wrong_label_rate']
+PASS flag-off counter: solved 3386.0 wrong 0.0
+PASS flag-off traj: shared fields 20 unequal [] | new []
+INFO flag-ON eval (S13 1e8 params, trained with the tie; no D4/relabel in the net -> init may mismatch): solved 5459.0 wrong 3907.0 rate 0.7157 dem 5020.0 3563.0
+flag-ON all-stripped training exit 0 TKL 3 PPODIAG 3
+KV_MEMCHECK it 0 count mismatch 0 ; content max|d| 2.98e-08 ; writes 857 deaths 0
+KV_COMPARE it 0 loss old 0.2836851 new 0.2836851 ; grad max|d| 7.45e-09 (max |grad| 0.477)
+KV_MEMCHECK it 1 count mismatch 0 ; content max|d| 5.96e-08 ; writes 863 deaths 0
+KV_COMPARE it 1 loss old 0.4534419 new 0.4534419 ; grad max|d| 5.96e-08 (max |grad| 0.583)
+INFO flag-ON eval (3-update all-stripped net, d3): solved 11538.0 wrong 11191.0 rate 0.9699
+flag-ON traj eval exit 0
+errors: /Users/overlord/throng-backup/scratch/s20chk/new.rs.log:2 
+S20 CHECKS DONE 02:29:25

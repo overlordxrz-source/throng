@@ -5,6 +5,7 @@
 # --stop-at (idempotent: a leg whose params exist is skipped; a retried container resumes from the checkpoint), then the
 # twin's LIFE eval (3000 steps, same world incl. K = 2) -> tw_k2_eval_d12.json. Outputs: /mnt/runs/twin/${OUTTAG:-k2}.
 SP=/mnt/runs; M=$SP/twin/${OUTTAG:-k2}; mkdir -p $M; PY=python3
+trap '[ $? -eq 0 ] && touch $M/RESULTS_DONE' EXIT          # Cam Dec 12 ~07:15Z item 3: the item's results exist (a clean exit); a Modal retry then skips
 cd /root/tt
 LEGSTEP=${LEGSTEP:-1e7}; NLEG=${NLEG:-3}; CHUNK=${CHUNK:-3000}; SCHED=${SCHED:-$SP/oracle/o0/f3s0_10e7_train.json}
 TOTAL=$(python3 -c "print('%de7' % $NLEG if '$LEGSTEP' == '1e7' else int(float('$LEGSTEP') * $NLEG))")

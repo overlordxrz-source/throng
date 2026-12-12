@@ -11,11 +11,13 @@
 SP=/mnt/runs; R=/root/aux; TRJ=/root/aux; BAR=/root/aux; PY=python3
 cd /root/tt
 S=${1:?seed}; M=$SP/seeds/${OUTTAG:-s$S}; mkdir -p $M
+trap '[ $? -eq 0 ] && touch $M/RESULTS_DONE' EXIT          # Cam Dec 12 ~07:15Z item 3: the item's results exist (a clean exit); a Modal retry then skips
 # smoke-only overrides (defaults = the registered recipe: legs of 1e7, 10 legs, 3000 s chunks, no extra flags)
 LEGSTEP=${LEGSTEP:-1e7}; NLEG=${NLEG:-10}; CHUNK=${CHUNK:-3000}; SMOKE=${SMOKE:-0}; EXTRA_TR=${EXTRA_TR:-}
 TOTAL=$(python3 -c "print('1e8' if '$LEGSTEP' == '1e7' and $NLEG == 10 else int(float('$LEGSTEP') * $NLEG))")
 XT="--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --head-relabel-token --d4-side ${XT_EXTRA:-}"
-X="$XT --no-nav --target-kl 0.015"
+[ -n "${XT_FULL:-}" ] && XT="$XT_FULL"                    # stage 2.0 (Cam Dec 12): the all-stripped learner flags replace the stage-1 set
+X="$XT --no-nav --target-kl 0.015 ${X_EXTRA:-}"            # X_EXTRA (stage 2): --lr-anneal --ppo-diag (training + rl2 evals; not the traj evals)
 TR="--steps $TOTAL --early-stop-frontier 6 --seed $S --ckpt $M/s$S.ckpt --max-seconds $CHUNK --out $M/s${S}_train.json $EXTRA_TR"
 echo "J1L S$S start $(date '+%H:%M:%S')"
 for K in $(seq 1 $NLEG); do
@@ -59,6 +61,7 @@ if [ "${VERDICT:-}" = v3 ]; then   # ---- MEASUREMENT RULE v3 (Cam Nov 24 ~23:55
     [ -f $E ] || $PY w2/learner_w2_rl2.py ${=X} --seed $S --init-params $P --d-fixed 12 --eval-necessity 0 --out $E >> $M/v3_s${S}.log 2>&1
     [ -f $EL ] || $PY w2/learner_w2_rl2.py ${=X} --seed $S --init-params $P --d-fixed 12 --eval-necessity 0,3,4 --eval-steps $V3_ES --out $EL >> $M/v3_s${S}.log 2>&1
     BAR_ES=$V3_ES python3 $BAR/bar3v3.py $E $EL $REF_FILE $TWIN_FILE > $M/v3_s${S}_${K}e7_bar.json
+    echo "V3 S$S ${K}e7 LABELS $(python3 -c "import json;m=json.load(open('$EL'))['modes']['0'];print({k: m.get(k) for k in ('solved_records','solved_records_wrong','wrong_label_rate','solved_records_dem','solved_records_wrong_dem')})")"
     echo "V3 S$S ${K}e7 BAR $(python3 -c "import json;b=json.load(open('$M/v3_s${S}_${K}e7_bar.json'));print({k: b[k] for k in ('true_nd','shuffled_nd','wiped_nd','need','life_ratio','life_lb','head_later','bouts_nd','PASS')})") $(date '+%H:%M:%S')"
   done
   VB=(); for K in ${=V3_KS}; do VB+=($M/v3_s${S}_${K}e7_bar.json); done

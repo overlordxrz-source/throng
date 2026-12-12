@@ -7,6 +7,7 @@
 # params the same way (positive control: must reproduce the seeds' Modal value .8386).
 SP=/mnt/runs; PY=python3; cd /root/tt
 ARM=${ARM:?}; M=$SP/rescue/$ARM; mkdir -p $M
+trap '[ $? -eq 0 ] && touch $M/RESULTS_DONE' EXIT          # Cam Dec 12 ~07:15Z item 3: the item's results exist (a clean exit); a Modal retry then skips
 XT="--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --head-relabel-token --d4-side --offset-proj --demo-hearings 2"
 X="$XT --no-nav --target-kl 0.015 --ppo-diag ${ARM_EXTRA:-}"
 TR="--steps 1e8 --early-stop-frontier 6 --seed 12 --ckpt $M/r.ckpt --max-seconds 3000 --out $M/r_train.json"

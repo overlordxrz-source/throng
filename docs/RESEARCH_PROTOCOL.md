@@ -11757,6 +11757,76 @@ more expensive, because it produces publishable-looking nulls.
   - Also in `docs/STAGE2_PLAN.md` (same review): random fostering during training would cut the learned speaker off from
     both gain channels (lineage selection credits the birth lineage; inclusive fitness has k = 0 for unrelated young).
     The plan now uses own-lineage rearing, with cross-fostering only as a probe; 2.1 may therefore produce inborn listening.
+- **CAM (Dec 12 ~07:15Z, from his message header) RECORDED + NEW STANDING RULE + ITEM 3 FIX + STAGE 2.0 CODE + REGISTERED
+  (entry stamped Dec 12 03:11:19 EST, before any launch).**
+  - 1. Rescue = branch 3, uninformative; accepted with corrections and the infra account; --ppo-diag accepted. Cam's scores:
+    R0 re-collapses .55 MISS; late hardening .55 MISS. Late-collapse rate UNMEASURED.
+    RULING: --lr-anneal STANDARD for stage 2 (a cheap precaution, not a proven fix); --ppo-diag on in every stage-2 run.
+  - 2. NEW STANDING RULE: Modal images build only from a SHA that exists on the remote; no local overlays. The rescue image
+    broke it (recorded, not voided). Nothing launches until M has pushed master + v3-k2-diag and I have confirmed both.
+    - Enforced in code: `scripts/remote_sha.py` (git fetch + `branch -r --contains`). Spawners for seeds and the twin refuse
+      unless the SHA is on a remote branch. The rescue spawner now always refuses (its image overlays a file).
+    - Controls: 52d53b6 (v3-k2, pushed) passes; 3979abf (local only) is refused.
+  - 3. FIX (code only): a Modal retry exits 0 without work when the item's results exist.
+    - The three container scripts (seed, twin, rescue) touch `RESULTS_DONE` on a clean exit (zsh EXIT trap on status 0).
+      Tested: exit 0 and fall-through write it; exit 1 and a failing last command do not.
+    - `run_seed` / `run_twin` / `run_arm` return at once if `RESULTS_DONE` exists, BEFORE `volume.reload()` or any open.
+    - Server timeout = cap / rate unchanged. The smoke below tests the skip on Modal.
+  - 4. STAGE2_PLAN accepted with rulings 4a-4e. M APPROVED the kin-care drive (card 07:01Z Dec 12): from 2.1 on, parent
+    reward = own homeostatic + k x its young's (k .5), with a k 0 control; no effect on 2.0.
+  - STAGE 2.0 CODE: throng branch `s20-allstrip` 821b7dc (= 3979abf + 1 commit; local, M to push).
+    - `--mem-any-meal`: the hearing record closes at the young's FIRST meal of ANY food in the bout (the called item, or
+      world food), else at the bout's T_max close; never at death; one record per bout. `w2/named_item.any_meal_write`,
+      used by rl2 (training + v3 evals) and rl_traj.
+    - Unit tests 9/9 (`w2/test_any_meal.py`); 3 broken versions (writes at every meal; no reset at close; called item only)
+      each fail >= 1 test.
+    - New eval keys: solved_records (written with ate 1), solved_records_wrong (stored spot != the item), wrong_label_rate,
+      and the demonstrated split.
+    - Checks (`docs/data/port_w2/v3/s20/checks*.out`, `resume_time.out`):
+      - flag OFF == 3979abf: training params bitwise (scratch 2 updates; resumed S12 8e7, 5 updates); eval JSON equal on
+        all 30 shared keys; traj npz equal on all 20 fields. Counter: 0 wrong of 3,386 solved (the tie, as 0 / 120,630).
+      - flag ON: rebuilt KV memory == stored memory (count mismatch 0, content <= 6e-8); loss old == new; grad diff
+        <= 6e-8. The all-stripped recipe trains (+ anneal + ppo-diag) and resumes bitwise (20 + 10 == 30 updates).
+      - Two failures on the way, each fixed and re-checked: old checkpoints lacked the new world field `recw` (KeyError);
+        my first fix used shape (N,) instead of (W, N).
+      - INVALID, do not use: checks.out's first INFO line (S13's D4-trained params loaded into a net without D4).
+    - INFO (valid; free): S13 1e8 with its OWN net (tie + relabel), only the memory close switched to any-meal, d12, 24k:
+      wrong-label rate .227 (4,744 / 20,942 solved records); demonstrated bouts .329 (3,828 / 11,652); nd reach .937
+      (vs .985 with the tie). A trained stage-1 policy snacks on world food in about 1 in 4 solved bouts.
+    - Cost: s20's net (no D4: 1 side stream instead of 8) costs ~1/4 per update of F3-K2's early in training (laptop
+      3.9 vs 15.7 s). Expected seed cost well under the $6 cap even with the anneal.
+  - REGISTERED: STAGE 2.0 ALL-STRIPPED SEED (Cam 4a).
+    - Recipe = F3-K2 (`run_seed_modal.sh`, f3k2 flags) with:
+      - `--d4-side` OFF;
+      - memory = `--mem-any-meal`;
+      - relabel OFF (`--head-relabel-token` dropped, not the any-meal form);
+      - `--lr-anneal` (G2 values) and `--ppo-diag` ON.
+      Variant `SEED_VARIANT=s20` (XT_FULL / X_EXTRA in `scripts/modal_seeds.py`).
+    - Unchanged, flagged for Cam: `--head-own-meal` still labels the head with the CALLED item's sector on bouts that
+      ended by eating it ("recipe otherwise F3-K2"). Under 2.1 the head label must also become any-meal.
+    - Same v3 rule and the same 3-table verdict.
+      - Bar .9 x reference (i) .9931 = .8938. Life vs TWIN-K2 as is. Early stops A (3e7) / B (5e7) as in stage 1.
+      - Wrong-label rate reported at 8e7 / 9e7 / 1e8 (24k eval, mode 0: overall and demonstrated). It was 0 / 120,630
+        with the tie.
+    - RUN-ID: S20-SMOKE | seed 14 | recipe s20-allstrip@821b7dc | cap $0.4
+    - RUN-ID: S20-S14-C6 | seed 14 | recipe s20-allstrip@821b7dc | cap $6.0
+    - SMOKE (deploy + spawn; server-side chain, no held client): LEGSTEP 163,840 x 2 legs, 60 s chunks, the v3 block on
+      3000-step evals (old twin file for plumbing).
+      - Call 1 hard-killed 30 s into leg 2. Call 2 skips leg 1, resumes leg 2, runs the v3 block (BAR + LABELS lines),
+        exits 0 and leaves RESULTS_DONE. Call 3 returns "results already exist" (RETRY_SKIP PASS).
+      - TKL lines carry lr; PPODIAG lines present; no Traceback.
+      - PASS -> the seed launches without a further ruling (Cam's order). FAIL -> report.
+    - Launch order (Cam 5): M pushes master + v3-k2-diag + s20-allstrip -> I confirm 821b7dc on the remote -> smoke ->
+      seed. Item watch + cron finish-watch; cap line within 2 min; 1e7 crossed on its own before "launched".
+    - Predictions (mine; Cam's in brackets):
+      - PASS .20 [.25];
+      - wrong-label rate at 1e8 > 1% .95 [.60]; > 10% .65;
+      - early stop A at 3e7 fires .25;
+      - if it reaches 1e8, mean nd >= .80 .45;
+      - seed cost <= $4 .80;
+      - smoke PASS .80.
+    - Reading: PASS -> 2.0 done in one seed (confirmation seeds only after budget). FAIL -> report with the v3
+      decomposition (bar_pop) + the wrong-label rate; then one helper at a time (needs budget).
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

@@ -15,10 +15,14 @@ import os
 import modal
 
 VARIANT = os.environ.get("SEED_VARIANT", "")       # "" = the seed-9 recipe (a7087f2); "f3" = fallback (3) learner (offset-proj abed942); "f3k2" = F3-K2 under rule v3 (v3-k2)
+S20_SHA = os.environ.get("S20_SHA", "")                                             # stage 2.0 all-stripped (s20-allstrip), set at launch; must be on the remote
 K2_SHA = "52d53b6a66e273eefd7acff73b12bb2a2b603d25"                                  # throng-toy v3-k2 (v3 eval metric + rl2 rec D4 / frontier-schedule)
-SHA = {"": "a7087f23e5fd5aa2dfa01ff079d984a6c843ec88", "f3": "abed942907474470edb60104584131a52516ed8f", "f3k2": K2_SHA}[VARIANT]
+SHA = {"": "a7087f23e5fd5aa2dfa01ff079d984a6c843ec88", "f3": "abed942907474470edb60104584131a52516ed8f", "f3k2": K2_SHA, "s20": S20_SHA}[VARIANT]
+S20_XT = ("--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate "
+          "--item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal")   # = F3-K2 minus --d4-side and --head-relabel-token, plus --mem-any-meal
 VARIANT_ENV = {"": {}, "f3": dict(XT_EXTRA="--offset-proj", REF_FILE="/mnt/runs/oracle/o0/f3_ref_mean.json", TWIN_FILE="/mnt/runs/oracle/o0/tw_eval_d12.json"),
-               "f3k2": dict(XT_EXTRA="--offset-proj --demo-hearings 2", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json")}[VARIANT]
+               "f3k2": dict(XT_EXTRA="--offset-proj --demo-hearings 2", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json"),
+               "s20": dict(XT_FULL=S20_XT, X_EXTRA="--lr-anneal --ppo-diag", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json")}[VARIANT]
 REPO = "https://github.com/overlordxrz-source/throng.git"
 VOL = "/mnt/runs"
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(os.path.dirname(HERE), "docs", "data")
@@ -60,7 +64,10 @@ def run_seed(seed: int, env: dict | None = None, kill_after_leg1_s: int = 0) -> 
     os.chdir("/root/tt")
     assert subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() == SHA
     env = dict(env or {}); tag = env.get("OUTTAG", f"s{seed}"); out = f"{VOL}/seeds/{tag}"; os.makedirs(out, exist_ok=True)
-    led = f"{out}/ledger.json"; volume.reload()
+    led = f"{out}/ledger.json"
+    if os.path.exists(f"{out}/RESULTS_DONE"):                                # Cam Dec 12 ~07:15Z item 3: a retry exits 0 without work (checked
+        return f"{out}: results already exist (RESULTS_DONE); retry skipped"   # before volume.reload or any open of the item's files)
+    volume.reload()
     used = json.load(open(led))["used_s"] if os.path.exists(led) else 0.0; remaining = CAP_S - used
     log = open(f"{out}/run.out", "a"); log.write(f"=== container start {time.strftime('%H:%M:%S')} seed {seed} cap ${CAP} = {CAP_S}s used {used:.0f}s remaining {remaining:.0f}s env {env}\n"); log.flush()
     if remaining <= 0:
@@ -89,10 +96,23 @@ def run_seed(seed: int, env: dict | None = None, kill_after_leg1_s: int = 0) -> 
     return f"seed {seed}: done"
 
 
+@app.function(image=modal.Image.debian_slim(python_version="3.12"), cpu=0.25, memory=512, timeout=3 * CAP_S + 900, volumes={VOL: volume})
+def smoke_chain(seed: int, env: dict) -> str:
+    """Server-side smoke (deploy + spawn; no held client). Call 1 is hard-killed 30 s into leg 2; call 2 resumes and
+    finishes; call 3 must return at once with 'results already exist' (Cam Dec 12 item 3: a retry exits 0 without work)."""
+    import time
+    r = [run_seed.remote(seed, env, kill_after_leg1_s=30), run_seed.remote(seed, env, 0)]
+    t0 = time.time(); r.append(run_seed.remote(seed, env, 0)); dt = time.time() - t0
+    ok = "results already exist" in r[2]
+    line = f"=== SMOKE CHAIN {time.strftime('%H:%M:%S')}: call1 {r[0]!r} | call2 {r[1]!r} | call3 {r[2]!r} ({dt:.0f} s) | RETRY_SKIP {'PASS' if ok else 'FAIL'}\n"
+    volume.reload(); open(f"{VOL}/seeds/{env.get('OUTTAG', 'smoke')}/smoke_chain.out", "a").write(line); volume.commit()
+    return line
+
+
 SMOKE_ENV = dict(OUTTAG="smoke_s9", SMOKE="1", LEGSTEP="163840", NLEG="2", CHUNK="60", EXTRA_TR="--early-stop-step 1e12")
 
 
-RECIPE = {"": "seed9-recipe@a7087f2", "f3": "fallback3-learner@abed942", "f3k2": f"f3k2-learner@{K2_SHA[:7]}"}[VARIANT]   # + --offset-proj and the F3 reference / twin for "f3"
+RECIPE = {"": "seed9-recipe@a7087f2", "f3": "fallback3-learner@abed942", "f3k2": f"f3k2-learner@{K2_SHA[:7]}", "s20": f"s20-allstrip@{S20_SHA[:7]}"}[VARIANT]   # + --offset-proj and the F3 reference / twin for "f3"
 PROTOCOL = os.path.join(os.path.dirname(HERE), "docs", "RESEARCH_PROTOCOL.md")
 
 

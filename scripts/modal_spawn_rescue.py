@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modal_rescue as R  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--run-id", required=True); a = ap.parse_args()
+sys.exit("REFUSED: the rescue image overlays a local learner file, which Cam's Dec 12 rule forbids (images build only from a pushed SHA, no overlays). Rebuild from a pushed SHA before any reuse.")
 why = R._registered(a.run_id)
 if why:
     sys.exit(f"REFUSED: {why}. Nothing deployed.")

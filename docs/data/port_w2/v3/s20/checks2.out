@@ -1,0 +1,7 @@
+code 3979abf dirty:  M w2/learner_w2_rl2.py  M w2/learner_w2_rl_traj.py  M w2/named_item.py ?? w2/test_any_meal.py  02:30:03
+FAIL flag-off resumed
+INFO S13 1e8 (own net) + any-meal, 3000 steps: solved 3276.0 wrong 592.0 rate 0.1807 | dem solved 1694.0 wrong 452.0 | nd reach 0.9243
+INFO S13 1e8 (own net) + any-meal, 24000 steps: solved 20942.0 wrong 4744.0 rate 0.2265 | dem solved 11652.0 wrong 3828.0 | nd reach 0.9374
+S13 tie (flag off) nd reach 24k on Modal: .9854
+errors: /Users/overlord/throng-backup/scratch/s20chk/new2.rs.log:2 /Users/overlord/throng-backup/scratch/s20chk/s13am_24000.log:0 /Users/overlord/throng-backup/scratch/s20chk/s13am_3000.log:0 
+CHECKS2 DONE 02:56:42

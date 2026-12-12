@@ -1,0 +1,8 @@
+code 3979abf dirty:  M w2/learner_w2_rl2.py  M w2/learner_w2_rl_traj.py  M w2/named_item.py ?? w2/test_any_meal.py  02:59:54
+s20 N=5 TKL 3 wall 37.9 s
+k2 N=5 TKL 3 wall 68.5 s
+s20 N=30 TKL 15 wall 84.5 s
+k2 N=30 TKL 15 wall 256.4 s
+PASS s20 chunked resume (20 + 10) == straight 30, bitwise
+errors: 
+RT DONE 03:09:58

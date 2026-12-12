@@ -1,0 +1,4 @@
+code 3979abf dirty:  M w2/learner_w2_rl2.py  M w2/learner_w2_rl_traj.py  M w2/named_item.py ?? w2/test_any_meal.py  02:57:08
+PASS flag-off resumed params bitwise (5 updates)
+errors: 0
+CHECKS3 DONE 02:59:39
