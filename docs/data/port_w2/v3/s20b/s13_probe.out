@@ -1,0 +1,3 @@
+exit 0 ; tracebacks 0
+HEADLBL {"it": 0, "hear": 362, "labelled": 332, "item_meal": 307, "item_meal_label_ne_called": 0, "world_meal": 25, "world_meal_label_ne_called": 15}
+INFO S13 trained policy: labelled 332 of 362 hearings; world-meal share of labels 0.075 ; item-meal label != called 0 ; world-meal labels != called sector 0.6

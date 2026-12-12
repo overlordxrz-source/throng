@@ -1,0 +1,16 @@
+PASS sector_inverts_place_all_k_d
+PASS sector_zero_is_none
+PASS sector_wraps_torus
+PASS item_meal_labelled_its_sector
+PASS snack_first_labels_snack
+PASS snack_then_timeout_labelled
+PASS timeout_unlabelled
+PASS death_unlabelled
+PASS no_end_unlabelled
+PASS meal_at_start_unlabelled
+FAIL two_bouts_separate
+broken swap_xy: fails ['sector_inverts_place_all_k_d', 'sector_wraps_torus', 'snack_first_labels_snack', 'snack_then_timeout_labelled', 'two_bouts_separate']
+broken no_none: fails ['sector_zero_is_none', 'meal_at_start_unlabelled', 'two_bouts_separate']
+broken label_at_close: fails ['item_meal_labelled_its_sector', 'snack_first_labels_snack', 'timeout_unlabelled', 'death_unlabelled', 'meal_at_start_unlabelled', 'two_bouts_separate']
+broken unlabelled_all_meals: fails ['item_meal_labelled_its_sector', 'snack_first_labels_snack', 'snack_then_timeout_labelled', 'two_bouts_separate']
+10/11 PASS; broken versions failing >= 1 test: 4/4

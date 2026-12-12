@@ -11827,6 +11827,61 @@ more expensive, because it produces publishable-looking nulls.
       - smoke PASS .80.
     - Reading: PASS -> 2.0 done in one seed (confirmation seeds only after budget). FAIL -> report with the v3
       decomposition (bar_pop) + the wrong-label rate; then one helper at a time (needs budget).
+- **CAM (Dec 12 ~20:10Z, from his message header) RECORDED + STAGE 2.0 HEAD LABEL CODE + RE-REGISTERED (entry stamped Dec 12 16:34:05 EST,
+  before any launch). M pushed master + v3-k2-diag + s20-allstrip; confirmed on the remote (821b7dc, 3979abf, c78a4d3).**
+  - 1. Accepted: the remote-SHA rule in code, the RESULTS_DONE retry fix, 821b7dc and its checks, the 22.7% probe.
+  - 2. CHANGE FOR 2.0: the head's own-meal label also closes at the NEXT MEAL OF ANY FOOD, as the memory does (M's
+    permanent hindsight drive, "where my next meal was"). The called-item label was the called-food tie in another place.
+    Relabel OFF accepted.
+  - 3. Report per checkpoint: wrong-label rate (all / demonstrated / not) and the share of demonstrated bouts with a
+    world-food meal before the item. Cam's p: PASS .15; the trained seed's wrong-label rate ends below the 22.7% probe .55.
+  - CODE: s20-allstrip fadf095 (fadf095232e35d5803c7496c1d05bbbb2d9e65de = 821b7dc + 1 commit; local, M to push).
+    - `--head-any-meal` (rl2; needs --mem-any-meal, no relabel). A hearing step takes its bout's next end event (memory
+      write, close or death).
+      - It is labelled iff that event is the bout's first meal of any food (the any-meal record with ate 1), and the meal
+        is not at the bout start (no direction).
+      - Target = `NI.sector_of(meal spot - bout start)`, the exact inverse of the item placement: an item meal gets the
+        called sector.
+      - T_max / death / no end within the sequence: unlabelled.
+    - Per update a HEADLBL line: labelled, item-meal labels, item-meal labels != called sector (must be 0), world-meal
+      labels and how many differ from the called sector.
+    - Unit tests `w2/test_head_any_meal.py` 11/11. Four broken versions each fail >= 1 test: x/y swapped; a meal at the
+      start gets sector 0; T_max / death ends labelled; called item only (world meals unlabelled).
+      - One test's expectation was wrong on the first run (2 labels expected in a two-bout case whose first bout ends at
+        T_max; 1 is right). The test was fixed, not the code; the first run is kept in `unit_run1_testbug.out`.
+    - Learner checks (`docs/data/port_w2/v3/s20b/checks.sh/.out`):
+      - flag OFF == 821b7dc: params bitwise for all-stripped + anneal + ppo-diag (scratch 24,576 steps) and for F3-K2
+        (scratch 24,576 steps). Eval results equal on all 105 keys in modes 0 / 3 / 4.
+      - The eval line in checks.out reads FAIL. That check was mis-specified: it compared whole files with cmp, and the
+        stored cfg holds each run's own --out path plus the new flag's default, so it could never pass. Correct
+        comparison: `eval_diff.py/.out` PASS.
+      - flag ON (the registered recipe): trains (3 TKL, 3 PPODIAG, 3 HEADLBL).
+        - Item-meal labels == called sector in every update (79 labels, 0 mismatches).
+        - Untrained net: 364 of 443 labels are world-food meals; 343 of those point away from the called sector.
+        - Negative control: flag-on params differ from flag-off.
+        - The eval runs with the flag. Chunked resume (20 + 10) == straight 30, bitwise.
+      - INFO (`s13_probe.sh/.out`; checks.out's line 4 failed on my zsh argument bug, rerun separately): S13 1e8 in its
+        own D4 net, any-meal memory + head label, one update's batch at training distances: 332 of 362 hearings
+        labelled; world-meal share of labels .075; item-meal mismatches 0. A training batch, not the d12 eval, so not
+        comparable with the 22.7% probe.
+  - Launch side (throng master):
+    - s20 variant X_EXTRA = `--lr-anneal --ppo-diag --head-any-meal`.
+    - The smoke chain line adds a HEADLBL verdict (lines > 0, labelled > 0, item-meal label != called = 0).
+    - The V3 LABELS line now gives: rate_all / rate_dem / rate_nd; dem_item_bouts_world_first (demonstrated item-closed
+      bouts with a world meal before the item); dem_bouts_world_meal_any_close; the closure counts.
+  - RE-REGISTERED. The guard matches a run-id exactly once, and stamped lines are not edited, so the ids carry a -B suffix.
+    S20-SMOKE and S20-S14-C6 (821b7dc) are SUPERSEDED, never launched.
+    - RUN-ID: S20-SMOKE-B | seed 14 | recipe s20-allstrip@fadf095 | cap $0.4
+    - RUN-ID: S20-S14-C6-B | seed 14 | recipe s20-allstrip@fadf095 | cap $6.0
+    - Everything else as registered on Dec 12 03:11:19 (copied from that stamp): bar .8938, life vs TWIN-K2, v3 3-table
+      verdict, early stops A / B, smoke design (kill / resume / retry-skip), plus the HEADLBL verdict.
+    - Predictions (mine; Cam's in brackets):
+      - PASS .20 [.15];
+      - wrong-label rate at 1e8 > 1% .95; > 10% .65;
+      - the final wrong-label rate below the 22.7% probe .50 [.55]. The head now rewards knowing where snacks are, so
+        there is no pressure against snacking; .50;
+      - early stop A .25; nd >= .80 at 1e8 .45; cost <= $4 .80; smoke PASS .80.
+    - Order (Cam 4): M pushes s20-allstrip fadf095 + master -> I confirm on the remote -> smoke -> seed.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

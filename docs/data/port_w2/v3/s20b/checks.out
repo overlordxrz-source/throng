@@ -1,0 +1,19 @@
+new 821b7dc dirty:  M w2/learner_w2_rl2.py  M w2/named_item.py ?? w2/test_head_any_meal.py  | ref 821b7dc 16:07:34
+11/11 PASS; broken versions failing >= 1 test: 4/4
+ALL PASS
+ref done 16:14:44
+new done 16:22:37
+PASS flag-off all-stripped scratch params bitwise
+PASS flag-off F3-K2 scratch params bitwise
+FAIL flag-off eval JSON
+flag-ON training exit 0 TKL 3 PPODIAG 3 HEADLBL 3
+HEADLBL {"it": 0, "hear": 918, "labelled": 151, "item_meal": 20, "item_meal_label_ne_called": 0, "world_meal": 131, "world_meal_label_ne_called": 121}
+HEADLBL {"it": 1, "hear": 854, "labelled": 150, "item_meal": 30, "item_meal_label_ne_called": 0, "world_meal": 120, "world_meal_label_ne_called": 114}
+HEADLBL {"it": 2, "hear": 898, "labelled": 142, "item_meal": 29, "item_meal_label_ne_called": 0, "world_meal": 113, "world_meal_label_ne_called": 108}
+PASS flag-ON: item-meal labels == called sector in every update; labelled = item + world; world-meal labels 364 of 443 ; of those != called sector 343
+PASS negative control: flag ON params differ from flag OFF (36864 steps)
+flag-ON eval exit 0
+PASS flag-ON chunked resume (20 + 10) == straight 30 bitwise
+INFO S13 1e8 own net, any-meal + head label, 1 update (exit 2):
+errors: 
+S20B CHECKS DONE 16:32:56

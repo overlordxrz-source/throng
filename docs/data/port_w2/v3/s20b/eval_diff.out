@@ -1,0 +1,2 @@
+cfg keys differing: {'head_any_meal': (None, False), 'out': ('/Users/overlord/throng-backup/scratch/s20bchk/ref.ev.json', '/Users/overlord/throng-backup/scratch/s20bchk/new.ev.json')}
+PASS flag-off eval: all result keys equal in modes ['0', '3', '4'] ( 105 keys )

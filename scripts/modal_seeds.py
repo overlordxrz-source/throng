@@ -22,7 +22,7 @@ S20_XT = ("--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal 
           "--item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal")   # = F3-K2 minus --d4-side and --head-relabel-token, plus --mem-any-meal
 VARIANT_ENV = {"": {}, "f3": dict(XT_EXTRA="--offset-proj", REF_FILE="/mnt/runs/oracle/o0/f3_ref_mean.json", TWIN_FILE="/mnt/runs/oracle/o0/tw_eval_d12.json"),
                "f3k2": dict(XT_EXTRA="--offset-proj --demo-hearings 2", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json"),
-               "s20": dict(XT_FULL=S20_XT, X_EXTRA="--lr-anneal --ppo-diag", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json")}[VARIANT]
+               "s20": dict(XT_FULL=S20_XT, X_EXTRA="--lr-anneal --ppo-diag --head-any-meal", VERDICT="v3", REF_FILE="/mnt/runs/k2/ref_k2_mean.json", TWIN_FILE="/mnt/runs/twin/k2/tw_k2_eval_d12.json")}[VARIANT]
 REPO = "https://github.com/overlordxrz-source/throng.git"
 VOL = "/mnt/runs"
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(os.path.dirname(HERE), "docs", "data")
@@ -104,8 +104,17 @@ def smoke_chain(seed: int, env: dict) -> str:
     r = [run_seed.remote(seed, env, kill_after_leg1_s=30), run_seed.remote(seed, env, 0)]
     t0 = time.time(); r.append(run_seed.remote(seed, env, 0)); dt = time.time() - t0
     ok = "results already exist" in r[2]
-    line = f"=== SMOKE CHAIN {time.strftime('%H:%M:%S')}: call1 {r[0]!r} | call2 {r[1]!r} | call3 {r[2]!r} ({dt:.0f} s) | RETRY_SKIP {'PASS' if ok else 'FAIL'}\n"
-    volume.reload(); open(f"{VOL}/seeds/{env.get('OUTTAG', 'smoke')}/smoke_chain.out", "a").write(line); volume.commit()
+    volume.reload(); hl = "HEADLBL n/a"
+    if "--head-any-meal" in env.get("X_EXTRA", ""):                         # Cam Dec 12 ~20:10Z: the smoke must exercise the new head label
+        import json as _j
+        try:
+            L_ = [_j.loads(l.split(" ", 1)[1]) for l in open(f"{VOL}/seeds/{env.get('OUTTAG', 'smoke')}/s{seed}.log") if l.startswith("HEADLBL")]
+            hok = bool(L_) and all(d["item_meal_label_ne_called"] == 0 for d in L_) and sum(d["labelled"] for d in L_) > 0
+            hl = f"HEADLBL lines {len(L_)} labelled {sum(d['labelled'] for d in L_)} world {sum(d['world_meal'] for d in L_)} item_ne_called {sum(d['item_meal_label_ne_called'] for d in L_)} {'PASS' if hok else 'FAIL'}"
+        except Exception as e_:
+            hl = f"HEADLBL FAIL ({e_!r})"
+    line = f"=== SMOKE CHAIN {time.strftime('%H:%M:%S')}: call1 {r[0]!r} | call2 {r[1]!r} | call3 {r[2]!r} ({dt:.0f} s) | RETRY_SKIP {'PASS' if ok else 'FAIL'} | {hl}\n"
+    open(f"{VOL}/seeds/{env.get('OUTTAG', 'smoke')}/smoke_chain.out", "a").write(line); volume.commit()
     return line
 
 

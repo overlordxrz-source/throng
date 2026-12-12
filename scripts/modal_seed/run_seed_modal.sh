@@ -61,7 +61,7 @@ if [ "${VERDICT:-}" = v3 ]; then   # ---- MEASUREMENT RULE v3 (Cam Nov 24 ~23:55
     [ -f $E ] || $PY w2/learner_w2_rl2.py ${=X} --seed $S --init-params $P --d-fixed 12 --eval-necessity 0 --out $E >> $M/v3_s${S}.log 2>&1
     [ -f $EL ] || $PY w2/learner_w2_rl2.py ${=X} --seed $S --init-params $P --d-fixed 12 --eval-necessity 0,3,4 --eval-steps $V3_ES --out $EL >> $M/v3_s${S}.log 2>&1
     BAR_ES=$V3_ES python3 $BAR/bar3v3.py $E $EL $REF_FILE $TWIN_FILE > $M/v3_s${S}_${K}e7_bar.json
-    echo "V3 S$S ${K}e7 LABELS $(python3 -c "import json;m=json.load(open('$EL'))['modes']['0'];print({k: m.get(k) for k in ('solved_records','solved_records_wrong','wrong_label_rate','solved_records_dem','solved_records_wrong_dem')})")"
+    echo "V3 S$S ${K}e7 LABELS $(python3 -c "import json;m=json.load(open('$EL'))['modes']['0'];g=lambda k: m.get(k) or 0;c=m.get('closures',{});cd=[c.get(n+'_dem',[0,0]) for n in ('item','tmax','death')];sw,sr,sd,srd=g('solved_records'),g('solved_records_wrong'),g('solved_records_dem'),g('solved_records_wrong_dem');print(dict(solved=sw,wrong=sr,rate_all=sr/max(sw,1),rate_dem=srd/max(sd,1),rate_nd=(sr-srd)/max(sw-sd,1),dem_item_bouts_world_first=cd[0][1]/max(cd[0][0],1),dem_bouts_world_meal_any_close=sum(x[1] for x in cd)/max(sum(x[0] for x in cd),1),closures_dem=dict(zip(('item','tmax','death'),cd))))")"
     echo "V3 S$S ${K}e7 BAR $(python3 -c "import json;b=json.load(open('$M/v3_s${S}_${K}e7_bar.json'));print({k: b[k] for k in ('true_nd','shuffled_nd','wiped_nd','need','life_ratio','life_lb','head_later','bouts_nd','PASS')})") $(date '+%H:%M:%S')"
   done
   VB=(); for K in ${=V3_KS}; do VB+=($M/v3_s${S}_${K}e7_bar.json); done
