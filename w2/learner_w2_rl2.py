@@ -93,6 +93,7 @@ def main():
     ap.add_argument("--head-relabel-token", action="store_true", help="Cam/M Nov 16: cross-hearing relabel of the head (own record buffer only)")
     ap.add_argument("--d4-side", action="store_true", help="Cam Nov 18 (M card yes, stage 1): the D4-tied side path for the ep learner (w2/d4.py EpAgentDevD4; 8 GRU streams)")
     ap.add_argument("--lr-anneal", action="store_true", help="Cam Nov 17 ~19:10Z G2: LR linear lr -> --lr-end over --lr-anneal-len steps from max(--lr-anneal-after, the step the frontier first reaches --lr-anneal-frontier), then held (w2/lr_anneal.py); needs --target-kl")
+    ap.add_argument("--ppo-diag", action="store_true", help="Cam Dec 12 ~00:45Z item 1a: per update log PPODIAG = in-bout policy entropy (rollout params), all-minibatch k3 KL (mean, median) and clipfrac (|ratio-1| > .2) of the post-update params on the WHOLE batch; a separate jitted pass after the update (the update graph and the params are untouched)")
     ap.add_argument("--lr-end", type=float, default=3e-5); ap.add_argument("--lr-anneal-after", type=float, default=5e7); ap.add_argument("--lr-anneal-len", type=float, default=5e7)
     ap.add_argument("--lr-anneal-frontier", type=float, default=24.0, help="the frontier that triggers t24 (24; lowered only in the G2 checks)")
     ap.add_argument("--lr-anneal-stop", action="store_true", help="G2 learner run length: end the run (normally, as at --steps) at the anneal start + --lr-anneal-len; --steps is the cap")
@@ -287,6 +288,24 @@ def main():
         (_, kl), g = jax.value_and_grad(lambda q: (lambda o: (o[0].mean(), o[1].mean()))(jax.vmap(lambda b_: seq_loss(q, b_, True))(bt)), has_aux=True)(pp_)
         u, os2 = opt.update(g, os_, pp_); u = jax.tree_util.tree_map(lambda x_: x_ * sc, u); return optax.apply_updates(pp_, u), os2, kl
 
+    def seq_lg(pp_, bt):                                                    # --ppo-diag only: the policy logits of a replay (no loss)
+        if ep and KV:
+            return seq_loss_kv(pp_, bt)[0]
+        def body(hc, xa):
+            xx, f, hm = xa; hc = jnp.where(f > 0, 0.0, hc)
+            hh = jnp.concatenate([hc, hm[HG:]]) if ep else hc
+            h2, lg, v, aux = rnet.apply(pp_, hh, xx); return h2[:HG], lg
+        return jax.lax.scan(body, bt["h0"][:HG], (bt["x"], bt["first"], bt["hm"]))[1]
+
+    @jax.jit
+    def ppo_diag(p0_, p1_, bt):                                             # p0_ = the rollout params, p1_ = after this update
+        def one(b_):
+            l0 = jax.nn.log_softmax(seq_lg(p0_, b_)); l1 = jax.nn.log_softmax(seq_lg(p1_, b_))
+            d_ = jnp.take_along_axis(l1, b_["act"][:, None], 1)[:, 0] - b_["lp"]
+            return -(jnp.exp(l0) * l0).sum(-1), (jnp.exp(d_) - 1) - d_, (jnp.abs(jnp.exp(jnp.clip(d_, -20.0, 20.0)) - 1) > 0.2).astype(jnp.float32), (b_["x"][..., 108] > 0).astype(jnp.float32)
+        e_, k_, c_, ib_ = jax.vmap(one)(bt)
+        return dict(ent_inbout=(e_ * ib_).sum() / jnp.maximum(ib_.sum(), 1.0), ent_all=e_.mean(), kl_mean=k_.mean(), kl_median=jnp.median(k_), clipfrac=c_.mean(), frac_inbout=ib_.mean())
+
     # ------------------------------------------------------------------ evaluation on the necessity lives / keys
     if a.eval_necessity:
         def run_eval(pp_, seed, mode):
@@ -441,6 +460,8 @@ def main():
         if a.target_kl is not None:
             dpar = float(sum(jnp.abs(x1 - x0).sum() for x1, x0 in zip(jax.tree_util.tree_leaves(p), jax.tree_util.tree_leaves(p_prev))))
             print("TKL", json.dumps(dict(it=it, mb_done=n_mb, mb_total=(0 if nupd else a.epochs * a.minibatches), kl_stop=kl_stop, dparam=dpar, **(dict(lr=LR_T, t24=t24) if a.lr_anneal else {}))), flush=True)
+        if a.ppo_diag:
+            print("PPODIAG", json.dumps(dict(it=it, **{k_: float(v_) for k_, v_ in ppo_diag(p_prev, p, bt).items()})), flush=True)
         if not all(bool(jnp.isfinite(l_).all()) for l_ in jax.tree_util.tree_leaves(p)):
             p, ost = p_prev, o_prev; nan_run += 1; print(f"NAN_SKIP {it}", flush=True)
             if nan_run >= 10:
