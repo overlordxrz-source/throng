@@ -1,0 +1,5 @@
+Dec 11 20:36:58 spawn R0 cap 1.10
+Dec 11 20:37:13 spawn R1 cap 1.40
+Dec 11 20:38:01 rescue finish-watch (re)started
+Dec 12 01:42:35 R0 has no exit line: server timeout fired ~40 s after its control eval finished; Modal's retry crashed at volume.reload (open run.out). Finished by hand.
+Dec 12 01:42:56 rescue apps stop requested; DRIVER DONE (by hand)

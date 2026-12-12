@@ -11711,6 +11711,42 @@ more expensive, because it produces publishable-looking nulls.
       3 digits) p .30; R0's mean in-bout entropy over its last 200 updates < its first 200 p .55; R1's in-bout entropy
       ends higher than R0's p .65.
     - Stop rule: none mid-run (2 legs). A crash or cap hit = report, no relaunch without Cam.
+- **RESULT (entry stamped Dec 12 01:43:59 EST): LATE-STABILITY RESCUE TEST: R0 DID NOT RE-COLLAPSE -> Cam's branch 3 (the collapse is a
+  chance event; the test is uninformative about the anneal; Cam rules).** Files `docs/data/port_w2/v3/rescue/` (R0/, R1/,
+  `rescue_read.py`, `rescue_read.txt`, `rescue_launch.out`).
+  - Launch: both spawners exited; deploy + spawn. Container start lines: R0 cap $1.1 = 3760 s, R1 cap $1.4 = 4786 s. Both
+    copied the S12 8e7 checkpoint (sha1 37684eb37aef). Legs crossed 9e7 on their own (R0 28.1 min, R1 33.6 min; R1 under
+    the 37-min warning).
+  - v3 eval (mode 0, d12, 24k, Modal), nd | cardinal | diagonal:
+
+    | | 9e7 | 1e8 |
+    |---|---|---|
+    | S12 original | .8386 / .986 / .682 | .7607 / .872 / .644 |
+    | R0 (constant 3e-4) | **.9777** / .990 / .966 | **.9561** / .962 / .950 |
+    | R1 (anneal 1.38e-4 -> 3e-5) | **.9476** / .961 / .934 | **.9768** / .988 / .965 |
+
+  - Positive control: S12's original 9e7 params re-evaluated in R0's container = .8386 (exact).
+  - REPLAY: R0 equals S12's original log for 1 update only (it 9766: mb_done 16 / 16, dparam 114.8 / 114.7). It diverges
+    from the 2nd (28 vs 24 minibatches). Float noise alone re-draws the trajectory, so the collapse is NOT fixed in the 8e7
+    state. One re-draw held at .956.
+  - PPODIAG (mean of first / last 200 updates; 1/8 of each batch):
+    - R0: in-bout entropy .591 -> .638; KL median .0026 -> .0026; clipfrac .141 -> .126. Cut .246 in both legs (S12: .245).
+    - R1: in-bout entropy .521 -> .493; KL median .0016 -> .0006; clipfrac .072 -> .024. Cut .012 / .001 (the target-KL
+      no longer binds); late dparam ~23 vs R0 ~177.
+  - Reading (Cam's, registered): R0 >= .92 -> the collapse is chaotic (float-noise sensitive) and the test is
+    uninformative about whether the anneal fixes it. Report; Cam rules. R1 held, but without a collapsing control that says
+    only that the anneal does no harm here.
+  - Scores: R0 re-collapses (mine .60, Cam .55): MISS. R0 >= .92 (mine .25): occurred. R1 1e8 >= .95 (.55): HIT.
+    R1 given R0 collapse: N/A. R0's first 3 TKL lines = S12's (.30): MISS (1 of 3). R0's in-bout entropy falls (.55): MISS
+    (rose). R1's entropy ends above R0's (.65): MISS (.493 vs .638).
+  - Cost: ledgers R0 3,757 s ($1.10), R1 4,363 s ($1.28) = $2.38 of $2.5.
+  - INFRA (no data lost):
+    - R0's server-side timeout (3,760 s from container start) fired about 40 s after its last item (the control eval) had
+      been written. It fired before the in-container ledger did.
+    - Modal's automatic retry then crashed at `volume.reload()` ("open files: rescue/R0/run.out"). So R0 has no exit line,
+      and the finish-watch waited on it. I finished by hand: copied back, stopped both apps, cleared the cron slot.
+    - Fix for next time: the watcher's done pattern should also accept the control line or a closed ledger. The control
+      should be dropped or the cap given 5 min of slack.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

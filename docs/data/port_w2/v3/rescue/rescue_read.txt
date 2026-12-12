@@ -1,0 +1,15 @@
+== R0: TKL 2442 (unique its 2442), PPODIAG 2442
+  replay: first 1 its identical to S12's original (mb_done, dparam to 1e-3); first 3 R0 vs S12: [(16, 114.8), (28, 198.0), (32, 206.8)] [(16, 114.7), (24, 172.3), (11, 84.8)]
+  first200      {'ent_inbout': 0.5908, 'ent_all': 1.2406, 'kl_mean': 0.0122, 'kl_median': 0.0026, 'clipfrac': 0.1405}
+  leg9 last200  {'ent_inbout': 0.5687, 'ent_all': 1.2787, 'kl_mean': 0.0121, 'kl_median': 0.0028, 'clipfrac': 0.1365}
+  last200       {'ent_inbout': 0.6376, 'ent_all': 1.2994, 'kl_mean': 0.0114, 'kl_median': 0.0026, 'clipfrac': 0.1258}
+  cut fraction leg9 / leg10: 0.246 0.246
+== R1: TKL 2442 (unique its 2442), PPODIAG 2442
+  first200      {'ent_inbout': 0.5207, 'ent_all': 1.2293, 'kl_mean': 0.0066, 'kl_median': 0.0016, 'clipfrac': 0.0724}
+  leg9 last200  {'ent_inbout': 0.5362, 'ent_all': 1.222, 'kl_mean': 0.0053, 'kl_median': 0.0012, 'clipfrac': 0.0554}
+  last200       {'ent_inbout': 0.4928, 'ent_all': 1.2291, 'kl_mean': 0.0028, 'kl_median': 0.0006, 'clipfrac': 0.0244}
+  cut fraction leg9 / leg10: 0.012 0.001
+== S12 original cut leg9 / leg10: 0.245 0.245
+9e7  S12 nd 0.8386 card 0.986 diag 0.682 n 4220 | R0 nd 0.9777 card 0.99 diag 0.966 n 5466 | R1 nd 0.9476 card 0.961 diag 0.934 n 4259
+10e7  S12 nd 0.7607 card 0.872 diag 0.644 n 3515 | R0 nd 0.9561 card 0.962 diag 0.95 n 5242 | R1 nd 0.9768 card 0.988 diag 0.965 n 4218
+control: S12 original 9e7 re-evaluated in R0's container 0.8386

@@ -1,0 +1,10 @@
+=== container start 01:37:22 arm R1 extra '--lr-anneal' cap $1.4 = 4786s used 0s remaining 4786s
+=== copied S12 8e7 checkpoint (sha1 37684eb37aef)
+RESCUE R1 start 01:37:22 X: --learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --head-relabel-token --d4-side --offset-proj --demo-hearings 2 --no-nav --target-kl 0.015 --ppo-diag --lr-anneal
+RESCUE R1 9e7 frontier 24.0 last200 ent_inbout 0.5362 kl_med 0.0012 clipfrac 0.055 TKL {"it": 10986, "mb_done": 32, "mb_total": 32, "kl_stop": null, "dparam": 56.16408157348633, "lr": 8.40145152e-05, "t24": 22282240.0} 02:10:58
+RESCUE R1 10e7 frontier 24.0 last200 ent_inbout 0.4928 kl_med 0.0006 clipfrac 0.024 TKL {"it": 12207, "mb_done": 32, "mb_total": 32, "kl_stop": null, "dparam": 23.337480545043945, "lr": 3.0001382399999998e-05, "t24": 22282240.0} 02:44:40
+RESCUE R1 TRAINING DONE 02:44:40
+RESCUE R1 10e7 EVAL {'nd': 0.9768, 'card': 0.9884, 'diag': 0.9646, 'n': 4218, 'bysec': [np.float64(0.989), np.float64(0.966), np.float64(0.988), np.float64(0.957), np.float64(0.987), np.float64(0.966), np.float64(0.991), np.float64(0.969)]} 02:47:18
+RESCUE R1 9e7 EVAL {'nd': 0.9476, 'card': 0.9613, 'diag': 0.9341, 'n': 4259, 'bysec': [np.float64(0.958), np.float64(0.932), np.float64(0.961), np.float64(0.946), np.float64(0.961), np.float64(0.927), np.float64(0.966), np.float64(0.931)]} 02:49:56
+RESCUE R1 EVALS DONE 02:49:56
+=== container exit 0  02:50:05
