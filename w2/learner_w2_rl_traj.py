@@ -100,6 +100,7 @@ def main():
     ap.add_argument("--moves8", action="store_true", help="Cam Nov 17 L2: 8-way movement (rec learner only); see port_w2.py")
     ap.add_argument("--d-move", type=float, default=None, help="Cam Nov 17 D1: override env.Cfg.d_move")
     ap.add_argument("--lookahead", type=float, default=0.0); ap.add_argument("--la-max", type=int, default=12); ap.add_argument("--stop-at", type=float, default=0.0)
+    ap.add_argument("--mem-any-meal", action="store_true", help="Cam Dec 12 ~07:15Z stage 2.0: the hearing record closes at the FIRST meal of ANY food in the bout (w2/named_item.any_meal_write), else at T_max; default = the called-item close")
     ap.add_argument("--head-relabel-token", action="store_true", help="Cam/M Nov 16: cross-hearing relabel of the head (own record buffer only)")
     a = ap.parse_args()
     assert not (a.offset_proj and a.offset_wide), '--offset-proj and --offset-wide are exclusive'
@@ -145,7 +146,7 @@ def main():
         tok = code[jnp.arange(N), item["sec"]]; oh = jax.nn.one_hot(tok, 8).astype(jnp.int32) * opened[:, None]
         dem_on = opened & a.demonstrator & (jnp.zeros(N, jnp.int32) < K)
         return dict(s=s, item=item, h=jnp.zeros((N, Hd)), pa=jnp.zeros(N, jnp.int32), pr=jnp.zeros(N), code=code,
-                    dem_pos=s.pos, dem_on=dem_on, hcnt=oh, gen=jnp.zeros(N, bool), lost=jnp.zeros(N, bool), hok=jnp.zeros(N, bool))
+                    dem_pos=s.pos, dem_on=dem_on, hcnt=oh, gen=jnp.zeros(N, bool), recw=jnp.zeros(N, bool), lost=jnp.zeros(N, bool), hok=jnp.zeros(N, bool))
 
     def step(pp_, c, k, dfront, mode):
         s, item, h, pa, pr, code = c["s"], c["item"], c["h"], c["pa"], c["pr"], c["code"]
@@ -183,12 +184,15 @@ def main():
         dead = ~s2.alive; age_close = s2.age
         s3 = s2._replace(energy=jnp.where(dead, cfg.E0, s2.energy), age=jnp.where(dead, 0, s2.age), alive=jnp.ones(N, bool))
         item2, closed, opened = NI.close_and_open(item, on_item, dead, s3, k3, dfn_of(dfront), L, gated, H)
-        wflag = closed & ~dead
+        if a.mem_any_meal:
+            wflag, wate, recw2 = NI.any_meal_write(item["act"], c["recw"], on_item, info["take"] > 0, closed, dead)
+        else:
+            wflag, wate, recw2 = closed & ~dead, on_item, c["recw"]
         if ep:                                                              # the inborn write: one raw record per closed bout
             wslot = h2[:, HG + a.slots * 11].astype(jnp.int32) % a.slots
             disp = NI.torus(s3.pos - item["start"], L).astype(jnp.float32)
-            wrec = jnp.concatenate([jax.nn.one_hot(tok_now, 8), disp / 24.0, on_item[:, None].astype(jnp.float32)], 1)
-            h2 = NI.mem_write(h2, HG, a.slots, 11, wflag, tok_now, disp, on_item)
+            wrec = jnp.concatenate([jax.nn.one_hot(tok_now, 8), disp / 24.0, wate[:, None].astype(jnp.float32)], 1)
+            h2 = NI.mem_write(h2, HG, a.slots, 11, wflag, tok_now, disp, wate)
         else:
             wslot = jnp.zeros(N, jnp.int32); wrec = jnp.zeros((N, 11))
         ncode = jax.vmap(lambda kk: jax.random.permutation(kk, 8))(jax.random.split(k4, N))
@@ -214,12 +218,12 @@ def main():
         doff = NI.torus(c["dem_pos"] - s.pos, L); inview = jnp.abs(doff).max(-1) <= NI.R
         lost_now = c["lost"] | (c["dem_on"] & item["act"] & ~inview)          # DIAG: the parent left the 7x7 view during this bout
         hok_now = jnp.where(hear_now, hl.argmax(-1) == item["sec"], c["hok"])  # DIAG: the head's top sector at the hearing was right
-        c2 = dict(s=s3, item=item2, h=h3, pa=act, pr=r, code=code2, dem_pos=dem_pos, dem_on=dem_on, hcnt=hcnt, gen=gen2,
+        c2 = dict(s=s3, item=item2, h=h3, pa=act, pr=r, code=code2, dem_pos=dem_pos, dem_on=dem_on, hcnt=hcnt, gen=gen2, recw=recw2,
                   lost=jnp.where(opened | closed, False, lost_now), hok=jnp.where(opened | closed, False, hok_now))
         info_ = dict(lg=lg, lgn=lgn, lgp=lgp, x=x, act=act, lp=lp, v=v, r=r, dead=dead.astype(jnp.float32), h=h, ate=on_item & ~dead, closed=closed & ~dead, gain=gain, pd=pd,
                      es=item["es"], d=item["d"], inb=item["act"], dem=c["dem_on"] & item["act"], hear=hear_now, first=first_hear, sec=item["sec"], hl=hl, age=age_close, alive=s.alive,
                      wflag=wflag, wslot=wslot, wrec=wrec, hung=closed & ~dead & ~item["sat"], hate=on_item & ~dead & ~item["sat"],
-                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now, lost=lost_now, hok=hok_now)
+                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), solw=wflag & wate, solwrong=wflag & wate & ~jnp.all(s3.pos == item["pos"], -1), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now, lost=lost_now, hok=hok_now)
         return c2, info_
 
     def rollout_world(pp_, c, key, dfront):

@@ -90,6 +90,7 @@ def main():
     ap.add_argument("--d-fixed", type=int, default=0); ap.add_argument("--eval-d-max", type=int, default=12)
     ap.add_argument("--out", required=True)
     ap.add_argument("--lookahead", type=float, default=0.0); ap.add_argument("--la-max", type=int, default=12); ap.add_argument("--stop-at", type=float, default=0.0)
+    ap.add_argument("--mem-any-meal", action="store_true", help="Cam Dec 12 ~07:15Z stage 2.0: the hearing record closes at the FIRST meal of ANY food in the bout (w2/named_item.any_meal_write), else at T_max; default = the called-item close")
     ap.add_argument("--head-relabel-token", action="store_true", help="Cam/M Nov 16: cross-hearing relabel of the head (own record buffer only)")
     ap.add_argument("--d4-side", action="store_true", help="Cam Nov 18 (M card yes, stage 1): the D4-tied side path for the ep learner (w2/d4.py EpAgentDevD4; 8 GRU streams)")
     ap.add_argument("--lr-anneal", action="store_true", help="Cam Nov 17 ~19:10Z G2: LR linear lr -> --lr-end over --lr-anneal-len steps from max(--lr-anneal-after, the step the frontier first reaches --lr-anneal-frontier), then held (w2/lr_anneal.py); needs --target-kl")
@@ -144,7 +145,7 @@ def main():
         tok = code[jnp.arange(N), item["sec"]]; oh = jax.nn.one_hot(tok, 8).astype(jnp.int32) * opened[:, None]
         dem_on = opened & a.demonstrator & (jnp.zeros(N, jnp.int32) < K)
         return dict(s=s, item=item, h=jnp.zeros((N, Hd)), pa=jnp.zeros(N, jnp.int32), pr=jnp.zeros(N), code=code,
-                    dem_pos=s.pos, dem_on=dem_on, hcnt=oh, gen=jnp.zeros(N, bool))
+                    dem_pos=s.pos, dem_on=dem_on, hcnt=oh, gen=jnp.zeros(N, bool), recw=jnp.zeros(N, bool))
 
     def step(pp_, c, k, dfront, mode):
         s, item, h, pa, pr, code = c["s"], c["item"], c["h"], c["pa"], c["pr"], c["code"]
@@ -176,12 +177,15 @@ def main():
         dead = ~s2.alive; age_close = s2.age
         s3 = s2._replace(energy=jnp.where(dead, cfg.E0, s2.energy), age=jnp.where(dead, 0, s2.age), alive=jnp.ones(N, bool))
         item2, closed, opened = NI.close_and_open(item, on_item, dead, s3, k3, dfn_of(dfront), L, gated, H)
-        wflag = closed & ~dead
+        if a.mem_any_meal:
+            wflag, wate, recw2 = NI.any_meal_write(item["act"], c["recw"], on_item, info["take"] > 0, closed, dead)
+        else:
+            wflag, wate, recw2 = closed & ~dead, on_item, c["recw"]
         if ep:                                                              # the inborn write: one raw record per closed bout
             wslot = h2[:, HG + a.slots * 11].astype(jnp.int32) % a.slots
             disp = NI.torus(s3.pos - item["start"], L).astype(jnp.float32)
-            wrec = jnp.concatenate([jax.nn.one_hot(tok_now, 8), disp / 24.0, on_item[:, None].astype(jnp.float32)], 1)
-            h2 = NI.mem_write(h2, HG, a.slots, 11, wflag, tok_now, disp, on_item)
+            wrec = jnp.concatenate([jax.nn.one_hot(tok_now, 8), disp / 24.0, wate[:, None].astype(jnp.float32)], 1)
+            h2 = NI.mem_write(h2, HG, a.slots, 11, wflag, tok_now, disp, wate)
         else:
             wslot = jnp.zeros(N, jnp.int32); wrec = jnp.zeros((N, 11))
         ncode = jax.vmap(lambda kk: jax.random.permutation(kk, 8))(jax.random.split(k4, N))
@@ -204,11 +208,11 @@ def main():
         dem_pos = jnp.where(opened[:, None], s3.pos, jnp.where(c["dem_on"][:, None], dem_mv, c["dem_pos"]))
         gen_now = c["gen"] | (item["act"] & (info["take"] > 0))               # generic (world) food eaten during this bout
         gen2 = jnp.where(opened | closed, False, gen_now)
-        c2 = dict(s=s3, item=item2, h=h3, pa=act, pr=r, code=code2, dem_pos=dem_pos, dem_on=dem_on, hcnt=hcnt, gen=gen2)
+        c2 = dict(s=s3, item=item2, h=h3, pa=act, pr=r, code=code2, dem_pos=dem_pos, dem_on=dem_on, hcnt=hcnt, gen=gen2, recw=recw2)
         info_ = dict(x=x, act=act, lp=lp, v=v, r=r, dead=dead.astype(jnp.float32), h=h, ate=on_item & ~dead, closed=closed & ~dead, gain=gain, pd=pd,
                      es=item["es"], d=item["d"], inb=item["act"], dem=c["dem_on"] & item["act"], hear=hear_now, first=first_hear, sec=item["sec"], hl=hl, age=age_close, alive=s.alive,
                      wflag=wflag, wslot=wslot, wrec=wrec, hung=closed & ~dead & ~item["sat"], hate=on_item & ~dead & ~item["sat"],
-                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now)
+                     demstep=c["dem_on"] & item["act"], demfar=c["dem_on"] & item["act"] & (jnp.abs(NI.torus(c["dem_pos"] - s.pos, L)).max(-1) > 2), solw=wflag & wate, solwrong=wflag & wate & ~jnp.all(s3.pos == item["pos"], -1), cl_item=closed & on_item, cl_death=closed & dead, cl_tmax=closed & ~on_item & ~dead, gen=gen_now)
         return c2, info_
 
     def rollout_world(pp_, c, key, dfront):
@@ -325,7 +329,8 @@ def main():
                          h1=A["h1"] + (ok & f["first"]).sum(), n1=A["n1"] + f["first"].sum(),
                          hL=A["hL"] + (ok & f["hear"] & ~f["first"]).sum(), nL=A["nL"] + (f["hear"] & ~f["first"]).sum(),
                          ateD=A["ateD"] + (f["ate"] & f["dem"]).sum(), closedD=A["closedD"] + (f["closed"] & f["dem"]).sum(),
-                         cd=A["cd"] + (dh * f["closed"][:, None]).sum(0), ad=A["ad"] + (dh * f["ate"][:, None]).sum(0))
+                         cd=A["cd"] + (dh * f["closed"][:, None]).sum(0), ad=A["ad"] + (dh * f["ate"][:, None]).sum(0),
+                         solw=A["solw"] + f["solw"].sum(), solwrong=A["solwrong"] + f["solwrong"].sum(), solwD=A["solwD"] + (f["solw"] & f["dem"]).sum(), solwrongD=A["solwrongD"] + (f["solwrong"] & f["dem"]).sum())
                 for nm_, m_ in (("item", f["cl_item"]), ("tmax", f["cl_tmax"]), ("death", f["cl_death"])):
                     for dn_, dm_ in (("all", jnp.ones(N, bool)), ("dem", f["dem"])):
                         A = dict(A, **{f"c_{nm_}_{dn_}": A[f"c_{nm_}_{dn_}"] + (m_ & dm_).sum(), f"g_{nm_}_{dn_}": A[f"g_{nm_}_{dn_}"] + (m_ & dm_ & f["gen"]).sum()})
@@ -335,7 +340,7 @@ def main():
                          cnt=jnp.where(end, 0.0, cnt))
                 return (c2, A), None
             z = jnp.float32(0.0)
-            A0 = dict(ate2hN=z, closed2hN=z, ate2hNs=jnp.zeros(8), closed2hNs=jnp.zeros(8), ate2h=z, closed2h=z, ateh=z, closedh=z, demstep=z, demfar=z, **{f"{p_}_{n_}_{d_}": z for p_ in ("c", "g") for n_ in ("item", "tmax", "death") for d_ in ("all", "dem")}, alive=z, deaths=z, oldage=z, ateD=z, closedD=z, cnt=jnp.zeros(N), mx=z, ovf=z, over=z, recs=z, paid=z, ate=z, closed=z, ate2=z, closed2=z, h1=z, n1=z, hL=z, nL=z, cd=jnp.zeros(25), ad=jnp.zeros(25))
+            A0 = dict(solw=z, solwrong=z, solwD=z, solwrongD=z, ate2hN=z, closed2hN=z, ate2hNs=jnp.zeros(8), closed2hNs=jnp.zeros(8), ate2h=z, closed2h=z, ateh=z, closedh=z, demstep=z, demfar=z, **{f"{p_}_{n_}_{d_}": z for p_ in ("c", "g") for n_ in ("item", "tmax", "death") for d_ in ("all", "dem")}, alive=z, deaths=z, oldage=z, ateD=z, closedD=z, cnt=jnp.zeros(N), mx=z, ovf=z, over=z, recs=z, paid=z, ate=z, closed=z, ate2=z, closed2=z, h1=z, n1=z, hL=z, nL=z, cd=jnp.zeros(25), ad=jnp.zeros(25))
             (cF, A), _ = jax.lax.scan(body, (c, A0), jax.random.split(jax.random.fold_in(key, 2), a.eval_steps))
             cnt = A["cnt"]                                                   # lives still open at the end of the horizon
             A = dict(A, ovf=A["ovf"] + (cnt > a.slots).sum(), over=A["over"] + jnp.maximum(cnt - a.slots, 0.0).sum(), recs=A["recs"] + cnt.sum())
@@ -353,6 +358,8 @@ def main():
                        hungry_bouts_2nd_half=float(tot["closed2h"]),
                        hungry_reach_2nd_half_nd=float(tot["ate2hN"] / max(tot["closed2hN"], 1)), hungry_bouts_2nd_half_nd=float(tot["closed2hN"]),   # v3: non-demonstrated bouts only
                        hungry_reach_2nd_half_nd_bysec=[float(tot["ate2hNs"][s_] / max(tot["closed2hNs"][s_], 1)) for s_ in range(8)], hungry_bouts_2nd_half_nd_bysec=[float(v_) for v_ in tot["closed2hNs"]],
+                       solved_records=float(tot["solw"]), solved_records_wrong=float(tot["solwrong"]), wrong_label_rate=float(tot["solwrong"] / max(tot["solw"], 1)),
+                       solved_records_dem=float(tot["solwD"]), solved_records_wrong_dem=float(tot["solwrongD"]),   # Cam Dec 12 4a: solved = written with ate 1; wrong = stored spot != the item
                        demo_steps=float(tot["demstep"]), demo_frac_parent_over_2_cells=float(tot["demfar"] / max(tot["demstep"], 1)),
                        closures={f"{n_}_{d_}": [float(tot[f"c_{n_}_{d_}"]), float(tot[f"g_{n_}_{d_}"])] for n_ in ("item", "tmax", "death") for d_ in ("all", "dem")},
                        max_records_per_life=float(max(q["mx"] for q in per)), lives_overflowing=float(tot["ovf"]),
@@ -373,6 +380,8 @@ def main():
     if Ck is not None:
         tj = lambda t_: jax.tree_util.tree_map(jnp.asarray, t_)  # noqa: E731
         p, ost, c, key = tj(Ck["p"]), tj(Ck["ost"]), tj(Ck["c"]), jnp.asarray(Ck["key"])
+        if "recw" not in c:                                                 # checkpoints written before --mem-any-meal existed (unused when the flag is off)
+            c = dict(c, recw=jnp.zeros(c["code"].shape[:-1], bool))   # (W, N), batched like every world field
         dfront, recent, steps, it, curve = Ck["dfront"], Ck["recent"], Ck["steps"], Ck["it"], Ck["curve"]; rng.bit_generator.state = Ck["rng"]
         if "gate" in Ck:
             GATE.load(Ck["gate"])

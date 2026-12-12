@@ -133,3 +133,13 @@ def mem_write(h, off0, S_, R_, write, tok, disp, ate):
     mem = mem.at[ar, ptr].set(jnp.where(write[:, None], rec, mem[ar, ptr]))
     ptr2 = jnp.where(write, ptr + 1, ptr).astype(jnp.float32)
     return h.at[:, off0: off0 + S_ * R_].set(mem.reshape(n, -1)).at[:, off0 + S_ * R_].set(ptr2)
+
+
+def any_meal_write(item_act, recw, on_item, took, closed, dead):
+    """Stage 2.0 (Cam Dec 12 ~07:15Z item 4a; M's stage-2 default, Nov 15): the hearing record closes at the young's FIRST
+    meal of ANY food during the bout (the called item, or world food: env take > 0), else at the bout's close by T_max;
+    never at death; one record per bout. recw = a record was already written in this bout.
+    Returns (write, meal, recw_next): write = write a record this step; meal = its ate flag."""
+    meal = item_act & ~recw & (on_item | took) & ~dead
+    write = meal | (closed & ~dead & ~recw)
+    return write, meal, (recw | meal) & ~closed & ~dead
