@@ -11747,6 +11747,16 @@ more expensive, because it produces publishable-looking nulls.
       and the finish-watch waited on it. I finished by hand: copied back, stopped both apps, cleared the cron slot.
     - Fix for next time: the watcher's done pattern should also accept the control line or a closed ledger. The control
       should be dropped or the cap given 5 min of slack.
+- **CORRECTION to the rescue RESULT above (entry stamped Dec 12 01:46:39 EST; after the advisor's review).**
+  - "The collapse is a chance event under float noise" claimed more than n = 1 shows. What was shown:
+    - the 8e7 state does not force the collapse: one constant-LR re-draw held at .956;
+    - how often seeds collapse late is unmeasured: 1 of 3 seeds from scratch, 0 of 2 re-draws.
+  - Caveat on "float noise alone": R0 and S12 already differed slightly at update 1 (dparam 114.8 vs 114.7). That points
+    to GPU non-determinism. `--ppo-diag`'s bitwise neutrality was checked on CPU only. Cam's branch 3 is unchanged.
+  - Score fix: "R0 >= .92 (mine .25): occurred" is a HIT.
+  - Also in `docs/STAGE2_PLAN.md` (same review): random fostering during training would cut the learned speaker off from
+    both gain channels (lineage selection credits the birth lineage; inclusive fitness has k = 0 for unrelated young).
+    The plan now uses own-lineage rearing, with cross-fostering only as a probe; 2.1 may therefore produce inborn listening.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
