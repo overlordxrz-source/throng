@@ -1,0 +1,6 @@
+code 4cf46e6 dirty:  M w2/learner_w2_rl2.py 
+PASS resumed diag(1/8) == no diag, 5 updates
+PASS scratch diag(1/8) == 52d53b6, 2 updates
+PPODIAG lines 5 / TKL 5; PPODIAG {"it": 9766, "clipfrac": 0.1708984375, "ent_all": 1.3176100254058838, "ent_inbout": 0.7119026780128479, "frac_inbout": 0.1171875, "kl_mean": 0.014814005233347416, "kl_median": 0.002950608730316162}
+errors: /Users/overlord/throng-backup/scratch/diagchk/c2C.log:0 /Users/overlord/throng-backup/scratch/diagchk/c2R0.log:0 
+CHK2 DONE

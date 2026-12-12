@@ -1,0 +1,33 @@
+PASS C PPODIAG lines 2 = TKL lines 2
+PASS D PPODIAG lines 2 = TKL lines 2
+code 4cf46e6 dirty:  20:15:00
+R0 exit 5 TKL 5 20:15:23
+R0n exit 5 TKL 5 20:15:46
+R1 exit 5 TKL 5 20:16:15
+PASS R0 == R0n (ppo-diag leaves the resumed run bitwise unchanged)
+PASS R1 != R0 (anneal acts)
+LR_ANNEAL resume t24 22282240.0 (curve)
+TKL {"it": 9766, "mb_done": 32, "mb_total": 32, "kl_stop": null, "dparam": 102.52409362792969, "lr": 0.00013798341120000002, "t24": 22282240.0}
+R0 TKL:
+TKL {"it": 9766, "mb_done": 20, "mb_total": 32, "kl_stop": 0.015560667961835861, "dparam": 140.1204071044922}
+TKL {"it": 9767, "mb_done": 20, "mb_total": 32, "kl_stop": 0.01511659286916256, "dparam": 147.28042602539062}
+TKL {"it": 9768, "mb_done": 32, "mb_total": 32, "kl_stop": null, "dparam": 196.60107421875}
+TKL {"it": 9769, "mb_done": 29, "mb_total": 32, "kl_stop": 0.01566585712134838, "dparam": 173.6932830810547}
+TKL {"it": 9770, "mb_done": 32, "mb_total": 32, "kl_stop": null, "dparam": 180.0595703125}
+original S12 TKL after PAUSE_AT 80,003,072:
+TKL {"it": 9766, "mb_done": 16, "mb_total": 32, "kl_stop": 0.015216769650578499, "dparam": 114.73318481445312}
+TKL {"it": 9767, "mb_done": 24, "mb_total": 32, "kl_stop": 0.015841849148273468, "dparam": 172.27442932128906}
+TKL {"it": 9768, "mb_done": 11, "mb_total": 32, "kl_stop": 0.021141616627573967, "dparam": 84.8302993774414}
+PPODIAG {"it": 9766, "clipfrac": 0.1685791015625, "ent_all": 1.2713954448699951, "ent_inbout": 0.5209614038467407, "frac_inbout": 0.1370849609375, "kl_mean": 0.015967417508363724, "kl_median": 0.0030661821365356445}
+PPODIAG {"it": 9767, "clipfrac": 0.1429443359375, "ent_all": 1.2457300424575806, "ent_inbout": 0.4403096139431, "frac_inbout": 0.163330078125, "kl_mean": 0.013608802109956741, "kl_median": 0.0020768195390701294}
+PPODIAG {"it": 9768, "clipfrac": 0.1087646484375, "ent_all": 1.2643165588378906, "ent_inbout": 0.4451966881752014, "frac_inbout": 0.1407470703125, "kl_mean": 0.009694132953882217, "kl_median": 0.0025396645069122314}
+PPODIAG {"it": 9769, "clipfrac": 0.1981201171875, "ent_all": 1.2190895080566406, "ent_inbout": 0.44643568992614746, "frac_inbout": 0.1517333984375, "kl_mean": 0.01464742049574852, "kl_median": 0.003407120704650879}
+PPODIAG {"it": 9770, "clipfrac": 0.1705322265625, "ent_all": 1.2208305597305298, "ent_inbout": 0.5104700326919556, "frac_inbout": 0.1575927734375, "kl_mean": 0.013198163360357285, "kl_median": 0.003019392490386963}
+PPODIAG {"it": 9766, "clipfrac": 0.0924072265625, "ent_all": 1.2713954448699951, "ent_inbout": 0.5209614038467407, "frac_inbout": 0.1370849609375, "kl_mean": 0.007486123591661453, "kl_median": 0.0019585788249969482}
+PPODIAG {"it": 9767, "clipfrac": 0.0498046875, "ent_all": 1.2549982070922852, "ent_inbout": 0.4492698311805725, "frac_inbout": 0.1639404296875, "kl_mean": 0.005348344799131155, "kl_median": 0.0013121366500854492}
+PPODIAG {"it": 9768, "clipfrac": 0.079833984375, "ent_all": 1.2618672847747803, "ent_inbout": 0.4132407605648041, "frac_inbout": 0.145751953125, "kl_mean": 0.007100583054125309, "kl_median": 0.0024136602878570557}
+PPODIAG {"it": 9769, "clipfrac": 0.086181640625, "ent_all": 1.241678237915039, "ent_inbout": 0.514898419380188, "frac_inbout": 0.1510009765625, "kl_mean": 0.007331915199756622, "kl_median": 0.0021038055419921875}
+PPODIAG {"it": 9770, "clipfrac": 0.05322265625, "ent_all": 1.2122610807418823, "ent_inbout": 0.547601044178009, "frac_inbout": 0.19091796875, "kl_mean": 0.005551318172365427, "kl_median": 0.001079559326171875}
+original 8e7 ckpt untouched: 37684eb37aef
+errors: /Users/overlord/throng-backup/scratch/diagchk/R0.log:0 /Users/overlord/throng-backup/scratch/diagchk/R0n.log:0 /Users/overlord/throng-backup/scratch/diagchk/R1.log:0 
+RESUME CHK DONE 20:16:15

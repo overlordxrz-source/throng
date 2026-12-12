@@ -1,0 +1,14 @@
+start 20:12:17
+A 52d53b6 dirty: 
+A exit 0
+B/C/D 52d53b6 dirty:  M w2/learner_w2_rl2.py 
+B exit 0
+C exit 0
+D exit 0
+PASS A == B (flag-off unchanged)
+PASS A == C (flag-on params unchanged)
+PASS D != A (negative control ran and differs)
+PASS TKL lines A == C
+FAIL PPODIAG lines 2 {'it': 1, 'clipfrac': 0.3388671875, 'ent_all': 1.78115975856781, 'ent_inbout': 1.7811403274536133, 'frac_inbout': 0.9853515625, 'kl_mean': 0.01438693143427372, 'kl_median': 0.015232264995574951}
+errors: /Users/overlord/throng-backup/scratch/diagchk/A.log:0 /Users/overlord/throng-backup/scratch/diagchk/B.log:0 /Users/overlord/throng-backup/scratch/diagchk/C.log:0 /Users/overlord/throng-backup/scratch/diagchk/D.log:0 
+CHK DONE 20:13:21

@@ -11639,6 +11639,78 @@ more expensive, because it produces publishable-looking nulls.
     - The G2 run checks passed 14/14 on Nov 17 (`e1/g2_checks/RESULT_run2.txt`), incl. "rl2 flag-off == pre-merge". At 52d53b6 the flag-off path calls the original `upd_kl`; `upd_kl_sc` is used only with --lr-anneal (rl2 line 434).
     - CORRECTION to my registration above: I did NOT re-run a flag-off identity run on 52d53b6. A meaningful rerun has no pre-anneal baseline for the D4 ep learner; the Nov 17 checks + the code read are the evidence. No code was built (none needed).
   - Spend: b1 Dec about $17.2 + Nov $13.93, about $31 of $41. Guard CAP 27 (re-base Jan 1). Nothing else is running after S13's app stop.
+- **CAM (Dec 12 ~00:45Z) RECORDED + ITEM 1a RESULT + ITEM 1b REGISTERED (entry stamped Dec 11 20:36:49 EST, before launch).**
+  - (Times "~00:45Z" are from Cam's message header.)
+  - 0. STAGE 1 CONFIRMED (registered branch: S11 .932 PASS, S12 .857 FAIL reach-only, S13 .984 PASS). Cam's claim for the
+    record: with a scripted parent that demonstrates each word twice, a newborn with the inborn episodic memory plus three
+    stage-1-only helpers (relabel, called-food tie, D4 side tie) learns a random per-life code within one life and uses it
+    on non-demonstrated bouts at >= .9 x the perfect-input oracle, 2 of 3 seeds. Listening = 1.63x lifespan vs a
+    same-world deaf twin (LB ~1.5). The old 5.9 / 6.1 premiums are retired as confounded. Open: late instability in
+    2 of 3 seeds. Accepted: TWIN-K2 + the no-client route proof, checks a-d with corrections, guard stale limit 420 s,
+    long watchers in the cron slot. Cam's scores: S13 .60 HIT; both 11 & 12 .55 MISS; twin > 493 .80 HIT; life .85 HIT x3;
+    late hardening .55: cut-fraction arm MISS, entropy arm untested.
+  - 1a. RESULT: `--ppo-diag` BUILT (throng v3-k2-diag 3979abf = 52d53b6 + 21 lines in w2/learner_w2_rl2.py; local, unpushed;
+    first version 4cf46e6, then 3979abf below).
+    - Per update, one PPODIAG line: in-bout and all-step policy entropy (rollout params), k3 KL mean and median and
+      clipfrac (|ratio - 1| > .2) of the post-update params. A separate jitted pass after the update.
+    - It runs on EVERY 8TH SEQUENCE of the batch (3979abf). On the full batch (4cf46e6) it cost +49% per update on the laptop
+      (`time_arms.out`: s per update, resumed at 8e7: no diag 2.65, diag 3.94, diag + anneal 4.68). On 1/8 (`time_arms2.out`):
+      no diag 2.92, diag 2.76 (noise), diag + anneal 3.46 (R1 runs 800 / 800 minibatches vs 635 / 800: it never hits the cut).
+    - Checks (`docs/data/port_w2/v3/rescue/check_diag.out`, `check_resume.out` on 4cf46e6; `check_diag2.out` on the 1/8
+      version: resumed 8e7 diag == no diag bitwise over 5 updates, scratch == 52d53b6 bitwise over 2; f3k2 flags, seed 12):
+      - from scratch, 2 updates: params BITWISE equal for 52d53b6 (A), diag code flag off (B), flag on (C); TKL lines
+        A == C; negative control lr 3.1e-4 (D) differs. PPODIAG: one finite line per update.
+      - CORRECTION: check_diag.out's "FAIL PPODIAG lines 2" was my wrong expected count (3); the run makes 2 updates.
+        Re-checked against the TKL count: PASS.
+      - resumed from S12's REAL 8e7 checkpoint, 5 updates: flag on == flag off BITWISE; --lr-anneal resumes with
+        t24 22,282,240 (from the curve) and LR 1.3798e-4 at 80,003,072; R1 != R0. Checkpoint untouched (sha1 37684eb37aef).
+      - First run of the resume check failed on a missing --out (argparse exit 2; kept as check_resume_run1_noout.out).
+    - INFO: the laptop resume of R0 is NOT a replay of S12's Modal log from the first update on (it 9766: minibatches
+      20 vs 16 of 32, dparam 140 vs 115). CPU vs GPU numerics; on Modal (same GPU type and stack) R0 may track S12 longer.
+  - 1b. REGISTERED: LATE-STABILITY RESCUE TEST. Both arms resume S12's 8e7 checkpoint to 1e8 on L4, in parallel, one app
+    each (`scripts/modal_rescue.py`, `modal_spawn_rescue.py`, `modal_seed/run_rescue_modal.sh`; deploy + spawn; image =
+    52d53b6 clone + the 3979abf learner file, sha256 42d9b4df..., checked at build and in the container = the file check_diag2
+    tested; checkpoint sha1-checked).
+    - Training flags = seeds 11-13 exactly (f3k2 X, target-KL .015, 3000 s chunks) + `--ppo-diag`.
+    - R0 control: constant LR 3e-4.
+    - R1 anneal: `--lr-anneal` with the registered G2 values (lr-end 3e-5, after 5e7, length 5e7, frontier 24). S12's t24
+      = 22,282,240, so the anneal starts at 5e7. Exact LR: 1.380e-4 at 8e7, 1.110e-4 at 8.5e7, 8.40e-5 at 9e7,
+      5.70e-5 at 9.5e7, 3.00e-5 at 1e8 (linear in steps).
+    - Order in the container: both legs, then the eval at 1e8 (primary), then at 9e7, then (R0) the control.
+    - Eval: v3 eval, mode 0 (true calls), d12, 24k steps, the seeds' eval flags and eval
+      seeds (seed*1000 + w; independent of the mode list, so equal to the mode-0 part of the seeds' 0,3,4 eval). nd
+      reach and nd by orbit (cardinal / diagonal, bout-weighted) at 9e7 and 1e8, plus the PPODIAG logs.
+    - Positive control (R0 container, after its evals): S12's ORIGINAL 9e7 params under the same eval must give .8386.
+    - Info: R0's TKL lines vs S12's original log from it 9766 on (first iteration that differs; dparam ratio).
+    - RUN-ID: RESCUE-S12-R0 | seed 12 | recipe rescue-R0@52d53b6+3979abf | cap $1.10
+    - RUN-ID: RESCUE-S12-R1 | seed 12 | recipe rescue-R1@52d53b6+3979abf | cap $1.40
+    - Cap $2.5 total, split R0 $1.10 / R1 $1.40 (server-side timeouts 3,760 s / 4,786 s; at most 1 retry; ledger; one
+      item watch per app; guard). Cam capped the total; the split leans to R1 because it never hits the KL cut.
+    - Cost estimates (training per leg on Modal; S12's legs were 27.6 -> 30.8 min as the cut fell .322 -> .244, incl. ~2.5
+      min of per-leg trajectory evals the rescue does not run):
+      - R0 ~28 min per leg: 2 legs + 2 evals (~3 min each) + start ~2 min = ~64 min ($1.12); + control 3 min.
+      - R1: laptop ratio 1.18-1.25 -> ~33-35 min per leg; S12's leg time vs cut slope (41 min per unit cut) -> ~37-38.
+        2 legs + evals = ~76-84 min ($1.33-1.47).
+      - Total ~$2.45-2.6: AT the cap. Likely: R0 finishes training + the 1e8 eval (its 9e7 eval / control may be cut);
+        R1 finishes training (its evals may be cut).
+    - CAP-HIT BRANCHES (pre-registered):
+      - Training cut: the arm stops; the checkpoint (saved every 20 updates) is kept; report. Finishing needs Cam's go and a
+        new RUN-ID (top-up ~$0.3).
+      - Eval cut: the saved params are evaluated on the LAPTOP, labelled laptop numerics (laptop vs Modal differed by up to
+        .017 on S12). If a laptop number is within .02 of .85, .92 or .95, I do not call Cam's branch; the Modal eval is
+        then pending.
+      - Early warning: R1's 9e7 crossing is its launch check. If R1's leg 9 takes > 37 min, leg 10 + the 1e8 eval will not
+        fit in $1.40: I tell the operator at once with a ready top-up ask for Cam.
+    - R0 is a NEAR-REPLAY, not a fresh draw: it resumes the checkpoint's own RNG and data stream on the same GPU stack.
+      It tests whether the collapse survives a float-noise perturbation (TWIN-K2's resume matched "to float noise"),
+      so Cam's branch 3 ("chaotic") means float-noise sensitive.
+    - Reading (Cam's): R0 1e8 nd <= .85 AND R1 >= .95 -> the anneal is STANDARD for stage 2. R0 <= .85 and R1 also
+      collapses -> the anneal does not fix it; report. R0 >= .92 -> chaotic, uninformative; report; Cam rules.
+    - Predictions (mine): R0 re-collapses (1e8 nd <= .85) p .60 (Cam .55); R0 >= .92 p .25; R1 1e8 >= .95 p .55;
+      R1 >= .95 given R0 collapses p .55 (Cam .65); R0's first 3 TKL lines on Modal equal S12's (mb_done, dparam to
+      3 digits) p .30; R0's mean in-bout entropy over its last 200 updates < its first 200 p .55; R1's in-bout entropy
+      ends higher than R0's p .65.
+    - Stop rule: none mid-run (2 legs). A crash or cap hit = report, no relaunch without Cam.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
