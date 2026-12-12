@@ -49,7 +49,7 @@ volume = modal.Volume.from_name("throng-runs-b1", create_if_missing=True)
 image = (modal.Image.debian_slim(python_version="3.12").apt_install("git", "zsh")
          .run_commands(f"git clone {REPO} /root/tt", f"cd /root/tt && git checkout {SHA}", f'cd /root/tt && test "$(git rev-parse HEAD)" = "{SHA}"')
          .pip_install("jax[cuda12]==0.10.0", "flax==0.12.7", "optax==0.2.8", "numpy==2.5.4"))
-image = image.env({"SEED_CAP": str(CAP), "SEED_VARIANT": VARIANT})                               # the SAME cap inside the container (the ledger), fixed after the smoke
+image = image.env({"SEED_CAP": str(CAP), "SEED_VARIANT": VARIANT, "S20_SHA": S20_SHA})   # S20_SHA too: SHA is re-derived in the container (S20-SMOKE-B try 1 failed its SHA assert without it)                               # the SAME cap inside the container (the ledger), fixed after the smoke
 for dst, src in AUX.items():
     image = image.add_local_file(src, dst, copy=True)
 

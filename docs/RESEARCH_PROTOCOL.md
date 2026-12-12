@@ -11882,6 +11882,25 @@ more expensive, because it produces publishable-looking nulls.
         there is no pressure against snacking; .50;
       - early stop A .25; nd >= .80 at 1e8 .45; cost <= $4 .80; smoke PASS .80.
     - Order (Cam 4): M pushes s20-allstrip fadf095 + master -> I confirm on the remote -> smoke -> seed.
+- **S20-SMOKE-B TRY 1 FAILED BEFORE ANY WORK (my launch bug); fix; relaunch waits for M's push (entry stamped Dec 12 17:09:38 EST).**
+  - Cam's GO (Dec 12 ~22:05Z, from his message header). Remote confirmed before launch: master 8e3b9f0,
+    s20-allstrip fadf095. No apps live. b1 guard alive: cap 27.0, metered 18.78.
+  - Try 1: the spawner deployed `throng-s20smoke` (image cloned at fadf095, the clone's own SHA test passed), spawned
+    smoke_chain, and exited.
+    - No cap line came within 2.5 min. The app log shows the chain's first `run_seed` call failed its in-container
+      assert, `git rev-parse HEAD == SHA`, before the ledger or any volume write.
+    - Cause: for the s20 variant, `SHA` is re-derived in the container from the env var `S20_SHA`. The image env passed
+      only SEED_CAP and SEED_VARIANT, so the container compared fadf095 with "". The assert did its job: nothing ran on
+      unverified code.
+    - Also: the spawner's "SPAWNED ... run_seed call" line mislabelled the smoke_chain spawn (print only).
+  - Cost: about $0.05 (guard metered 18.78 -> 18.83; the item watch estimated $0.036 on 122 s of task time).
+    `seeds/smoke_s20` was never created. The app log has 3 AssertionErrors: run_seed, its one Modal retry, then smoke_chain. App stopped. Evidence: `docs/data/port_w2/v3/s20b/smoke_try1/`.
+  - Fix (throng master, scripts only; the learner commit fadf095 is unchanged):
+    - `modal_seeds.py` image env adds `S20_SHA`;
+    - `modal_spawn_seed.py` prints the function actually spawned.
+  - Same run-id for the relaunch: S20-SMOKE-B did no work and its registration is unchanged.
+  - Order: M pushes master (modal_seeds.py runs inside the container, so the launch stays reproducible from the remote)
+    -> I confirm -> smoke try 2 -> seed.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

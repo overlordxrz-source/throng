@@ -35,4 +35,4 @@ if a.smoke:                                                                  # s
     call = modal.Function.from_name(name, "smoke_chain").spawn(a.seed, env)
 else:
     call = modal.Function.from_name(name, "run_seed").spawn(a.seed, S.VARIANT_ENV)
-print(f"SPAWNED {name} run_seed call {call.object_id} (run-id {a.run_id})", flush=True)
+print(f"SPAWNED {name} {'smoke_chain' if a.smoke else 'run_seed'} call {call.object_id} (run-id {a.run_id})", flush=True)

@@ -1,0 +1,9 @@
+Dec 12 17:03:10 SMOKE spawner exit code 0: deploying throng-s20smoke: seed 14, s20-allstrip@fadf095, cap $0.4 (server-side timeout 1367 s), env {'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERD
+Dec 12 17:03:10 SMOKE spawner process has exited
+Dec 12 17:05:48 SMOKE NO CAP LINE within ~2.5 min: CHECK
+Dec 12 17:05:48 SMOKE finish-watch placed in the cron slot
+Dec 12 17:06:01 SMOKE finish-watch (re)started
+Dec 12 17:09:10 SMOKE: no running task for 4 polls and no chain line: 
+App is already stopped. (Stopped at 2026-12-12 17:06:30-05:00 by 'bazingagi1').
+Dec 12 17:09:10 SMOKE app stop requested
+Dec 12 17:09:15 SMOKE files copied to /Users/overlord/CascadeProjects/throng/docs/data/port_w2/v3/s20b/smoke; SMOKE DRIVER DONE
