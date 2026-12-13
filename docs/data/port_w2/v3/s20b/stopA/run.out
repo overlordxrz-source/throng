@@ -1,0 +1,21 @@
+=== container start 10:28:36 seed 14 cap $6.0 = 20512s used 0s remaining 20512s env {'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/twin/k2/tw_k2_eval_d12.json'}
+J1L S14 start 10:28:36
+J1L S14 1e7 frontier 2.0 10:58:47
+  later_right  reach by sector 0.00 0.00 0.25 0.25 0.03 0.00 0.00 0.00  n [7, 0, 4, 4, 29, 1, 1866, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [2, 0, 0, 0, 8, 1, 152, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [1, 0, 0, 0, 3, 0, 17, 0]
+J1L S14 1e7 WATCH head_later {"s14_1e7_traj_d3_m0.npz": {"acc": 0.121, "n": 15830}, "s14_1e7_traj_d12_m0.npz": {"acc": 0.125, "n": 1323}, "s14_1e7_traj_d21_m0.npz": {"acc": 0.087, "n": 253}} cut this-leg 0.162 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S14 2e7 frontier 2.0 11:26:55
+  later_right  reach by sector 0.07 0.00 0.00 0.00 0.00 0.03 0.01 0.10  n [266, 2, 7, 0, 6, 77, 858, 83]
+  later_right  reach by sector 0.05 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [77, 2, 0, 1, 2, 4, 81, 20]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [35, 2, 1, 0, 1, 1, 25, 5]
+J1L S14 2e7 WATCH head_later {"s14_2e7_traj_d3_m0.npz": {"acc": 0.123, "n": 10545}, "s14_2e7_traj_d12_m0.npz": {"acc": 0.118, "n": 1595}, "s14_2e7_traj_d21_m0.npz": {"acc": 0.158, "n": 450}} cut this-leg 0.220 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S14 3e7 frontier 3.0 11:52:23
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.01 0.25 0.08 0.00  n [870, 0, 1, 2, 218, 8, 71, 1]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [160, 0, 0, 0, 23, 0, 8, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [41, 0, 0, 0, 9, 0, 0, 0]
+J1L S14 3e7 WATCH head_later {"s14_3e7_traj_d3_m0.npz": {"acc": 0.12, "n": 9755}, "s14_3e7_traj_d12_m0.npz": {"acc": 0.134, "n": 1451}, "s14_3e7_traj_d21_m0.npz": {"acc": 0.163, "n": 313}} cut this-leg 0.294 (n_it 1221; chunk restarts replay <= 20 its)
+J1L S14 3e7 head later d=3 0.12207658588886261
+J1L S14 3e7 WATCH_REPORT head later d=3 0.12207658588886261 < .50 (Cam 18:35Z: report at once; recipe unchanged)
+J1L S14 EARLY_STOP_A head 0.12207658588886261 (FAIL)
+=== container exit 0  11:54:08

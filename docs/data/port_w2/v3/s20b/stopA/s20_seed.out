@@ -1,0 +1,16 @@
+Dec 13 05:28:33 S14 spawner exit code 0: deploying throng-s20s14: seed 14, s20-allstrip@fadf095, cap $6.0 (server-side timeout 20512 s), env {'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset
+Dec 13 05:28:33 S14 spawner process has exited
+Dec 13 05:28:52 S14 CAP LINE (19 s after the spawn): === container start 10:28:36 seed 14 cap $6.0 = 20512s used 0s remaining 20512s env {'XT_FULL': '--learner ep --slots 96
+Dec 13 05:28:52 S14 finish-watch placed in the cron slot
+Dec 13 05:29:04 S14 finish-watch (re)started
+Dec 13 05:29:10 S14 | === container start 10:28:36 seed 14 cap $6.0 = 20512s used 0s remaining 20512s env {'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/twin/k2/tw_k2_eval_d12.json'}
+Dec 13 05:59:36 S14 | J1L S14 1e7 frontier 2.0 10:58:47
+Dec 13 05:59:36 S14 LAUNCHED: crossed 1e7 on its own
+Dec 13 06:29:59 S14 | J1L S14 2e7 frontier 2.0 11:26:55
+Dec 13 06:55:26 S14 | J1L S14 3e7 frontier 3.0 11:52:23
+Dec 13 06:55:27 S14 | J1L S14 EARLY_STOP_A head 0.12207658588886261 (FAIL)
+Dec 13 06:55:27 S14 | === container exit 0  11:54:08
+Dec 13 06:55:27 S14 END: J1L S14 EARLY_STOP_A head 0.12207658588886261 (FAIL) === container exit 0  11:54:08 
+Dec 13 06:55:28 S14 app stop requested
+✓ Finished downloading files to local!
+Dec 13 06:55:44 S14 run dir copied to /Users/overlord/throng-backup/modal_b1/s20/s14 (35 files); S14 DRIVER DONE

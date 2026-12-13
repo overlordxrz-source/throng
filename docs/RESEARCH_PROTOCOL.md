@@ -11923,6 +11923,63 @@ more expensive, because it produces publishable-looking nulls.
   - Cost: in-container ledger 894.65 s, about $0.26 at $1.053 per h; guard metered 18.82 -> 19.08. App stopped. Evidence:
     `docs/data/port_w2/v3/s20b/smoke/` (with `s20_smoke.out` and `s20_smoke_spawn.log`).
   - Next, per Cam's GO: seed S20-S14-C6-B (cap $6.0), then reports at 3e7 (stop A), 5e7 (stop B) and the verdict.
+- **S20-S14-C6-B: EARLY STOP A at 3e7 = FAIL (entry stamped Dec 13 06:56:39 EST).** Head later d=3 0.122 < .25 (from run.out:
+  `J1L S14 EARLY_STOP_A head 0.12207658588886261 (FAIL)`). Container exit 0 at 11:54:08 UTC; app stopped; nothing running.
+  Times copied from `s20_seed.out` and `run.out`.
+  - Launch: spawner exit 0 and gone at 05:28:33 EST; cap line 19 s after the spawn (container start 10:28:36 UTC, cap $6.0 =
+    20512 s); 1e7 crossed on its own (J1L 10:58:47 UTC). Cost: ledger 5132 s = $1.50 at $1.053 per h; guard metered
+    19.08 -> 20.63.
+  - Course (J1L lines, run.out): frontier 2.0 at 1e7 and 2e7, 3.0 at 3e7. Head later accuracy (head_later.py) at d=3:
+    .121 / .123 / .120; at d=12: .125 / .118 / .134. Chance is .125.
+  - Cam Dec 13 ~11:40Z asked (from his message header) for three measures from existing files, then no launch. Files:
+    `docs/data/port_w2/v3/s20b/stopA/` (stopA_measures.py, train_yield.py, wrong_from_closures.py and their outputs).
+    Comparator: S13 (F3-K2, relabel on), the same steps.
+    - a. YIELD (the Nov 16 measure, from the eval trajectories). Memory-only = a later hearing (not the token's first in
+      this life) in a non-demonstrated bout; at d=3 and d=12 the item is out of view. Own-meal labelled memory-only
+      hearings, per 100k hearings:
+      | | 1e7 d3 | 2e7 d3 | 3e7 d3 | 1e7 d12 | 2e7 d12 | 3e7 d12 |
+      |---|---|---|---|---|---|---|
+      | S13 | 62,318 | 56,828 | 51,124 | 51,044 | 45,526 | 43,981 |
+      | S14 s20 | 96 | 1,189 | 189 | 0 | 124 | 0 |
+      Memory-only hearings themselves are plentiful in S14 (71-74k per 100k at d=3); they are almost never solved.
+      Training side (train_yield.py), counting ALL labelled hearings per 100k training steps (the logs do not split
+      first / later or d): S13 1329 / 572 / 549 per 1e7 window, S14 1246 / 1097 / 955. So S14 is not short of labels
+      in number. But its frontier was 2 until somewhere between 2e7 and 3e7, and at d <= 2 the item is in view
+      (Nov 16). Its labels therefore teach a head that can succeed by sight, not by reading the word.
+    - b. HEAD LABEL SHARE (training HEADLBL, per 1e7 window): labelled / heard .539 / .575 / .596; the world-meal share
+      of labels .075 / .047 / .052; item-meal labels that differ from the called sector 0 throughout.
+      MEMORY WRONG-LABEL RATE: exact counters exist only in the stop-A eval at 3e7 (`s14_3e7_d3.json`, d=3, mode 0):
+      all 1676/3529 = .475; demonstrated 740/2574 = .287; non-demonstrated 936/955 = .980.
+      At 1e7 / 2e7 the eval files have no exact counters. I tried a proxy from the closure counts. It FAILED its
+      check at 3e7: the total is exact (3529) but the split is not (proxy .610 against exact .475; 476 records
+      misassigned). So no wrong-label rate is reported at 1e7 / 2e7; the proxy values are in wrong_from_closures.out,
+      marked failed.
+      Also caught before use: the trajectory files' `ate` marks only item meals (`on_item & ~dead`; 0 ate steps off
+      the item), so world meals cannot be read from them. A first script version read 0 world meals from them for
+      that reason; it was fixed before any number was used.
+    - c. SECTOR COLLAPSE / WORD-BLIND. The trajectory files do not store the word. So the test is whether the head's
+      call varies, and whether it carries information about the referent's sector, measured as mutual information in
+      bits (max 3), against a shuffled-sector control.
+      - S14 1e7: the head calls sector 6 on 97.5% of later hearings (entropy .21 bits). It is constant regardless of
+        anything, so it is word-blind.
+      - S14 2e7 / 3e7: the call varies (top call 65-83%, now sector 6 or 0; entropy .8-1.7 bits), but the mutual
+        information is .002-.019 bits, equal to the shuffled control (.002-.014). The output moves, but not with the
+        word's referent.
+      - The same holds on first hearings and in DEMONSTRATED bouts (mutual information .006-.010 bits).
+      - Positive control S13 at the same steps: later hearings 2.84-2.93 bits (head .98-.99); demonstrated .61-.78 bits.
+      - So the head never formed a word-to-sector read at any checkpoint, not even with the parent demonstrating.
+  - Reading (inference, not tested): this matches Cam's Nov 16 bootstrap loop. With relabel off, the head is trained only
+    on solved bouts; at frontier <= 2 those are solvable by sight; the head stays word-blind; memory-only bouts at d >= 3
+    stay unsolved (S14 nd wrong .98); so no memory-only labels arrive. The any-meal close is not needed to explain this:
+    world meals are only 5-7% of the head labels.
+  - SCORES (registered Dec 12, entry stamped 16:34:05; mine, Cam's in brackets):
+    - PASS .20 [.15]: NO (early stop A counts as FAIL). Both of us leaned the right way.
+    - early stop A .25: YES. A MISS; I underrated it.
+    - cost <= $4 .80: YES ($1.50), HIT. Smoke PASS .80: HIT (earlier entry).
+    - The 1e8 predictions (wrong > 1% .95, > 10% .65; below the 22.7% probe .50 [.55]; nd >= .80 .45): NOT SCORABLE,
+      because the run ended at 3e7. For the record only: the 3e7 d=3 exact wrong-label rate is .475. That is not the
+      registered quantity: the 22.7% probe was a d=12 reading on S13.
+  - Per Cam: nothing launched. Next step and budget are his ruling.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

@@ -1,0 +1,6 @@
+{"file": "s14_1e7_traj_d3.json", "proxy_wrong": 4279.0, "proxy_right": 1379.0, "proxy_rate": 0.7563}
+{"file": "s14_2e7_traj_d3.json", "proxy_wrong": 2669.0, "proxy_right": 1792.0, "proxy_rate": 0.5983}
+{"file": "s14_3e7_traj_d3.json", "proxy_wrong": 2152.0, "proxy_right": 1377.0, "proxy_rate": 0.6098}
+{"file": "s14_3e7_d3.json", "proxy_wrong": 2152.0, "proxy_right": 1377.0, "proxy_rate": 0.6098, "exact_solved": 3529.0, "exact_wrong": 1676.0, "exact_rate": 0.4749}
+{"file": "v3_s14_1e7_d12_24k.json", "proxy_wrong": 2485.0, "proxy_right": 0.0, "proxy_rate": 1.0, "exact_solved": 2512.0, "exact_wrong": 2512.0, "exact_rate": 1.0}
+{"file": "v3_s14_2e7_d12_24k.json", "proxy_wrong": 3886.0, "proxy_right": 0.0, "proxy_rate": 1.0, "exact_solved": 3936.0, "exact_wrong": 3936.0, "exact_rate": 1.0}
