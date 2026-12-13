@@ -1,0 +1,9 @@
+Dec 13 05:07:44 SMOKE spawner exit code 0: deploying throng-s20smoke: seed 14, s20-allstrip@fadf095, cap $0.4 (server-side timeout 1367 s), env {'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERD
+Dec 13 05:07:44 SMOKE spawner process has exited
+Dec 13 05:08:11 SMOKE CAP LINE (27 s after the spawn): === container start 10:07:51 seed 14 cap $0.4 = 1367s used 0s remaining 1367s env {'OUTTAG': 'smoke_s20', 'SMOKE': '1', 'LEGSTEP': '163840', 'NLEG': '2', 'CHUNK
+Dec 13 05:08:11 SMOKE finish-watch placed in the cron slot
+Dec 13 05:09:01 SMOKE finish-watch (re)started
+Dec 13 05:23:05 SMOKE LINE: === SMOKE CHAIN 10:22:49: call1 'seed 14: SMOKE hard kill 30s into leg 2' | call2 'seed 14: done' | call3 '/mnt/runs/seeds/smoke_s20: results already exist (RESULTS_DONE); retry skipped' (0 s) | RETRY_SKIP PASS | HEADLBL lines 40 labelled 5784 world 1920 item_ne_called 0 PASS
+✓ Finished downloading files to local!
+Dec 13 05:23:19 SMOKE app stop requested
+Dec 13 05:26:10 SMOKE files copied to /Users/overlord/CascadeProjects/throng/docs/data/port_w2/v3/s20b/smoke; SMOKE DRIVER DONE

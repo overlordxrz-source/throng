@@ -1,0 +1,2 @@
+=== SMOKE CHAIN 10:22:49: call1 'seed 14: SMOKE hard kill 30s into leg 2' | call2 'seed 14: done' | call3 '/mnt/runs/seeds/smoke_s20: results already exist (RESULTS_DONE); retry skipped' (0 s) | RETRY_SKIP PASS | HEADLBL lines 40 labelled 5784 world 1920 item_ne_called 0 PASS
+✓ Finished downloading files to local!

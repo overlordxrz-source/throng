@@ -1,0 +1,25 @@
+=== container start 10:07:51 seed 14 cap $0.4 = 1367s used 0s remaining 1367s env {'OUTTAG': 'smoke_s20', 'SMOKE': '1', 'LEGSTEP': '163840', 'NLEG': '2', 'CHUNK': '60', 'EXTRA_TR': '--early-stop-step 1e12', 'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/oracle/o0/tw_eval_d12.json', 'V3_KS': '1 2 2', 'V3_ES': '3000'}
+J1L S14 start 10:07:51
+J1L S14 1e7 frontier 1.0 10:12:51
+  later_right  reach by sector 0.05 0.25 0.16 0.00 0.00 0.00 0.23 0.00  n [876, 4, 648, 2, 0, 0, 13, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [25, 0, 30, 0, 0, 0, 2, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [4, 0, 11, 0, 0, 0, 0, 0]
+J1L S14 1e7 WATCH head_later {"s14_1e7_traj_d3_m0.npz": {"acc": 0.122, "n": 12715}, "s14_1e7_traj_d12_m0.npz": {"acc": 0.119, "n": 495}, "s14_1e7_traj_d21_m0.npz": {"acc": 0.165, "n": 91}} cut this-leg 0.000 (n_it 20; chunk restarts replay <= 20 its)
+=== container exit -9 SMOKE hard kill 30s into leg 2 10:13:28
+=== container start 10:13:30 seed 14 cap $0.4 = 1367s used 337s remaining 1030s env {'OUTTAG': 'smoke_s20', 'SMOKE': '1', 'LEGSTEP': '163840', 'NLEG': '2', 'CHUNK': '60', 'EXTRA_TR': '--early-stop-step 1e12', 'XT_FULL': '--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 --lookahead 0.25 --la-max 12 --offset-proj --demo-hearings 2 --mem-any-meal', 'X_EXTRA': '--lr-anneal --ppo-diag --head-any-meal', 'VERDICT': 'v3', 'REF_FILE': '/mnt/runs/k2/ref_k2_mean.json', 'TWIN_FILE': '/mnt/runs/oracle/o0/tw_eval_d12.json', 'V3_KS': '1 2 2', 'V3_ES': '3000'}
+J1L S14 start 10:13:30
+J1L S14 1e7 leg already done (idempotent; container retry)
+J1L S14 2e7 frontier 1.0 10:17:44
+  later_right  reach by sector 0.02 0.04 0.05 0.00 0.14 0.00 0.33 0.18  n [2131, 47, 81, 3, 21, 0, 15, 11]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [74, 0, 6, 0, 2, 0, 0, 0]
+  later_right  reach by sector 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00  n [15, 0, 1, 0, 1, 0, 1, 0]
+J1L S14 2e7 WATCH head_later {"s14_2e7_traj_d3_m0.npz": {"acc": 0.123, "n": 18829}, "s14_2e7_traj_d12_m0.npz": {"acc": 0.096, "n": 863}, "s14_2e7_traj_d21_m0.npz": {"acc": 0.1, "n": 180}} cut this-leg 0.106 (n_it 20; chunk restarts replay <= 20 its)
+V3 S14 1e7 LABELS {'solved': 2512.0, 'wrong': 2512.0, 'rate_all': 1.0, 'rate_dem': 1.0, 'rate_nd': 1.0, 'dem_item_bouts_world_first': 0.0, 'dem_bouts_world_meal_any_close': 0.4075067024128686, 'closures_dem': {'item': [0.0, 0.0], 'tmax': [4981.0, 2058.0], 'death': [614.0, 222.0]}}
+V3 S14 1e7 BAR {'true_nd': 0.0, 'shuffled_nd': 0.0, 'wiped_nd': 0.0, 'need': 0.8937799394130707, 'life_ratio': 0.8954022988505747, 'life_lb': 0.8291588858857806, 'head_later': 0.12165450304746628, 'bouts_nd': {'0': 47.0, '3': 40.0, '4': 44.0}, 'PASS': False} 10:20:13
+V3 S14 2e7 LABELS {'solved': 3936.0, 'wrong': 3936.0, 'rate_all': 1.0, 'rate_dem': 1.0, 'rate_nd': 1.0, 'dem_item_bouts_world_first': 0.0, 'dem_bouts_world_meal_any_close': 0.4647392596595515, 'closures_dem': {'item': [0.0, 0.0], 'tmax': [6734.0, 3168.0], 'death': [668.0, 272.0]}}
+V3 S14 2e7 BAR {'true_nd': 0.0, 'shuffled_nd': 0.0, 'wiped_nd': 0.0, 'need': 0.8937799394130707, 'life_ratio': 0.7797797797797797, 'life_lb': 0.7557316675098346, 'head_later': 0.12484035640954971, 'bouts_nd': {'0': 4.0, '3': 8.0, '4': 0.0}, 'PASS': False} 10:22:42
+V3 S14 2e7 LABELS {'solved': 3936.0, 'wrong': 3936.0, 'rate_all': 1.0, 'rate_dem': 1.0, 'rate_nd': 1.0, 'dem_item_bouts_world_first': 0.0, 'dem_bouts_world_meal_any_close': 0.4647392596595515, 'closures_dem': {'item': [0.0, 0.0], 'tmax': [6734.0, 3168.0], 'death': [668.0, 272.0]}}
+V3 S14 2e7 BAR {'true_nd': 0.0, 'shuffled_nd': 0.0, 'wiped_nd': 0.0, 'need': 0.8937799394130707, 'life_ratio': 0.7797797797797797, 'life_lb': 0.7557316675098346, 'head_later': 0.12484035640954971, 'bouts_nd': {'0': 4.0, '3': 8.0, '4': 0.0}, 'PASS': False} 10:22:42
+V3 S14 VERDICT {'mean_true': 0.0, 'mean_shuffled': 0.0, 'mean_wiped': 0.0, 'need': 0.8937799394130707, 'c_reach': False, 'c_shuf30': False, 'c_2x': True, 'mean_life_ratio': 0.8183206194700446, 'life_lbs': [0.8291588858857806, 0.7557316675098346, 0.7557316675098346], 'c_life': False, 'final_dead': [0, 1, 2, 3, 4, 5, 6, 7], 'PASS': False} 10:22:42
+=== container exit 0  10:22:47
+✓ Finished downloading files to local!

@@ -11901,6 +11901,28 @@ more expensive, because it produces publishable-looking nulls.
   - Same run-id for the relaunch: S20-SMOKE-B did no work and its registration is unchanged.
   - Order: M pushes master (modal_seeds.py runs inside the container, so the launch stays reproducible from the remote)
     -> I confirm -> smoke try 2 -> seed.
+- **S20-SMOKE-B TRY 2: PASS (entry stamped Dec 13 05:27:21 EST).** Smoke prediction PASS .80: HIT.
+  - M pushed master 85dfd84; I confirmed it with `git ls-remote origin master` before launch. No apps were live; the b1 guard
+    was alive (cap 27.0, metered 18.82).
+  - Launch (times copied from `s20_smoke.out`): spawner exit code 0 and the process gone at 05:07:44 EST; cap line 27 s
+    after the spawn (container start 10:07:51 UTC, cap $0.4 = 1367 s). The in-container SHA assert passed this time.
+  - Smoke chain line (from `smoke_chain.out`): call1 hard kill 30 s into leg 2; call2 resumed and done; call3 skipped
+    (RESULTS_DONE, 0 s); RETRY_SKIP PASS; HEADLBL lines 40, labelled 5784, world-meal labels 1920, item-meal labels that
+    differ from the called sector 0: PASS.
+  - Also checked in `s14.log`: 40 TKL, 40 PPODIAG and 40 HEADLBL lines; no Traceback or Error in any copied file. The V3
+    LABELS line printed at both smoke checkpoints, plus BAR and VERDICT lines (verdict FAIL, as expected for a smoke).
+  - LABELS reads rate_all = rate_dem = rate_nd = 1.0 (2e7-named smoke checkpoint: 3936 solved records, 3936 wrong). This is
+    NOT an instrument fault: the eval closures show item_all [0, 0], meaning the smoke-sized policy (about 3e5 training
+    steps) never reached the item. With `--mem-any-meal`, every written meal record is then a world-food meal, which counts
+    as wrong by definition. For the same reason dem_item_bouts_world_first is 0/0. The positive control for these counters
+    is the trained-net S13 probe (Dec 12), which read 22.7% from the same code.
+  - Copy-back artifact: the smoke finish script copied each file with `modal volume get ... -`, which appends the CLI's
+    "Finished downloading files to local!" line to every copied file. The JSON files therefore need `raw_decode` to read.
+    The files are left as copied; the volume originals are clean. The seed finish script copies the directory with
+    `--force`, which does not have this problem.
+  - Cost: in-container ledger 894.65 s, about $0.26 at $1.053 per h; guard metered 18.82 -> 19.08. App stopped. Evidence:
+    `docs/data/port_w2/v3/s20b/smoke/` (with `s20_smoke.out` and `s20_smoke_spawn.log`).
+  - Next, per Cam's GO: seed S20-S14-C6-B (cap $6.0), then reports at 3e7 (stop A), 5e7 (stop B) and the verdict.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

@@ -1,0 +1,52 @@
+{
+ "rule": "v3",
+ "true_nd": 0.0,
+ "shuffled_nd": 0.0,
+ "wiped_nd": 0.0,
+ "bouts_nd": {
+  "0": 47.0,
+  "3": 40.0,
+  "4": 44.0
+ },
+ "true_nd_bysec": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "bouts_nd_bysec": [
+  8.0,
+  3.0,
+  7.0,
+  5.0,
+  6.0,
+  8.0,
+  9.0,
+  1.0
+ ],
+ "all_bouts_true": 0.0,
+ "reach_eval_steps": 3000,
+ "demo_hearings": 2,
+ "oracle_ref_nd": 0.9930888215700785,
+ "oracle_ref_bouts_nd": 10028.0,
+ "need": 0.8937799394130707,
+ "c_reach": false,
+ "c_shuf30": false,
+ "c_2x": true,
+ "life": 441.37931034482756,
+ "twin_life": 492.93966623876764,
+ "life_ratio": 0.8954022988505747,
+ "life_lb": 0.8291588858857806,
+ "c_life": false,
+ "life_eval_steps": 3000,
+ "twin_demo_hearings": 1,
+ "twin_demonstrator": false,
+ "head_first": 0.12539489567279816,
+ "head_later": 0.12165450304746628,
+ "PASS": false
+}
+✓ Finished downloading files to local!
