@@ -12039,6 +12039,43 @@ more expensive, because it produces publishable-looking nulls.
   - **D1 correction.** In training D1 read .05 because its own listener could not remember. On S13 the same table reaches .378, below the random median .50. It is a drifted code, not an empty one.
   - Where L1 and L2 fail: merged words. All 3 merged pairs are neighbouring directions (L1 6+7; L2 2+3, 6+7). Seen after the fact; not tested. L1's reach matches the 4 random tables with 7 words (mean .745).
   - Scoring started late: `score.sh` lacked the execute bit, so autoscore.sh ran nothing; a second start failed in a file check before scoring. One scoring run exists. Predictions: #203 yes, #204 no, #218 no, #219 yes. Files: `docs/data/port_w2/v3/spk1/final/`.
+- **SPK-1 REVIEWED: STANDS AS REGISTERED, IN NARROWER WORDS (Dec 25 12:04:39 EET).** Fresh hostile reviewer; `docs/data/port_w2/v3/spk1/final/review_result_dec25.json`. All 16 scoring rows replay exactly; bars and verdicts recompute from the raw data; no change of bars, rules or seeds after a final result; no leak of direction found. Training was replayed for L1's first 2 updates only.
+  - **Wording from now on:** with one frozen listener (S13), which a scripted parent leads for the first 16 bouts of each life, a call table that is given the true direction and trained on the young's own drive reduction (plus a small entropy bonus) ended above the registered random-table bar in 2 of 3 seeds, one of them narrowly, and reached the level of a one-to-one code in 1 of 3.
+  - **EMERGES in practice means "7 or more distinct words":** the word count explains 87% of the variance of reach over the random tables. About 7% of random tables have that many.
+  - Exploratory, fresh keys (3 sets, bar recomputed on the same keys): bar .687; L1 .722 (above in 3 of 3 sets), L2 .655 (below in 3 of 3), L3 .855. L1's pass is more likely than its registered margin suggested. The registered verdict does not change.
+  - **Corrections.** YOUNG GAIN is no evidence of learning: 97% of random tables also give longer lives than uniform calls. The neighbour explanation of merged words is untested, and opposite pairs reach as much (.402) as adjacent ones (.404). L1 was flat from about update 140, so more updates at these settings would probably not have helped.
+  - Main gap named by the reviewer: no training null on the real network. SPK-1b supplies it.
+- **SPK-1b REGISTERED BEFORE ITS FIRST UPDATE: learned speakers against speakers trained on dealt-out credit, on S13 and S11 (Dec 25 12:04:39 EET).**
+  - **Null:** the same trainer, but within each direction the credit is dealt at random over that direction's non-led bouts. Build `spk1/b/spk1b.py` (sha bca83cdf) is the frozen trainer plus this one switch. With the switch off, L1's first 3 updates come out identical. With it on, update 0 has the same lives and credit spread and another gradient.
+  - **Design:** per listener, 5 learned and 5 null speakers, seeds 4-8 in both arms. 600 updates, no early stop, settings of SPK-1. L1, L2, L3 and D1 raised the question, so they are reported apart and never pooled in.
+  - **PRIMARY, per listener:** nd reach pooled over evaluation key sets 10-13 (128 worlds, keys never used), learned against null, the training seed as the unit, exact one-sided rank-sum test, pass at p < .05.
+  - **Readings fixed now.** Both pass: a learning effect with two listeners. S13 passes and S11 fails: "holds for S13 only", not "refuted" (S11 is weaker: one-to-one .754 against .859). S13 fails: no learning effect shown, and SPK-2 waits.
+  - Secondary, no claim alone: distinct words; the 95th percentile of 60 random tables and .9 x one-to-one, both recomputed per listener on the same keys; shuffled calls.
+  - Everything is trained and scored on Modal L4; no Modal value is compared with a laptop bar. Verdicts by `spk1/b/score_b.py`, written now; on fakes it passes a real effect, fails no effect, and refuses 4 kinds of broken set.
+  - **Money:** 20 runs and 2 scorings at $0.35 = $7.70 at most, with about $0.80 spent before: $8.50 of the approved $10. Expected about $4. At most 5 containers at once; the watch counts 5 x $1.053 per hour.
+  - Odds: S13 passes .88, S11 passes .70, at least 2 of 5 new S13 speakers keep all 8 words .45.
+  - RUN-ID: SPK1B-S13L4 | seed 4 | recipe spk1b-s13-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13L5 | seed 5 | recipe spk1b-s13-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13L6 | seed 6 | recipe spk1b-s13-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13L7 | seed 7 | recipe spk1b-s13-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13L8 | seed 8 | recipe spk1b-s13-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13N4 | seed 4 | recipe spk1b-s13-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13N5 | seed 5 | recipe spk1b-s13-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13N6 | seed 6 | recipe spk1b-s13-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13N7 | seed 7 | recipe spk1b-s13-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S13N8 | seed 8 | recipe spk1b-s13-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-SCORES13 | seed 0 | recipe spk1b-s13-score@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11L4 | seed 4 | recipe spk1b-s11-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11L5 | seed 5 | recipe spk1b-s11-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11L6 | seed 6 | recipe spk1b-s11-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11L7 | seed 7 | recipe spk1b-s11-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11L8 | seed 8 | recipe spk1b-s11-learn@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11N4 | seed 4 | recipe spk1b-s11-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11N5 | seed 5 | recipe spk1b-s11-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11N6 | seed 6 | recipe spk1b-s11-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11N7 | seed 7 | recipe spk1b-s11-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-S11N8 | seed 8 | recipe spk1b-s11-null@bca83cdf | cap $0.35
+  - RUN-ID: SPK1B-SCORES11 | seed 0 | recipe spk1b-s11-score@bca83cdf | cap $0.35
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

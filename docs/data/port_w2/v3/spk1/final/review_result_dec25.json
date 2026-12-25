@@ -1,0 +1,79 @@
+{
+ "findings": [
+  {
+   "severity": "changes-wording",
+   "where": "EMERGES bar; docs/RESEARCH_PROTOCOL.md REGISTERED SCORE entry",
+   "problem": "In practice the EMERGES bar tests whether a table keeps 7 or more distinct words. L1 passes as an ordinary 7-word table, not as a table better than chance tables of its kind.",
+   "evidence": "Computed from the raw json: the number of distinct words explains 87% of the variance of nd over the 60 random tables. Means are .474 for 5 words, .601 for 6 and .745 for 7. The four 7-word tables score .730, .738, .743 and .768, and the bar (.7306) sits at the lowest of them. About 7.0% of random maps have 7 or more words. On fresh keys L1 (.722) beats 9 of 16 random 7-word tables (mean .718), and L2 beats 19 of 19 six-word tables.",
+   "fix": "State beside the verdict that training yielded 7, 6 and 8 distinct words where a random map typically has 5 (mean about 5.25), and that nd mostly reads this count. Do not present L1 as a specially good code."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Protocol line 'L1's pass is not secure'",
+   "problem": "The registered margin of .007 is far inside evaluation noise, so the caution was right when written. Fresh keys now make L1's pass more likely, not less. They cannot change the registered verdict, only the confidence in it.",
+   "evidence": "EXPLORATORY, 3 fresh key sets of 32 worlds (--spk-seed 1, 2, 3; checked in the code that only the evaluation keys change). The rule was written before the run. The bar was recomputed on the same keys: .685, .671, .696, pooled .687. L1 scored .721, .706, .736, pooled .722, above the bar in 3 of 3 sets. The pooled margin is +.035 [.001, .076], resampling worlds only, with the 60 tables and the one listener held fixed. My approximate population bar is .695. L2 is .655, below the bar in 3 of 3. L3 is .855, above both bars in 3 of 3. The bar fell because the 7-word tables that set it read high on the registered keys (rand:9 .738 to .686, rand:17 .730 to .695).",
+   "fix": "Add the fresh-key numbers, labelled exploratory. Say: L1 probably clears the bar, by a small amount; L3 clearly does; L2 does not."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Claim text 'trained only on the young's own drive reduction'",
+   "problem": "This is true of the return signal but leaves out the help around it. The table is given the true direction and an inventory of 8 words. The update also has an entropy bonus and a per-direction baseline. A scripted parent that knows the item's place leads the first 16 bouts of every life. S13 was raised earlier with scaffolds and with one-to-one codes.",
+   "evidence": "Read in the code: spk_main.py (advantage, entropy term), spk1.py (dem_on, hcnt <= DEMO_BOUTS), s.sh (--demonstrator, --hindsight 0.5, --head-relabel-token). The young learns each word's meaning from the parent's lead within its life. The speaker's reward only pushes the table toward consistent, distinct words. Training covers about 77,000 simulated lives per run, not learning inside one life.",
+   "fix": "Use the allowed wording below, and name the leading parent and the given direction in the same sentence as the result."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "SHAPED 3 of 3, and D1",
+   "problem": "There is no adequate training null. D1 is one run with a memory-wiped listener. On S13 it is a sharp, low-scoring ordinary table. Sharp word choice or high mutual information is therefore not evidence of learning.",
+   "evidence": "D1 reads .378 on the registered keys (above 7 of 60 random tables) and .335 on fresh keys. It has 5 words, top-word probability mostly about .9, and MI 1.90 bits, although its reach in training was .05. My numpy surrogate of the same update rule fed pure noise (200 seeds, not the real network) ends with 7 or more words in 10% of runs, against 7% for random maps. So the random-table null is roughly right for word count. A chance 2-of-3 pass is about .03 under the surrogate and .007 at the nominal 5% per seed. A post hoc rank test of the 3 learned tables against the 60 gives p = .001.",
+   "fix": "Keep SHAPED as 'beats this one control table'. Before any general claim, run several seeds on the real network with the reward permuted across bouts, and score them on S13."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "YOUNG GAIN 3 of 3",
+   "problem": "This shows that a consistent code lengthens life, not that a learned code does. Almost any fixed random table passes a similar comparison with uniform calls.",
+   "evidence": "97% of the 60 random tables have a point estimate of life above uniform (2259). Their mean is 2465 and their maximum 2685. L2's life (2577) is at the 85th percentile of the random tables. L1 (2704) and L3 (2723) are above all 60. Food per living step hardly changes (2.83 to 2.89 per 1000).",
+   "fix": "Report life against the random tables beside life against uniform, and do not cite YOUNG GAIN as support for learning."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Protocol line on merged words: 'All 3 merged pairs are neighbouring directions'",
+   "problem": "The fact is correct, and sector index is angular order. It does not establish that neighbouring directions are confusable. The merges look like a point where training got stuck, not like too little training.",
+   "evidence": "In the 60 random tables, reach per direction for a merged pair is .404 when adjacent, .261 at 90 degrees, .274 at 135 and .402 at 180, against .812 for a direction with its own word. Opposite pairs do as well as adjacent ones. L1's training nd was flat from about update 140 (.718) to 600 (.740 over updates 400-600), with 7 words and top-word probabilities near 1.",
+   "fix": "Keep it as an untested observation. Say that more updates at these settings would probably not have reached COMPLETE for L1 or L2."
+  },
+  {
+   "severity": "minor",
+   "where": "Choice of metric: nd counts only late, hungry, non-led bouts",
+   "problem": "nd is conditional on a subset whose size depends on the table (n 433 to 678 for the learned tables, 164 for uniform). With the wider metric nd_all, L1 fails its bar on the registered keys. Fresh keys show this is noise.",
+   "evidence": "Registered keys, nd_all: L1 .7276 against a bar of .7324. Fresh keys pooled, nd_all: L1 .7215 against .7019, L2 .652 below, L3 .858 above. L1 passes in 2 of 3 fresh sets on nd_all.",
+   "fix": "Mention the selection once. No change to the verdict."
+  },
+  {
+   "severity": "minor",
+   "where": "Laptop against Modal",
+   "problem": "L1 trained on the laptop, and D1, L2 and L3 on Modal. The same one-to-one table on the same keys read .859 on the laptop and .818 on Modal. That single pair is consistent with evaluation noise, and a platform effect is not separated from it. The .041 gap is about six times L1's registered margin.",
+   "evidence": "modal/P0/ref.json against g_s13.json. All scoring was done on the laptop, and the change of machine was registered before the first update of D1, L2 and L3.",
+   "fix": "Keep the disclosure. Never compare a Modal reach with a laptop bar."
+  },
+  {
+   "severity": "minor",
+   "where": "provenance.json for L1; late start of scoring; logs",
+   "problem": "The L1 provenance line was hand-written about four hours before L1 finished, so the scorer's seed and mode check for L1 rested on that file. Two failed scoring starts happened. The logs were at first left out of git.",
+   "evidence": "I re-ran L1's first 2 updates with the frozen build, seed 1, mode 0: identical to L1's history in every field but time. The first failed start (10:18, permission denied) computed nothing, and score_main.json was created at 10:52. The protocol discloses both failed starts; I found no separate log of the second. Commit 89fef95, made during this review, adds the logs and changes nothing else.",
+   "fix": "None needed beyond noting that the L1 seed and mode are now confirmed by replay."
+  },
+  {
+   "severity": "minor",
+   "where": "Bars, rules and seeds in git",
+   "problem": "No change was found after any final result was seen.",
+   "evidence": "score.py, score.sh, scorebuild and the reference tables have an empty diff from f8c333c (05:59) to 586e2fa (10:56). Protocol edits after registration only add lines. The rules (95th percentile of 60 tables, .9 of the one-to-one mean, 2 of 3) are in the registration text. The scorer was first written after the bars and L1's curve to update 100 were visible, which its docstring discloses.",
+   "fix": "None."
+  }
+ ],
+ "replay": "REPLAYED: the full registered scoring on the laptop with the registered keys and the scoring build, not only L1 and L3. All 12 main rows and all 4 top-word rows match the committed files exactly in every field (nd, n, life, food, the table itself, per-world counts); only file paths differ. L1 .7376681614 (n 446), shuffled .1355; L2 .6512702079 (n 433), shuffled .0581; L3 .8569321534 (n 678), shuffled .088; D1 .3780487805 (n 246); one-to-one perm:0 .8590604027 (n 745); uniform .0975609756 (n 164). Top-word: L1 .7222, D1 .4307, L2 .6341, L3 .8636. All exits 0.\nTraining replay: only L1's first 2 updates, identical except for time. The rest of L1, and all of D1, L2 and L3, were read, not reproduced.\nRECOMPUTED with my own code from the raw json: EMERGES bar .7306, COMPLETE bar .7642; 95% over worlds L1 [.675, .787], L2 [.600, .697], L3 [.820, .889], D1 [.303, .446]; minus D1 +.360 [.260, .462], +.273 [.191, .360], +.479 [.404, .563]; life minus uniform +445 [204, 676], +318 [82, 533], +465 [239, 687]. All verdicts match; interval ends differ slightly because my bootstrap used another seed.\nREAD, not run: the reward and listener-input code. The direction oracle is off and not passed. The listener receives the word, its own offset from the bout start, the item only within 1 cell, and the parent only in led bouts. I found no other road for the direction. Uniform calls (.098) and shuffled calls (.06 to .17) cap any such road.\nASSUMED: that S13's weights file is the intended listener, and that the Modal containers ran the frozen trainer as their provenance files say.\nMy predictions before the fresh-key run: L1 above the pooled bar (.6), yes; pooled bar .72 to .74, wrong (.687); L2 below and L3 above, yes.",
+ "verdict_emerges": "The registered YES stands: L1 .7377 and L3 .8569 are above .7306, L2 .6513 is not, and all are USED. L3 is clear. L1's registered margin (.007) is inside the noise, but on 3 fresh key sets (exploratory) L1 beat the recomputed bar each time, pooled .722 against .687, margin +.035 [.001, .076] with tables and listener held fixed. L1 is an ordinary 7-word table, and the bar is in practice '7 or more distinct words'. This holds for one listener only.",
+ "verdict_complete": "The registered NO stands and is robust: only L3 reaches .7642. On fresh keys L1 (.722) and L2 (.655) are both below the recomputed bar (.775), and L3 (.855) is above it in 3 of 3 sets. L1 and L2 ended with merged words, and L1's curve was flat from about update 140.",
+ "allowed_wording": "With one frozen listener (S13), which a scripted parent leads for the first 16 bouts of each life, a call table that is given the true direction and trained on the young's own drive reduction (plus a small entropy bonus) ended above the registered random-table bar in 2 of 3 seeds, one of them narrowly, and reached the level of a one-to-one code in 1 of 3.",
+ "overall": "The result survives as registered: EMERGES yes, COMPLETE no. The scoring replays exactly, the bars and verdicts recompute from the raw data, and I found no change of bars, rules or seeds after a final result was seen, and no leak of direction to the listener. Nothing overturns it; several findings narrow the wording.\n\nWhat it supports: reward from the young's drive reduction can push a direction-to-word table toward more distinct words (7, 6 and 8, where a random map typically has 5), and this listener can use the result. Its reach follows how many distinct words the table keeps.\n\nWhat it does NOT show: culture or passing a code between generations; a language invented by the young (the learner is the parent's table, and the 8 words and 8 directions are given); a speaker that sees (the table is told the true direction); a speaker that learns within a life; speaker and listener emerging together; or any listener other than S13. Three speaker seeds are one listener.\n\nMain gap before a general claim: a proper training null on the real network (several seeds with the reward permuted across bouts), and the registered repeat on S11. I would treat SPK-1 as established only in the allowed wording.\n\nFiles: /Users/overlord/throng-backup/scratch/review_spk1_final/ (notes.md, draft.md, bars.py, cmp.py, fresh_an.py, ndall.py, extra.py, life.py, their .out files, replay_*.json, fresh_1.json to fresh_3.json). No git writes were made, and nothing in the repo or the original working copy was changed by me."
+}
