@@ -12103,6 +12103,30 @@ more expensive, because it produces publishable-looking nulls.
   - The $6 is a hard limit for the small-brain speaker experiment, separate from the $10 for SPK-1.
   - **Step 0, computed on the laptop (24 worlds, S13, one-to-one code):** food at any angle at distance 12 gives nd reach .340 against .826 on the eight lines; at mixed distances 4, 6, 8, 12, .518 against .861. The frozen young cannot use calls for far food between the lines, whoever speaks. So the in-between-angle test I proposed to the owner is dropped from the registered test, and distance carries the "seeing" question.
   - Predictions: #274 (any angle at 12 below .60, .80) yes; #275 (any angle at 6 keeps .9 of the on-line value, .35) no.
+- **SPK-2 REGISTERED: a small network that sees the food and picks the word (Dec 25 22:28:50 EET).** Design, readings, early stop and limits: `docs/data/port_w2/v3/spk2/DESIGN.md`, which is part of this registration. Nothing launched. Trainer `spk2.py` sha256 afb482ce; launcher `scripts/modal_spk2.py`; scorer `score2.py`. Listener S13 frozen; S11 only scores.
+  - Pre-registration review by a fresh hostile reviewer (`review_prereg_dec25.json`): GO AFTER FIXES. Its main finding was right: reading 3 let a speaker with wrong words at new distances pass. Repaired and replayed (.846 right code, .219 wrong words at 7 and 10). Trainer unchanged.
+  - **Correction of the step-0 entry of Dec 25 22:09:26:** "cannot use calls for far food between the lines, whoever speaks" was too strong (as was the title of commit 152c395). Right wording: calls work much worse off the lines, and are close to useless midway between two lines at distance 12 (one code, 24 worlds).
+  - Verdict words: SEEING SPEAKER = readings 1 to 4; CODE ONLY = 1 and 2 only; otherwise NOT SHOWN. Reading 2 (against 60 random committed codes) carries the claim.
+  - First wave S13L20 to S13L23, then the early-stop check, then the other 12. At most 4 containers. Caps sum to $5.70; the owner's limit is $6.
+  - Predictions #276 to #280: reading 1 .93; reading 2 .85; SEEING SPEAKER .78; at least 4 of 8 at the .9 bar .50; transfer to S11 .75.
+  - RUN-ID: SPK2-S13L20 | seed 20 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L21 | seed 21 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L22 | seed 22 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L23 | seed 23 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L24 | seed 24 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L25 | seed 25 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L26 | seed 26 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13L27 | seed 27 | recipe spk2-s13-learn@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N30 | seed 30 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N31 | seed 31 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N32 | seed 32 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N33 | seed 33 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N34 | seed 34 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N35 | seed 35 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N36 | seed 36 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-S13N37 | seed 37 | recipe spk2-s13-null@afb482ce | cap $0.30
+  - RUN-ID: SPK2-SCORES13 | seed 0 | recipe spk2-s13-score@afb482ce | cap $0.45
+  - RUN-ID: SPK2-SCORES11 | seed 0 | recipe spk2-s11-score@afb482ce | cap $0.45
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

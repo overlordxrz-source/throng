@@ -1,0 +1,70 @@
+{
+ "verdict": "GO AFTER FIXES",
+ "findings": [
+  {
+   "severity": "must-fix-before-registration",
+   "where": "DESIGN.md reading 3 ('New distances'); scripts/modal_spk2.py HELD_D and jobs held44/held45; score2.py line 'h = load(... \"7,10\")'",
+   "problem": "Reading 3 does not test whether the learned code carries over to new places. The held-out worlds contain ONLY distances 7 and 10. The frozen young learns what each word means inside every life, from the 16 parent-led bouts, and in these worlds those bouts are also at 7 and 10. So a speaker that uses completely wrong words at 7 and 10, relative to its trained code, still passes as long as those words are distinct and consistent. The headline 'SEEING SPEAKER' rests on this reading.",
+   "evidence": "REPLAYED (laptop, S13). I built a fake speaker with a one-to-one code at 4, 6, 8, 12 whose word at 7 and 10 is the NEIGHBOURING line's word. At --dset 7,10 (VW 16, key 70) it reaches .788 (n 382), against .804 (n 639) for the correct code and .115 for uniform. When old and new distances share a life the fault shows: with --dset 4,6,7,8,10,12 it reaches .27 / .27 at 7 / 10 against .82 / .78 for the correct code. COMPUTED in a verdict simulation: learned speakers given wrong words at 7 and 10 get SEEING SPEAKER in 100% of trials as written, and 0% with the repair below.",
+   "fix": "Score new distances in lives that are mostly trained distances, and read only the bouts at 7 and 10. In the launcher set HELD_D = \"4,6,8,12,4,6,8,12,7,10\" (the list allows repeats, so 7 and 10 are 20% of bouts). In score2.py expect that string and pool r['by_d']['7'] and r['by_d']['10'] instead of by_world; also take only the last two entries of wh[n]['top'] in the line-word print. No trainer change, so the hash stays afb482ce; same number of evaluations and same cost. REPLAYED at VW 24, key 72: correct code .71 / .91, rand:0 .63 / .48, wrong-at-new-places .24 / .24. A tested version is in /Users/overlord/throng-backup/scratch/review_spk2/rep/score2.py and rep/test_score2.py. It includes a new fake with a good pooled score but a bad score at 7 and 10, which must give CODE ONLY. Update DESIGN.md to match."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "DESIGN.md, 'reading 3 is a check against a lookup table, not a feat', and the Question ('places it was never trained on')",
+   "problem": "Even when repaired, reading 3 is a weak test. It excludes only a table with one independent entry per exact cell. A nearest-place lookup passes it.",
+   "evidence": "COMPUTED: every held-out place is 1 to 2 cells from a trained place, with an eye blur of 3 cells. In eye space the nearest trained place lies on the correct line for 16 of 16 held-out places. A linear readout of the eye fitted on the 32 training places names the line with accuracy 1.0 on training and 1.0 on held-out places. In the surrogate, 99.7% of held-out favourite words equal the line's word.",
+   "fix": "Say: 'carries the code to places 1-2 cells from trained ones; excludes an exact-cell table only'. Do not write 'generalises to new places' without that distance."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "DESIGN.md reading 4 and the definition of SEEING SPEAKER / CODE ONLY",
+   "problem": "Reading 4 is not separate evidence. Direction can reach the call only through sight, and hiding or swapping it leaves one mixture of words for all lines, which reaches about as much as uniform calls. Any speaker that passes reading 2 will therefore pass reading 4.",
+   "evidence": "COMPUTED (1000 simulated verdicts per case, table noise .05 per key set): reading 4 passes 100% for learned speakers, 100% for plain random codes and 99.8% for random committed networks. No simulated case passed readings 1 and 2 and failed 4.",
+   "fix": "Keep it, but call it a sanity check of the pipeline. Do not list it as an independent fourth proof."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "DESIGN.md reading 1 and the dealt-credit arm",
+   "problem": "The null is fair but very easy to beat here. Dealt-credit networks stay close to uniform, so any speaker that commits to words passes reading 1. Reading 2 carries the claim. The learned-minus-dealt gap will also not be comparable with SPK-1b's .32.",
+   "evidence": "COMPUTED in the surrogate at the registered lr .03 / entropy .03, a setting for which the committed grids contain no null run: 24 dealt seeds end at .08-.15 (gain .6) and .11-.21 (my measured hit curve), against .76-.80 for learned. At entropy .003 the dealt networks also stay low (.05-.25) and collapse onto 1-3 words, so entropy is not the only cause. READ: SPK-1b's table nulls averaged .393. Random committed codes used as 'speakers' pass reading 1 in 100% of trials but SEEING SPEAKER in about 1%. Random committed networks reach .26 and pass 0%.",
+   "fix": "State in the design that reading 1 shows only that a word signal is needed to commit, and that the claim rests on reading 2. Do not quote the size of the learned-minus-dealt gap as the effect; quote the gap to the 60 random codes."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "DESIGN.md: 'the direction is never given to the speaker or to its trainer'; 'No angle, direction or distance is computed'",
+   "problem": "This is true of the sector label but too strong as written. The trainer centres and deals credit by the food's exact cell, which fixes both direction and distance. The eye is a noiseless, parent-centred code of the exact relative position, and direction can be read from it linearly. I found no hidden leak, but the task is 'map a clean position code to words', not 'find direction in a scene'.",
+   "evidence": "READ: center(..., cell, ...) and deal(adv, cell, ...) in net.py. COMPUTED: linear readout of the line from the eye is 1.0 on training and held-out places. REPLAYED: scrambling the sector label (--audit 1 v 2, dealt arm, 3 updates) leaves the network bit-identical, so the label itself is unused.",
+   "fix": "Write: 'The sector label is never used. The speaker receives a blurred but noiseless map of the food's exact position relative to itself; the trainer's baseline knows the exact place.'"
+  },
+  {
+   "severity": "changes-wording",
+   "where": "DESIGN.md secondary readings, against review_1b_dec25.json next_step_advice (6)",
+   "problem": "The last reviewer asked for the success bar to be reach plus number of distinct words. The design makes distinct words secondary and does not say that this departs from the request.",
+   "evidence": "READ both files. The departure is defensible: in SPK-1b word count explained 82-87% of reach over random codes, so reading 2 largely covers it.",
+   "fix": "Add one sentence that states the departure and why reading 2 covers it, or add distinct words to the bar."
+  },
+  {
+   "severity": "minor",
+   "where": "DESIGN.md: 'lr and entropy were chosen on a free simulated listener'; 600 updates",
+   "problem": "Failure to learn is unlikely, but the evidence is a surrogate that is somewhat optimistic, and nobody has run more than 3 real updates at these settings. There is a cliff at low reward gain; the measured gain is well above it.",
+   "evidence": "COMPUTED from a real S13 rollout at mixed distances (key 73, 128 lives): credit per hit is .51-.80 sd, about .6 (the surrogate assumed .47), with 637 non-led bouts under uniform calls (it assumed 440). At lr .03 / entropy .03 on the author's curve, gain .15 mostly fails (mean .25), .20 is slow (.62 at 600), and .25 or more learns (.76 or higher). With my own measured hit curve, and with a flatter pessimistic one, at gains .3-.6, all 320 seeds end above .55, mostly settled by update 300-400. Optimism: at SPK-1b's settings surr.py predicts .86 for 7 of 8 seeds, but the real tables ended at .56-.84 with 1 of 5 keeping 8 words. My estimate is about a 10% chance that the learned arm fails reading 2.",
+   "fix": "No change of settings needed. Record the measured gain and the cliff in the design. Optional and free: launch one learned seed first and look at updates 200-400 under a stop rule written in advance."
+  },
+  {
+   "severity": "minor",
+   "where": "scripts/modal_spk2.py score(); score2.py; money section",
+   "problem": "There is no rule for an incomplete set. The scoring job refuses unless all 16 runs are DONE, score2.py refuses any speaker below 600 updates, and scoring has no resume. The planned worst case is $5.70, so one full-cap scoring rerun on top of it would pass the $6 limit.",
+   "evidence": "READ the launcher and scorer. READ from SPK-1b: 583-615 s per run (cap here 1025 s), and 322 evaluations in 5 processes took 508 s. COMPUTED: S13 scoring here is 576 evaluations in 10 processes, about 900-1020 s against a 1538 s cap. Expected total is about $3.2, as the design says.",
+   "fix": "Register what happens if a run is cut (for example, resume only while total metered spend plus the next cap stays at or below $6; otherwise no verdict). Check the meter before launching the scoring."
+  },
+  {
+   "severity": "minor",
+   "where": "Step 0 wording in RESEARCH_PROTOCOL.md ('cannot use calls for far food between the lines, whoever speaks') and the commit title ('cannot use calls off the eight lines')",
+   "problem": "This is fair only for food near midway between lines at distance 12. Elsewhere off the lines the calls still help, only less. It was measured with a single one-to-one code on one key set.",
+   "evidence": "READ a1d12.json by angle from the line, at distance 12: one-to-one .65 / .28 / .11 / .13 from nearest to farthest, uniform .09 / .10 / .05 / .00. READ a1mix.json: .518 overall and .691 at distance 4, against .097 and .175 for uniform.",
+   "fix": "Write 'much worse off the lines, and close to useless midway between them at distance 12 (one code, 24 worlds)'."
+  }
+ ],
+ "replayed": "REPLAYED on the laptop, one simulator job at a time, each under 2 minutes:\n(1) A fake speaker with wrong words at 7 and 10, at three distance mixes, with the correct code as control and uniform or rand:0 in two of the three. This is the main finding.\n(2) A real S13 rollout at mixed distances for uniform and five partly committed codes, to measure credit per hit and the hit curve.\n(3) Dealt-credit training for 3 updates (VW 8): --audit 1 v 2 gives a bit-identical network although the sector lists differ; stop and resume equals the straight run bit for bit.\n(4) build2.py in a scratch copy reproduces spk2.py with sha256 afb482ce...; test_net.py and test_score2.py both pass.\n(5) The launcher's __main__ on stubs with --dry: 16 runs at $.30 and 2 scorings at $.45 are accepted. Wrong cap, wrong seed for the arm, name/seed mismatch and duplicate names are refused.\n\nCOMPUTED: surrogate sweeps over gain, entropy and two hit curves of my own, and 1000 simulated verdicts per kind of speaker (learned, dealt, random codes, random committed networks, wrong at new places).\n\nFound SOUND:\n- Null: credit sums to zero at every place, so the expected dealt gradient is exactly zero and the credit sizes are unchanged. Places had 11-26 bouts at minimum and 20-40 at the median, so centring only shrinks the gradient by about 1/n, the same way in both arms.\n- No leak of the sector label or of word identity.\n- Reading 2 is a suitable and hard control: random codes used as speakers pass it about 2% of the time.\n- Keys: training keys start at 210,000,000 and evaluation keys are 940,000-945,031, so they do not collide. I found no earlier use of key sets 40-45 in the v3 folder or the spk scratch folders.\n- No distance used lands near a rounding tie; the 32 training and 16 held-out places are distinct.\n- Table names with ':' and '/' parse correctly, and the volume paths and hashes in the launcher and scorer agree.\n\nFiles are in /Users/overlord/throng-backup/scratch/review_spk2/ (notes.md, sweep.txt, sweep_real.txt, verdict.txt, verdict2.txt, rep/). docs/ and scripts/ in the repo are unchanged.",
+ "not_checked": "- No real training beyond 3 updates at the registered lr and entropy, by me or in the logs I saw. All learning rates and pass rates above are conditional on a surrogate that was somewhat optimistic for SPK-1b.\n- My hit curve and gain come from one key set and one one-to-one code on S13, with wide errors at low commitment. The fake-speaker replay used S13 only, with 16 to 24 worlds; S11 was not replayed.\n- The repaired reading 3 was tested on fakes and on three tables in the real world, not on a trained speaker.\n- Nothing on Modal: image build, GPU behaviour, retries, timeouts, volume contents, the account meter, the item watch and the guard were only read or not looked at. The launcher's run() and score() bodies were read and compared with modal_spk1b.py, not executed. The real remote-SHA check was stubbed because no network was allowed.\n- I did not rerun the step-0 tables or the 'same numbers as SPK-1b' check; I only read their logs, which match.\n- I did not check whether the frozen listeners' own training used overlapping world keys."
+}

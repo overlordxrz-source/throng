@@ -24,7 +24,8 @@ image = (modal.Image.debian_slim(python_version="3.12").apt_install("git")
          .env({"SPK_SHA": SHA, "SPK_CAP": str(CAP)}))
 FLAGS = ("--learner ep --slots 96 --shared-tok --hindsight 0.5 --head-own-meal --demonstrator --parent-waits --gate honest --hunger-gate --item-size 0.1 --W 32 "
          "--lookahead 0.25 --la-max 12 --head-relabel-token --d4-side --offset-proj --demo-hearings 2 --no-nav --target-kl 0.015 --mem-any-meal --seed 13 --d-fixed 12 --eval-steps 3000")   # = s.sh; --dset overrides --d-fixed
-TRAIN_D, HELD_D = "4,6,8,12", "7,10"; LEARN, NULL = range(20, 28), range(30, 38)
+TRAIN_D, HELD_D = "4,6,8,12", "4,6,8,12,4,6,8,12,7,10"   # held-out: 7 and 10 are 1 bout in 5 of a life of trained distances; only those bouts are read (review, Dec 25)
+LEARN, NULL = range(20, 28), range(30, 38)
 
 
 @app.function(image=image, gpu="L4", cpu=4.0, memory=8192, timeout=CAP_S, retries=modal.Retries(max_retries=1, initial_delay=10.0), volumes={VOL: volume}, max_containers=4)
