@@ -33,6 +33,22 @@ Until a yes is on record, SPK-1 results are instrument readings and are not coun
 **ANSWERED Dec 25 (owner): "Yes for everything u have full permission for eveything".** S13, with the D4 net it needs, may count as the stage-2
 listener; up to $10 on Modal for SPK-1, December guard cap 27 -> 40. SPK-1 itself stays an instrument by its own design.
 
+**Owner, Dec 25, later the same day:** "yes u have permission for everything", answering the question named to them: new young raised for
+SPK-3 may use the same built-in helpers S13 had. Spending beyond the $10 for SPK-1 was not given a figure: the lead still brings a number first.
+
+**HRLR: the wording below ("not shown") is made more exact.** AXIOM's own build check (research/assessments/2026-12-23_HRLR_BUILD_CHECK.md) says
+HRLR as its brief describes it was never built; its negatives concern one small implementation. So it is UNTESTED as an idea, neither
+supported nor refuted. AXIOM's roadmap says it waits for "a world in which links, not rules, recur".
+
+**LINK-1 (owner's lead: bring HRLR into THRONG; idea only, not registered, nothing run).** HRLR's claim is that connected knowledge makes later
+finds cheaper. THRONG can supply such a world: in some lives the 8 words are linked (knowing one tells something about the others), in matched lives
+the same words are dealt at random.
+- Measure: led bouts needed before a word never yet demonstrated in this life is followed correctly, linked against unlinked.
+- Controls: the link broken by re-dealing; memory wiped; a lookup-only learner with the same records.
+- Trap: a learner raised on one kind of link will simply have that link in its slow weights. That is not HRLR. The test that counts uses a KIND
+  of link never met in training. Expect the first form to pass and the second to be hard.
+- Place: after SPK-2, before two-word calls, which need the same ability.
+
 ---
 (Draft of the same day, kept as written)
 
