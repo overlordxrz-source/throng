@@ -12127,6 +12127,7 @@ more expensive, because it produces publishable-looking nulls.
   - RUN-ID: SPK2-S13N37 | seed 37 | recipe spk2-s13-null@afb482ce | cap $0.30
   - RUN-ID: SPK2-SCORES13 | seed 0 | recipe spk2-s13-score@afb482ce | cap $0.45
   - RUN-ID: SPK2-SCORES11 | seed 0 | recipe spk2-s11-score@afb482ce | cap $0.45
+- **Correction to the SPK-2 registration above (Dec 25 22:29:10 EET): prediction numbers.** The five SPK-2 predictions are #279 to #283 in the ledger, not #276 to #280 (the same slip is in handoff 2be). Texts and odds are as written: reading 1 .93 (#279), reading 2 .85 (#280), SEEING SPEAKER .78 (#281), at least 4 of 8 at the .9 bar .50 (#282), transfer to S11 .75 (#283). Nothing else changes; nothing has been launched.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
