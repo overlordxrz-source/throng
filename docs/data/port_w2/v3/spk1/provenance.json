@@ -1,0 +1,30 @@
+{
+ "D1": {
+  "seed": 1,
+  "mode": 4,
+  "trainer": "088ecb9e",
+  "updates": 600,
+  "device": "modal L4"
+ },
+ "L2": {
+  "seed": 2,
+  "mode": 0,
+  "trainer": "088ecb9e",
+  "updates": 600,
+  "device": "modal L4"
+ },
+ "L3": {
+  "seed": 3,
+  "mode": 0,
+  "trainer": "088ecb9e",
+  "updates": 600,
+  "device": "modal L4"
+ },
+ "L1": {
+  "seed": 1,
+  "mode": 0,
+  "trainer": "088ecb9e",
+  "updates": 600,
+  "device": "laptop CPU (arguments read from the running process, Dec 25)"
+ }
+}

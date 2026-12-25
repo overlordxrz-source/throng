@@ -30,6 +30,9 @@ Full reports: `docs/data/port_w2/v3/spk1/review_dec25.json`.
 **Open approval (owner / M):** may weights raised with stage-1-only helpers, and the D4 net they need, be used at stage 2?
 Until a yes is on record, SPK-1 results are instrument readings and are not counted toward stage 2.
 
+**ANSWERED Dec 25 (owner): "Yes for everything u have full permission for eveything".** S13, with the D4 net it needs, may count as the stage-2
+listener; up to $10 on Modal for SPK-1, December guard cap 27 -> 40. SPK-1 itself stays an instrument by its own design.
+
 ---
 (Draft of the same day, kept as written)
 

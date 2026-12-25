@@ -12021,6 +12021,9 @@ more expensive, because it produces publishable-looking nulls.
   - **Futility rule** in the Modal launcher now always reads updates 381-400, also after a retry.
   - **YOUNG GAIN pass rule**, missing from the registration: 2 of 3 seeds, each also USED.
   - **Wording fixed now.** SHAPED means "beats this one control table": random tables pass a similar test 26-30% of the time, or always if the control stays near uniform. USED shows only that reach depends on a consistent word-direction link; nd of about .14 passes it. **EMERGES carries the claim.** D1 is "trained with a listener whose memory is wiped at every bout", not "deaf": the word still enters its senses.
+- **SPK-1: PROBE PASSED; D1, L2, L3 FINISHED ON MODAL; NOT YET SCORED (Dec 25 06:13:23 EET).** Probe against the registered limits: one-to-one nd .818 (laptop .859, limit .05), uniform .102 (.098, limit .05), kin gradient 0.0 at k = 0 in both updates. The one-to-one difference, .041, is close to the limit; all scoring is done on the laptop for this reason.
+  - D1, L2 and L3 each reached 600 updates in one container start, with no retry. Training curves, not the registered score (nd over the last 20 updates): D1 .049, L2 .624, L3 .827. No final table has been scored; scoring waits for L1.
+  - Cost: account meter $28.26 before, $29.06 after (all apps). Evidence: `docs/data/port_w2/v3/spk1/modal/`.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
