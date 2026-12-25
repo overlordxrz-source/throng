@@ -1,5 +1,38 @@
 # Next steps toward the north star (lead ruling, Dec 25 2026)
 
+## REVISION 2 (Dec 25, after the independent review). Where it differs from the draft below, this section holds
+Three fresh agents worked one after another: a planner who had not seen the plan, a record auditor, and a red team. The
+planner reached the same next step independently. The red team's verdict was **go on the direction, no-go on the plan as worded**.
+Full reports: `docs/data/port_w2/v3/spk1/review_dec25.json`.
+
+**What was wrong in the draft, and what replaces it**
+1. **The stop rule would have killed a working run.** "Stop after 200 updates if not above the random tables" fails 12 of 12
+   runs in the red team's surrogate, which mostly succeed by 600. New: 600 updates per run. The only early stop is at 400, if
+   nd reach averaged over the last 20 updates is .20 or less.
+2. **The abstract simulation (sim.py, cal.py) is withdrawn as evidence that the speaker will learn.** Its listener rule
+   disagrees with S13's measured response, and cal.py lowered the wrong-record rates to make the ceiling fit. It still
+   stands as the place where the per-word demonstration loophole was found.
+3. **"The stage-1 listener works on legal memory" is true of S13 only.** Three-checkpoint mean .934 against the bar .8938.
+   S11 averages .867 and misses. S12 was not tested. S13 is "a scaffold-raised listener that works on legal memory", never
+   "the 2.0 listener". Its shuffled and wiped checks ran at 3000 steps, not 24k, so this is not a full v3 verdict.
+4. **k = 0 is only a plumbing check.** The update divides by its own spread, so any k above 0 gives the same update, and k = 0
+   gives exactly none. The control with content is a speaker trained with a DEAF listener (memory wiped), then scored on S13.
+5. **SPK-1 is an instrument, not rung 2.1a.** The table is told the true direction, the parent has no body or own reward, the
+   timing and leading are scripted, and a call is credited only with its own non-led bout. The approved kin-care reward is
+   own + k x young; here only the young's part exists.
+6. **This departs from STAGE2_PLAN.md line 38** ("2.1 starts only after 2.0 passes"). Authorised by the lead, Dec 25.
+7. **Job B is BLOCKED.** relabel.py turns a meal at the hearing spot into a false "sector 0" label (28-58% of meal records in
+   S14 at d 3); a near-empty crumb counts as a meal and closes the bout's only record; and the relabel's approval reads
+   "stage 1 only". Needs: the code fix with a test that fails on a broken version, a ruling on crumbs, the owner's yes.
+8. **S14's failure:** relabel is the leading suspect, not the isolated cause. Any-meal memory changed at the same time, and
+   47.5% of its records were wrong at 3e7.
+
+**Open approval (owner / M):** may weights raised with stage-1-only helpers, and the D4 net they need, be used at stage 2?
+Until a yes is on record, SPK-1 results are instrument readings and are not counted toward stage 2.
+
+---
+(Draft of the same day, kept as written)
+
 The owner made one agent both architect and engineer on Dec 25 ("You are now cam and will in one, you re the lead").
 This lifts Cam's "launch nothing" for **free local work only**. Spending, inborn traits, pushes and the guard stay with
 the owner / M. Because the lead now designs and judges, an independent reviewer replaces Cam as the check, and every
