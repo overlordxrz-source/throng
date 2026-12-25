@@ -1,0 +1,7 @@
+CEILING fixed code               MI med 3.00 [3.00,3.00] nd reach med 0.603 [0.595,0.610] words [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] upd->2bits [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+CONTROL deaf listener            MI med 0.09 [0.06,0.13] nd reach med 0.133 [0.130,0.136] words [4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 8] upd->2bits [None, None, None, None, None, None, None, None, None, None, None, None]
+learn, demo=first 2 per word     MI med 3.00 [2.99,3.00] nd reach med 0.601 [0.594,0.612] words [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] upd->2bits [114, 113, 104, 118, 107, 98, 111, 111, 125, 93, 86, 91]
+learn, demo=first 16 bouts       MI med 2.74 [2.49,2.99] nd reach med 0.504 [0.436,0.565] words [6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8] upd->2bits [127, 125, 128, 110, 117, 135, 114, 152, 124, 104, 137, 125]
+learn, no demo at all            MI med 2.73 [2.73,2.99] nd reach med 0.276 [0.262,0.292] words [7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8] upd->2bits [169, 149, 191, 220, 196, 167, 211, 160, 183, 221, 164, 158]
+learn, bad records x2            MI med 2.99 [2.98,2.99] nd reach med 0.389 [0.381,0.402] words [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] upd->2bits [177, 159, 189, 171, 214, 148, 197, 181, 174, 140, 167, 204]
+learn, entropy .003              MI med 3.00 [3.00,3.00] nd reach med 0.601 [0.594,0.612] words [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] upd->2bits [110, 110, 91, 99, 99, 97, 100, 103, 116, 86, 84, 92]

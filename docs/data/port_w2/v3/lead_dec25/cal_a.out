@@ -1,0 +1,3 @@
+CEILING fixed code                 MI med 3.00 [3.00,3.00] nd med 0.898 [0.895,0.901] words [8, 8, 8, 8, 8, 8, 8, 8] upd->2b [0, 0, 0, 0, 0, 0, 0, 0]
+learn, demo=first 2 per word       MI med 2.98 [2.98,2.98] nd med 0.895 [0.893,0.897] words [8, 8, 8, 8, 8, 8, 8, 8] upd->2b [81, 89, 88, 76, 86, 93, 82, 76]
+learn, demo=first 16 bouts         MI med 2.72 [2.72,2.97] nd med 0.720 [0.717,0.813] words [7, 7, 7, 7, 7, 8, 8, 8] upd->2b [94, 91, 103, 86, 83, 89, 95, 100]

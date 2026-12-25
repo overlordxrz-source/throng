@@ -11980,6 +11980,12 @@ more expensive, because it produces publishable-looking nulls.
       because the run ended at 3e7. For the record only: the 3e7 d=3 exact wrong-label rate is .475. That is not the
       registered quantity: the 22.7% probe was a d=12 reading on S13.
   - Per Cam: nothing launched. Next step and budget are his ruling.
+- **LEAD RULING + FREE LOCAL MEASURES (Dec 25 04:31:27 EET).** Owner, Dec 25: "You are now cam and will in one, you re the lead". Cam's Dec 13 "launch nothing" is lifted for free LOCAL work only; money, inborn traits, pushes and the guard stay with the owner / M. No training and no Modal launch has happened. Decision and DRAFT registrations: `docs/NEXT_STEPS_2026-12-25.md` (not yet reviewed). Evidence: `docs/data/port_w2/v3/lead_dec25/`.
+  - Rung 2.0 stays FAILED and OPEN. The learned-speaker line (SPK) opens beside it on a frozen S13 listener, caveat "listener raised with scaffolds". The paid helper bisect is not bought.
+  - **Legal memory, no retraining** (stage-1 weights, `--mem-any-meal` added; d12, nd reach 2nd half hungry). S13 1e8: .9374 at 24k (measured Dec 12); at 3000 steps .924, shuffled .112, wiped .034, life 2909. S11 at 24k: .853 (1e8), .906 (9e7); 8e7 and the S13 8e7 / 9e7 pieces are still running, so neither three-checkpoint mean is read yet.
+  - **Demonstration by bout count** (first 16 bouts of a life instead of the first 2 hearings per word), S13 1e8, 3000 steps: nd reach .873 (n 581), shuffled .096 (n 157). The listener survives the schedule, at a lower ceiling.
+  - **Abstract speaker simulation** (a rule-based listener, NOT the real network; 400 updates, count schedule): nd reach mean learned .753, one-to-one code .812, random table .564, k = 0 .137. Words kept 7-8 of 8.
+  - **Corrected:** "2 bits" was my mark for a code having formed. A random 8 -> 8 table averages 2.25 bits and 5.25 distinct words, so that mark shows nothing. Predictions #201 / #202 were scored YES on the per-word schedule, which itself pays the speaker for new words; treat them as weak.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
