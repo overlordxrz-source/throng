@@ -12076,6 +12076,18 @@ more expensive, because it produces publishable-looking nulls.
   - RUN-ID: SPK1B-S11N7 | seed 7 | recipe spk1b-s11-null@bca83cdf | cap $0.35
   - RUN-ID: SPK1B-S11N8 | seed 8 | recipe spk1b-s11-null@bca83cdf | cap $0.35
   - RUN-ID: SPK1B-SCORES11 | seed 0 | recipe spk1b-s11-score@bca83cdf | cap $0.35
+- **SPK-1b REGISTERED RESULT: PASS WITH BOTH LISTENERS; review pending, not established (Dec 25 16:01:36 EET).** 20 of 20 runs reached 600 updates with no retry; scored once by the committed scorer. nd reach over 128 fresh worlds; the unit is the training seed.
+
+    | listener | learned (seeds 4-8) | null (seeds 4-8) | exact one-sided p | one-to-one | random median, p95 |
+    |---|---|---|---|---|---|
+    | S13 | .747 .546 .831 .700 .722, mean .709 | .365 .357 .550 .330 .362, mean .393 | .0079 | .844 | .512, .684 |
+    | S11 | .552 .743 .681 .614 .599, mean .638 | .306 .228 .317 .375 .245, mean .294 | .0040 | .733 | .454, .599 |
+
+  - Reading as registered: a learning effect with two listeners. The credit must say which word earned it; the same training with dealt-out credit does not get there.
+  - Secondary: above the random p95 in 4 of 5 (S13) and 4 of 5 (S11; S11L8 is level with the bar). At .9 of one-to-one: 1 of 5 and 2 of 5. Shuffled calls: .07 to .14.
+  - **Caveat found by the lead after scoring.** Learned tables are fully decided (top-word probability about 1.00); null tables are not (means .62 to .85). On S13 the count of distinct top words does not separate the arms: learned 7 6 8 7 7, null 5 6 7 7 6, p .14. On S11 it does: 6 8 7 7 7 against 6 5 5 5 4, p .0079. So part of the effect is commitment to a word, and distinctness is shown for S11 only.
+  - Predictions: #240 yes, #241 yes, #242 no (1 of 5 kept 8 words). Money: account meter 28.90 -> 32.61; the account now shows $2.55 billed, the free credit is used up. Evidence: `docs/data/port_w2/v3/spk1/b/runs/`.
+- **EXPLORATORY CHECK, rule written before it runs (Dec 25 16:01:36 EET).** Each of the 20 tables is reduced to its top word per direction, which removes the difference in commitment, and scored on the laptop with key sets 10 and 11. Same rank test per listener. If the learned arm still wins, reward also makes the words more distinct or better placed; if not, the S13 effect is commitment. Odds that learned wins at p < .05: S13 .50, S11 .90. This cannot change the registered verdict.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
