@@ -1,0 +1,14 @@
+
+s13: learned 0.636, random 0.492, gap 0.144; distinct words learned 6.12, random 5.25
+  fit on random codes by words: R2 0.883; learned minus fit: mean +0.052, [0.078, 0.042, 0.046, 0.035, 0.063, 0.035, 0.046, 0.072]
+  fit on random codes by words + neighbour sharing: R2 0.969; learned minus fit: mean +0.009, [0.016, 0.013, 0.001, -0.01, 0.018, -0.01, 0.016, 0.026]
+  sharing pairs that are neighbours, learned: 15 of 15
+  sharing pairs that are neighbours, dealt: 25 of 50
+  sharing pairs that are neighbours, random: 65 of 220
+
+s11: learned 0.533, random 0.419, gap 0.114; distinct words learned 6.12, random 5.25
+  fit on random codes by words: R2 0.816; learned minus fit: mean +0.044, [0.08, 0.023, 0.05, 0.048, 0.051, 0.058, 0.011, 0.034]
+  fit on random codes by words + neighbour sharing: R2 0.944; learned minus fit: mean +0.003, [0.021, -0.006, 0.006, 0.005, 0.007, 0.015, -0.017, -0.009]
+  sharing pairs that are neighbours, learned: 15 of 15
+  sharing pairs that are neighbours, dealt: 25 of 50
+  sharing pairs that are neighbours, random: 65 of 220

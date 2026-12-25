@@ -1,0 +1,1 @@
+{"seed": 36, "listener": "s13", "null": 1, "trainer": "afb482ce", "repo_sha": "9651162e9fd041345f8d5872638338e1a613ae90", "listener_sha": "da12aecdbcff6e8f57f5a4b5544e6632fb11712768b1602638c474a5ef2f8fe1", "dset": "4,6,8,12", "updates": 600, "device": "modal L4"}

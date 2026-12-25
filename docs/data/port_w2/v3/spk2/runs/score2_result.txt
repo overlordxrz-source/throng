@@ -1,0 +1,26 @@
+
+S13, training distances (PRIMARY): uniform 0.128  random codes 0.492 (p95 0.661)  one-to-one 0.787
+  learned 0.636 [0.543, 0.718, 0.617, 0.606, 0.634, 0.606, 0.722, 0.643]
+  dealt   0.194 [0.174, 0.173, 0.186, 0.197, 0.231, 0.191, 0.185, 0.218]
+  learned > dealt p 0.00008   learned > random committed codes p 0.00004   above random p95: 2 of 8   at the .9 bar: 2 of 8
+
+S13, distances never trained (7, 10): uniform 0.155  random codes 0.487 (p95 0.617)  one-to-one 0.788
+  learned 0.633 [0.509, 0.739, 0.632, 0.635, 0.614, 0.601, 0.707, 0.626]
+  dealt   0.163 [0.128, 0.192, 0.17, 0.196, 0.134, 0.203, 0.088, 0.191]
+  learned > dealt p 0.00008   learned > random committed codes p 0.00003   above random p95: 5 of 8   at the .9 bar: 1 of 8
+
+sight controls, learned, key set 40: true 0.628 | swap 0.122 (true higher in 8 of 8) | nodir 0.123 (true higher in 8 of 8) | nodist 0.629 (true higher in 1 of 8)
+
+distinct words: learned [5, 7, 6, 6, 6, 6, 7, 6] dealt [4, 4, 5, 4, 5, 3, 4, 5] p 0.00031
+lines with one word at every training distance: learned [8, 8, 8, 8, 8, 8, 8, 8] dealt [2, 2, 1, 2, 1, 3, 2, 2]
+lines whose word at 7 and 10 is the training word at every distance: learned [8, 8, 8, 8, 8, 8, 8, 8]
+favourite word only (secondary): learned 0.635, dealt 0.317, p 0.00008; learned > random codes p 0.00007
+shuffled calls: learned 0.115, dealt 0.122
+
+S11, never used in training: uniform 0.111  random codes 0.419 (p95 0.544)  one-to-one 0.658
+  learned 0.533 [0.479, 0.581, 0.528, 0.527, 0.53, 0.537, 0.57, 0.513]
+  dealt   0.179 [0.159, 0.168, 0.169, 0.169, 0.222, 0.178, 0.183, 0.188]
+  learned > dealt p 0.00008   learned > random committed codes p 0.00000   above random p95: 2 of 8   at the .9 bar: 0 of 8
+transfer (secondary): both pass
+
+VERDICT: {'reward': True, 'beyond deciding': True, 'new distances': True, 'uses direction in sight': True} -> SEEING SPEAKER
