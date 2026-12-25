@@ -12099,6 +12099,10 @@ more expensive, because it produces publishable-looking nulls.
   - The size of the gap holds at 600 updates only; null tables were still slowly committing. The two p values are not independent (shared speaker seeds). S11L8 ties its bar (.5993 against .5989). Shuffled range over all 20 tables: .07 to .15.
   - Laptop and Modal agree on average (+.006) but single tables differ by .05 to .10, so single-table margins are not read across machines.
   - For SPK-2 the reviewer asks for: a commitment-matched control beside the null, a null defined for a speaker that sees, input controls, a fixed matching test with more than 5 pairs, and a bar on reach plus distinct words.
+- **SPK-2: OWNER'S YES TO UP TO $6 ON MODAL; STEP 0 MEASURED; DRAFT DESIGN GOES TO REVIEW (Dec 25 22:09:26 EET).** Nothing registered, trained or launched. Design and rules: `docs/data/port_w2/v3/spk2/DESIGN.md`.
+  - The $6 is a hard limit for the small-brain speaker experiment, separate from the $10 for SPK-1.
+  - **Step 0, computed on the laptop (24 worlds, S13, one-to-one code):** food at any angle at distance 12 gives nd reach .340 against .826 on the eight lines; at mixed distances 4, 6, 8, 12, .518 against .861. The frozen young cannot use calls for far food between the lines, whoever speaks. So the in-between-angle test I proposed to the owner is dropped from the registered test, and distance carries the "seeing" question.
+  - Predictions: #274 (any angle at 12 below .60, .80) yes; #275 (any angle at 6 keeps .9 of the on-line value, .35) no.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
