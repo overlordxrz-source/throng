@@ -11992,6 +11992,22 @@ more expensive, because it produces publishable-looking nulls.
   - **BUG (found by the auditor):** `w2/relabel.py` gives a zero-displacement solved record sector 0 instead of masking it. Harmless with the called-item close; with any-meal memory it would mislabel 28-58% of meal records in an S14-like learner at d 3. Job B (blank brain + any-meal relabel) is BLOCKED until it is fixed, crumb meals are ruled on, and the owner / M approves relabel at stage 2.
   - **WITHDRAWN as evidence of learnability:** the abstract speaker simulation of the previous entry. Its listener rule disagrees with S13's measured response.
   - "No training has happened" remains true of any network. A 3-update k = 0 plumbing check of the speaker code has run (kin gradient exactly 0). SPK-1 is NOT registered yet: it waits for the gate (`gate.sh`: partly consistent tables on S13 and S11, 60 random tables, one-to-one tables; frozen build sha256 088ecb9e).
+- **GATE PASSED; SPK-1 REGISTERED BEFORE ITS FIRST UPDATE (Dec 25 05:02:39 EET).** A local, free INSTRUMENT, not rung 2.1a and not stage-2 progress. Files: `docs/data/port_w2/v3/spk1/` (frozen `spk1.py` sha256 088ecb9e, `g_s13.json`, `g_s11.json`, `drive.sh`, `queue.sh`).
+  - **Gate** (count-16 demonstrations, 3000 steps, 32 worlds; usual word minus other words, non-led reach, se in brackets). S13: .30 consistency +.059 (.029) and +.157 (.042); .475 +.162 (.029) and +.242 (.034). S11: .30 +.068 (.034) and +.084 (.033); .475 +.195 (.033) and +.192 (.034). In the REAL reward (sd units) S13 is +.033 (.096), +.063 (.107) at .30 and +.162 (.087), +.162 (.095) at .475: weak, and unresolved at .30. This is the main risk.
+  - **Reference tables, S13:** one-to-one code nd .859 (n 745), life 2824; uniform calls nd .098 (n 164), life 2259. Food per living step hardly differs (2.88 vs 2.83 per 1000), so the gain bar uses LIFE and food per life. This was chosen after seeing these reference tables and before any learned table.
+  - **Question.** Can kin reward alone (the young's own drive reduction over the called bout) shape a table true direction -> word into a code that the frozen S13 uses?
+  - **Setup.** W2, d 12, S13 1e8 frozen, `--mem-any-meal`, the parent leads the first 16 bouts of a life whatever the word. Each call is drawn from softmax(table[direction]). REINFORCE on non-led bouts only, baseline = least squares on what is known at the call, Adam lr .1, entropy .003, 128 lives x 3000 steps per update, 600 updates. lr was picked on a surrogate, no real run was used. The update divides by its own spread, so the size of k has no effect.
+  - **Runs, in this order:** L1 (seed 1), D1 (seed 1, trained with a DEAF listener: memory wiped at every bout), L2, L3.
+  - **Only early stop:** at 400 updates, nd reach over the last 20 updates <= .20. If L1 stops there, the queue stops.
+  - **Scoring:** the final table, by SAMPLING (its top-word version is reported beside it), S13, the reference keys (never used in training), 32 worlds.
+    - SHAPED: nd above D1's final table scored the same way, paired bootstrap over worlds LB > 0, in 2 of 3 seeds.
+    - EMERGES: nd above the 95th percentile of 60 random tables, in 2 of 3.
+    - COMPLETE: nd >= .9 x the mean of the one-to-one tables perm:0, perm:1, perm:2, in 2 of 3.
+    - USED: shuffling the calls at every bout (mode 3) cuts nd by >= 30%, in every seed counted above.
+    - YOUNG GAIN: life above the uniform table's, paired bootstrap LB > 0. Food per life is reported.
+  - **Odds:** SHAPED .65, EMERGES .55, COMPLETE .35, L1 futility stop .30.
+  - **Limits, fixed now.** Three speaker seeds are ONE listener. A pass does not show joint emergence, culture, in-life learning by the speaker, or a parent that names what it sees. One seed is repeated on S11 before any general claim. An independent review comes before the result is treated as established.
+  - **Lead exemption** from the 10-minute laptop rule, for SPK-1 only (about 5.5 h per run while the machine is busy).
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
