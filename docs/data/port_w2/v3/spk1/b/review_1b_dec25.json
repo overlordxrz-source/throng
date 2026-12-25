@@ -1,0 +1,65 @@
+{
+ "findings": [
+  {
+   "severity": "changes-wording",
+   "where": "docs/RESEARCH_PROTOCOL.md, SPK-1b result caveat ('distinctness is shown for S11 only') and top-word entry ('much of the registered gap (.32) is commitment')",
+   "problem": "The caveat is right that commitment inflates the gap, but too pessimistic about S13. It rests on 5 null tables whose top words happened to be unusually distinct. The 60 random deterministic tables, scored on the same device and keys, are a better commitment control, and the S13 learned tables beat them clearly.",
+   "evidence": "COMPUTED, post hoc by me. Learned against 60 random committed tables on Modal keys 10-13: S13 p about .0004, S11 p about .00002 (Monte Carlo rank tests). Laptop only, S13 top-word tables against 60 random tables on key set 0: p .0002. The learned arm has 35 distinct words of 40 on each listener; chance of that many under random functions is about 1e-5. S13 null top words total 31 (chance .015) against 25 on S11 (.81); all ten null tables pooled, 56, chance .14. S13 gap .316 = .110 commitment (random mean .503 minus null .393) + .206 word choice. S11 gap .344 = .160 + .184. The registered secondary agrees: 4 of 5 learned tables above the random p95 on each listener. Against the nulls' own top words the S13 gap is only about .09, p .075.",
+   "fix": "Replace the S11-only sentence. Say commitment accounts for roughly a third (S13) to a half (S11) of the gap. Say learned tables on both listeners also beat already-committed random tables, by about .21 and .18, in a post hoc comparison. Keep the p .075 result on record and call it underpowered with an unlucky reference, not evidence that the S13 effect is commitment."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Top-word entry, 'reward makes the words more distinct or better placed'",
+   "problem": "Better placement is not shown. The advantage over random tables is mostly the number of distinct words.",
+   "evidence": "COMPUTED. Word count explains 87% (S13) and 82% (S11) of the variance of reach over random tables. S13 learned residuals from that line are +.036, -.046, +.001, -.011, +.011, with a random-table residual sd of .039. S13L5 beats only 1 of 19 random tables with the same 6 words. S11 residuals are +.031, +.042, +.070, +.002, -.012: a hint, not tested.",
+   "fix": "Write 'more distinct words'. Drop 'or better placed', or mark it untested."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Primary result, size of the gap (.32 and .34) and the meaning of the dealt-credit null",
+   "problem": "The null is sound, but the size of the gap depends on stopping at 600 updates. Null tables are still slowly committing by random drift, and undecided calls reach less whatever the words are.",
+   "evidence": "COMPUTED from histories: 20-update mean MI rises between update 400 and 600 in 8 of 10 null runs (for example S13N4 .79 to 1.45), while learned tables are nearly flat from about 400. SURROGATE (numpy, assumed listener curve): the dealt null gives MI 1.34, top probability .69, 5.28 words; a flat reward with no dealing gives 1.31, .69, 5.12. So indecision comes from the missing word signal, not from the shuffle. Without the entropy bonus top probability is only .78. At 2400 updates the null reaches .90 and reach goes from .26 to .40. Paying each direction for an arbitrary word gives full commitment and reach .48, the level of a random table.",
+   "fix": "State the direction of the effect as the result and the size as 'at 600 updates'. Quote the gap to random committed tables beside it."
+  },
+  {
+   "severity": "changes-wording",
+   "where": "Primary test, p .0079 and .0040; 'two listeners'",
+   "problem": "Learned and null runs share seeds 4-8, so each pair has the same starting table and training world keys. S13 and S11 also reuse those seeds. The unpaired rank test was registered and is reported correctly, but it ignores the pairing, and the two listeners are not independent replications of the speaker seeds.",
+   "evidence": "READ: update 0 of S13L4 and S13N4 has identical lives. COMPUTED: all 5 paired differences are positive on both listeners; exact sign-flip p is .031 each, the smallest possible with 5 pairs. The S13 top-word check gives .0625 paired.",
+   "fix": "Keep the registered p values, add the paired .031, and avoid multiplying or describing the two p values as independent. Use separate seeds or a registered paired test next time."
+  },
+  {
+   "severity": "minor",
+   "where": "spk1b.py, --permute-adv block",
+   "problem": "Attack on the null: could the deal leak word information, bias the gradient or change its scale? No leak or bias found.",
+   "evidence": "READ and COMPUTED on synthetic bouts. The baseline has a dummy per direction, so credit sums to zero within each direction (max sector mean 1e-15) and the deal preserves the credit values. Over 20000 deals the mean gradient is zero within error (max .00015 against a one-deal sd of up to .009). Entropy term, Adam and learning rate are the same code. In the real histories gkin starts equal in both arms (about .015-.018) and then falls to about .001 in learned runs as tables decide, staying .011-.017 in nulls. That later difference, and the larger number of non-led bouts in learned S13 runs, follow from learning. Not removed separately: word-dependent credit variance also disappears in the deal; I judge this small but did not isolate it.",
+   "fix": "No change needed. A flat-reward arm would give the same null."
+  },
+  {
+   "severity": "minor",
+   "where": "Laptop against Modal; top-word check run on the laptop",
+   "problem": "Laptop and Modal scores with the same keys are not the same worlds in effect. Per-table differences of .05 to .10 occur, so single-table margins are not reliable.",
+   "evidence": "REPLAYED 10 tables on key set 10 (laptop / Modal): S13L4 .758/.684, S13N4 .354/.362, S13L7 .790/.692, S13N6 .566/.608, rand:0 .558/.512, rand:7 .525/.549, rand:13 .346/.420, S11L5 .732/.737, S11N8 .205/.250, S11L8 .611/.575. Mean difference +.006, sd .053, against an expected .04-.056 for independent worlds. The 60 random S13 tables, laptop key 0 against Modal keys 10-13: mean +.007, r .95.",
+   "fix": "Record that replay agrees in distribution, not bit for bit. The top-word check compares both arms on one device, so it is fair in that respect."
+  },
+  {
+   "severity": "minor",
+   "where": "Bars and secondary lines",
+   "problem": "S11L8 passes the random p95 by .0004, which is a tie, and the 'shuffled .07 to .14' range is wrong for all 20 tables.",
+   "evidence": "COMPUTED: S11L8 .5993 against .5989. READ in score_b.out: shuffled runs from .066 to .152 (S13N7 and S11N5 are .152); .07 to .14 fits the learned tables only.",
+   "fix": "Write '3 of 5 clearly and one tied' for S11, and '.07 to .15'."
+  },
+  {
+   "severity": "minor",
+   "where": "Provenance and deviations since ce8eeb4",
+   "problem": "No deviation found. provenance.json does not record the git SHA the container used or the listener hash.",
+   "evidence": "COMPUTED: score_b.py, spk1b.py, build_b.py, spk1.py and modal_spk1b.py are unchanged since ce8eeb4, and the protocol was only added to. Trainer hash bca83cdf and both listener hashes match. All 20 table hashes match the scored ones. 20 folders, one container start each, 600 updates each, no error lines. First container start is 10:11, which is after the registration commit at 10:04 UTC if container clocks are UTC (assumed). The local backup holds no extra run; I could not inspect the Modal volume or billing.",
+   "fix": "Write the repo SHA and listener hash into provenance.json in future runs."
+  }
+ ],
+ "replay": "REPLAYED on the laptop, about 6 minutes of simulator, one job at a time, on AC power. (1) First 2 updates of null run S13N4: ran cleanly, but not bit-identical to Modal. Update 0 gives nd .135 (n 148) against .103 (n 145), sd 1.404 against 1.331; update 1 gives nd .142 against .089, MI .0064 against .0068. This checks that the null code runs and starts the same way; it does not reproduce the Modal trajectory. (2) Ten table evaluations on key set 10: mean laptop minus Modal +.006, sd .053, largest +.098 (S13L7), consistent with independent worlds. (3) The committed score_b.py rerun on runs/ gives output identical to score_b.out.\nCOMPUTED with my own code from the raw json: S13 learned .747 .546 .831 .700 .722, null .365 .357 .550 .330 .362, U 24, p .0079; S11 learned .552 .743 .681 .614 .599, null .306 .228 .317 .375 .245, U 25, p .0040. Bars: S13 p95 .684 and complete .759; S11 p95 .599 and complete .660. Each of the four key sets alone also gives p at or below .008 on both listeners. The top-word check recomputes at p .075 and .0040.\nSURROGATE: 7 numpy conditions, 16 to 40 seeds each, using a listener curve taken from surr.py (assumed, not re-measured).\nREAD only: registration, result text, launcher, trainer, logs. NOT replayed: any full training run, and anything on Modal. Files are in /Users/overlord/throng-backup/scratch/review_spk1b/ (notes.md, recompute.py, extra.py, pair.py, surr_null.py, cmp.py and their outputs).",
+ "verdict": "STANDS as registered, with changed wording. The primary test passes on both listeners, the null is a fair one, and I found no change of rules, seeds or scorer after registration. The lead's S13 caveat needs correcting: commitment is part of the gap, but learned S13 tables also beat random tables that are fully committed.",
+ "allowed_wording": "With each of two frozen listeners (S13 and S11, same five speaker seeds), a call table that is given the true direction and trained for 600 updates on the young's own drive reduction reached higher than the same table trained with that credit dealt out at random within each direction (5 against 5 seeds, exact one-sided rank test p .0079 and .0040; all five same-seed pairs positive, paired p .031 each); part of the gap is that dealt-credit tables stay undecided, but in a post hoc comparison the learned tables also beat 60 fully committed random tables on both listeners, mainly by using more distinct words.",
+ "next_step_advice": "SETTLE BEFORE SPK-2. (1) Correct the S13 caveat and use the wording above. (2) Register a commitment-matched control as well as the dealt-credit null: score every arm both raw and as top word, against 60 or more random committed tables on the same device and keys. Dealt credit alone is too easy to beat, because any consistent word signal produces commitment. (3) Define the dealt-credit null for a speaker that sees the item. Direction is no longer the only input, so decide what credit is dealt within (direction, and probably distance and energy bins), and check that the mean gradient over deals is zero. (4) Add input controls: direction shuffled or removed with the other item features kept, and calls shuffled. A speaker that sees the item can use distance, position or hunger, and this experiment says nothing about whether it would find direction by itself. (5) Fix seeds and the matching test in advance: either separate seeds per arm and listener, or a paired test with more than 5 pairs, since 5 pairs cannot go below .031. (6) Set the success bar on reach plus number of distinct words. Only 1 of 5 seeds per listener kept all 8 words, so merging should be expected.\nCAN WAIT: longer null runs, placement of words at equal word count, why words merge, exact laptop-Modal agreement.\nWHAT THIS DOES NOT SHOW: that a speaker can extract direction from what it sees; that the listener can learn together with the speaker (both listeners are frozen); that it works without the scripted parent, which leads the first 16 bouts; that it holds at other distances (fixed at 12) or for listeners beyond these two; that a complete code is reliably reached (1 of 5 and 2 of 5 at the .9 bar); or that the words are better placed than chance.",
+ "overall": "I tried to break SPK-1b through the null, the statistics, the scoring and the provenance, and the main claim survived. The null removes the link between word and credit without bias. The surrogate says null tables stay undecided because they get no consistent word signal, not because of the shuffle, Adam or the entropy bonus. The main corrections are to interpretation. The gap size is specific to 600 updates. The two listeners share speaker seeds. The S13 effect is more than commitment, because learned S13 tables beat 60 committed random tables (p about .0004, post hoc). What reward adds is mainly more distinct words, not better-placed ones. The weakest parts of my own review are that the commitment decomposition is post hoc, the surrogate uses an assumed listener curve, and no full training run was replayed."
+}
