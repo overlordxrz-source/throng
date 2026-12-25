@@ -12008,6 +12008,14 @@ more expensive, because it produces publishable-looking nulls.
   - **Odds:** SHAPED .65, EMERGES .55, COMPLETE .35, L1 futility stop .30.
   - **Limits, fixed now.** Three speaker seeds are ONE listener. A pass does not show joint emergence, culture, in-life learning by the speaker, or a parent that names what it sees. One seed is repeated on S11 before any general claim. An independent review comes before the result is treated as established.
   - **Lead exemption** from the 10-minute laptop rule, for SPK-1 only (about 5.5 h per run while the machine is busy).
+- **OWNER APPROVALS + SPK-1 AMENDMENT 1, before the first update of D1, L2 and L3 (Dec 25 05:54:25 EET).** Owner, Dec 25: "Yes for everything u have full permission for eveything", answering two questions: (1) up to $10 on Modal for this experiment, with the December guard cap raised from $27 to $40; (2) S13, raised with helpers approved for stage 1 only, may count as the listener in stage 2. SPK-1 itself remains an instrument by its own design (the table is told the direction; the parent has no body).
+  - **Change:** D1, L2 and L3 run on Modal L4 instead of the laptop. Same frozen trainer (sha256 checked in the container), settings, keys, updates and stop rule. L1 stays on the laptop from start to end, so no run mixes machines. All scoring stays on the laptop with the reference keys. Known when this was written: L1's training curve to update 100 (nd over the last 20 updates .575). No final table has been scored.
+  - Launcher `scripts/modal_spk1.py`: image from pushed SHA 5cf1472 + learner fadf095, server-side timeout = cap, at most 1 retry, in-container ledger, item watch, deploy + spawn. All caps together $7.75.
+  - Probe passes if one-to-one nd is within .05 of the laptop's .859, uniform nd is within .05 of .098, and k = 0 gives kin gradient exactly 0. Its 10 learning updates use seed 99 and are discarded.
+  - RUN-ID: SPK1-P0 | seed 99 | recipe spk1-probe@088ecb9e | cap $0.25
+  - RUN-ID: SPK1-D1 | seed 1 | recipe spk1-deaf@088ecb9e | cap $2.5
+  - RUN-ID: SPK1-L2 | seed 2 | recipe spk1-learn@088ecb9e | cap $2.5
+  - RUN-ID: SPK1-L3 | seed 3 | recipe spk1-learn@088ecb9e | cap $2.5
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
