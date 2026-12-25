@@ -1,0 +1,8 @@
+score_main exit 0
+score_top exit 0
+bars: EMERGES > 0.7306  COMPLETE >= 0.7642  uniform nd 0.098 life 2259
+D1 (deaf-trained) nd 0.378 (percentile 12 of the random tables) n 246 mi_words [1.8982040735787624, 5] life 2400
+L1 nd 0.738 n 446 mi 2.74 words 7 top-word nd 0.722 | minus D1 +0.360 [+0.262,+0.462] | {'SHAPED': True, 'EMERGES': True, 'COMPLETE': False, 'YOUNG_GAIN': True} | shuffled 0.135 drop 82% USED True | life 2704 minus uniform +445 [+202,+681] | food/life 7.80 vs 6.39
+L2 nd 0.651 n 433 mi 2.48 words 6 top-word nd 0.634 | minus D1 +0.273 [+0.191,+0.357] | {'SHAPED': True, 'EMERGES': False, 'COMPLETE': False, 'YOUNG_GAIN': True} | shuffled 0.058 drop 91% USED True | life 2577 minus uniform +318 [+90,+538] | food/life 7.45 vs 6.39
+L3 nd 0.857 n 678 mi 2.99 words 8 top-word nd 0.864 | minus D1 +0.479 [+0.405,+0.563] | {'SHAPED': True, 'EMERGES': True, 'COMPLETE': True, 'YOUNG_GAIN': True} | shuffled 0.088 drop 90% USED True | life 2723 minus uniform +465 [+239,+690] | food/life 7.84 vs 6.39
+VERDICT (2 of 3, each seed counted only if USED): {'SHAPED': '3/3 YES', 'EMERGES': '2/3 YES', 'COMPLETE': '1/3 NO', 'YOUNG_GAIN': '3/3 YES'}

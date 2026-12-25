@@ -12024,6 +12024,21 @@ more expensive, because it produces publishable-looking nulls.
 - **SPK-1: PROBE PASSED; D1, L2, L3 FINISHED ON MODAL; NOT YET SCORED (Dec 25 06:13:23 EET).** Probe against the registered limits: one-to-one nd .818 (laptop .859, limit .05), uniform .102 (.098, limit .05), kin gradient 0.0 at k = 0 in both updates. The one-to-one difference, .041, is close to the limit; all scoring is done on the laptop for this reason.
   - D1, L2 and L3 each reached 600 updates in one container start, with no retry. Training curves, not the registered score (nd over the last 20 updates): D1 .049, L2 .624, L3 .827. No final table has been scored; scoring waits for L1.
   - Cost: account meter $28.26 before, $29.06 after (all apps). Evidence: `docs/data/port_w2/v3/spk1/modal/`.
+- **SPK-1 REGISTERED SCORE: EMERGES YES (2 of 3, one by a hair), COMPLETE NO (1 of 3). Independent review pending; not established (Dec 25 10:56:04 EET).** Scored once, on the laptop, by the committed scorer, after L1 reached 600.
+  - Bars: EMERGES nd > .7306, COMPLETE nd >= .7642. uniform .098; one-to-one .859 (both reproduce the reference exactly).
+
+    | table | nd reach | 95% over worlds | random tables beaten | words | EMERGES | COMPLETE | shuffled | life minus uniform |
+    |---|---|---|---|---|---|---|---|---|
+    | L1 | .738 | .675 to .788 | 57 of 60 | 7 | yes | no | .135 | +445 [202, 681] |
+    | L2 | .651 | .599 to .698 | 55 of 60 | 6 | no | no | .058 | +318 [90, 538] |
+    | L3 | .857 | .821 to .889 | 60 of 60 | 8 | yes | yes | .088 | +465 [239, 690] |
+    | D1 (memory wiped in training) | .378 | .303 to .444 | 7 of 60 | 5 | | | .145 | |
+
+  - SHAPED 3 of 3 (against this one control table only). YOUNG GAIN 3 of 3. All three USED.
+  - **L1's pass is not secure.** Its margin is .007. Over resampled worlds it clears the bar 59% of the time, and its top-word version (.722) falls below it. The bar itself, from 60 tables, has a 95% range of .641 to .744. The registered verdict stands as YES; a claim that leans on L1 alone would not.
+  - **D1 correction.** In training D1 read .05 because its own listener could not remember. On S13 the same table reaches .378, below the random median .50. It is a drifted code, not an empty one.
+  - Where L1 and L2 fail: merged words. All 3 merged pairs are neighbouring directions (L1 6+7; L2 2+3, 6+7). Seen after the fact; not tested. L1's reach matches the 4 random tables with 7 words (mean .745).
+  - Scoring started late: `score.sh` lacked the execute bit, so autoscore.sh ran nothing; a second start failed in a file check before scoring. One scoring run exists. Predictions: #203 yes, #204 no, #218 no, #219 yes. Files: `docs/data/port_w2/v3/spk1/final/`.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction
