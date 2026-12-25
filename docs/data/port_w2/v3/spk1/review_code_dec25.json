@@ -1,0 +1,77 @@
+{
+ "findings": [
+  {
+   "where": "/Users/overlord/throng-backup/scratch/spk/score.sh and score.py (function get, main load); feeds from drive.sh and scripts/modal_spk1.py",
+   "problem": "The scorer never checks that a table is final. It accepts any non-empty L1/D1/L2/L3.npz and prints a verdict without looking at u, seed or training mode. Several paths leave a partial table: drive.sh exits 0 on a STOP file or on any error in its report snippet, and the Modal launcher returns normally with a partial .npz when its cap time is reached. The .npz also holds no seed or mode, so a mislabelled file cannot be detected.",
+   "evidence": "score.sh tests only `[ -s $n.npz ]`, and score.py reads only the nd rows. In modal_spk1.py, rc 99 returns 'cap time reached at u' with no DONE file, but the .npz stays on the volume. L1.npz exists now at u = 100 and would be accepted. A completely missing file is loud, because get() raises IndexError. A partial file is silent.",
+   "severity": "invalidates-score",
+   "fix": "Before scoring, assert for each file that u == 600 and hist u is 0..599. The only exception is a learned seed with u == 400 whose nd over hist[380:400] is <= .20; that seed counts as a failed seed in the 2-of-3. Also check seed and mode against the log or ledger. For Modal runs require the DONE file. This matters only if a run is cut short; nothing has been scored yet."
+  },
+  {
+   "where": "/Users/overlord/throng-backup/scratch/spk/drive.sh, the line `$PY - $F $N $M <<'Q' || exit 0`",
+   "problem": "Any failure of the reporting snippet ends the run with exit code 0, the same code as a legitimate futility stop. If the first chunk of a run fails, there is no .npz, the snippet crashes, and drive.sh exits 0 before the 'two failed chunks' rule can act. The queue then moves to the next run as if nothing happened. An nd of None in the last 20 updates would do the same.",
+   "evidence": "I ran a copy of drive.sh in the review directory with a trainer that always fails: FileNotFoundError on D1.npz, then 'drive exit 0'. For L1 queue.sh does check u < 600 and stops. For D1, L2 and L3 it does not check. The local D1/L2/L3 copies are now blocked on purpose by STOP files, so the live exposure is L1 ending early, or any later use of this driver.",
+   "severity": "changes-wording",
+   "fix": "Give futility its own exit code (for example 10), treat every other non-zero code as an error, and skip the report when the chunk failed. Do not edit the running script in place: write a new file and mv it over, and log the new hash. Until then, read queue.out and u by hand when L1 ends."
+  },
+  {
+   "where": "drive.sh futility test `u==400`; scripts/modal_spk1.py futility test after target 400",
+   "problem": "The only registered early stop can be missed or applied to the wrong updates. In drive.sh it fires only if a chunk ends exactly at 400. The trainer saves every 5 updates, so a crash can shift the chunk grid. Restarting the queue after a genuine stop also trains past 400. The Modal launcher always lands on 400, but a retry that resumes between 401 and 599 applies the test to the last 20 updates at that point, not to updates 381-400.",
+   "evidence": "Mock run with nd .10 throughout: with no crash it printed 'FUTILITY STOP at 400'; with one crash saved at u = 385 it ran to 600 and printed DONE. In the launcher, state() uses hist[-20:] and the `target == 400` test runs even when the while loop was skipped.",
+   "severity": "minor",
+   "fix": "Test u >= 400 on the fixed window hist[380:400] in both places, and re-check it at start-up. L1 is unlikely to be affected (nd .575 at update 100). This concerns L2 and L3."
+  },
+  {
+   "where": "Registered rule SHAPED; score.py boot(r, D, 'hit', 'n')",
+   "problem": "SHAPED is weak evidence of shaping. All three seeds are compared with one table from one deaf-trained run, and the bootstrap covers only the 32 worlds, not the luck of which table D1 ended on. Many unshaped tables would pass. The registration also has no clause for a high D1; the draft had required the deaf control to stay at the floor.",
+   "evidence": "Using the 60 random tables' per-world counts as a stand-in for both sides: one random table beats another with LB > 0 in 30% of pairs, and 2 of 3 pass in 26% of cases, because the control is shared. If D1 stays near uniform calls (nd .098), 60 of 60 random tables pass. This is a proxy: the real D1 table need not look like a random one-word-per-direction table. EMERGES has a 5% false-pass rate per seed by construction.",
+   "severity": "changes-wording",
+   "fix": "Keep the rule as registered, but report SHAPED as 'beats this one D1 table' and let EMERGES carry the claim. Report D1's percentile among the 60 random tables and its word probabilities beside it. A second or third deaf-trained seed would be needed for a real shaping claim."
+  },
+  {
+   "where": "Registered rule USED; mode 3 in frozen/spk1.py",
+   "problem": "Mode 3 does shuffle, but it ignores the learned table completely. Every later bout gets a fresh random permutation, so each word is uniform over all 8 and independent of direction. Every table therefore becomes the uniform table, and USED reduces to 'nd is at least about .14'. It adds nothing once EMERGES holds. It also changes how often each word is used when the learned table merges words.",
+   "evidence": "Trace: rc0 is drawn from the table, code2 takes it where a bout opened, then the mode 3 block overwrites code2 with `rc` wherever a bout opened. Only the first bout of each slot at reset, which is a led bout, keeps a table draw. Uniform nd is .0976, and .0976 / .7 = .139. All 60 random tables would pass against that level.",
+   "severity": "changes-wording",
+   "fix": "Keep the rule, but say it shows only that reach depends on a consistent word-direction link. Do not present it as independent support for EMERGES."
+  },
+  {
+   "where": "/Users/overlord/throng-backup/scratch/spk/score.sh, second eval line `--table top:${(j:,top:)T}`",
+   "problem": "The top-word scoring will crash after its first table. In zsh the closing colon ends the join string, so files are joined with ',top' instead of ',top:'. The registered report of the top-word version beside the sampled one would exist for L1 only. score.py also never prints score_top.json.",
+   "evidence": "Tested in zsh with three paths: the result is `top:/p/L1.npz,top/p/D1.npz,top/p/L2.npz`. table_of('top/p/...') then tries to load a file that does not exist. The main verdict file is not affected.",
+   "severity": "minor",
+   "fix": "Use `${(j|,top:|)T}`; I tested it and it gives `top:/p/L1.npz,top:/p/D1.npz,top:/p/L2.npz`. Have score.py print the top-word nd beside each sampled nd."
+  },
+  {
+   "where": "score.py, YOUNG GAIN output; registration entry",
+   "problem": "YOUNG GAIN has no verdict. The scorer prints the life difference and its interval per seed but no YES/NO, and the registration does not say how many seeds must pass. That leaves room to decide after seeing the numbers.",
+   "evidence": "The final VERDICT line covers SHAPED, EMERGES and COMPLETE only. The other rules carry 'in 2 of 3'; the YOUNG GAIN line does not.",
+   "severity": "changes-wording",
+   "fix": "Fix the count now, in a dated protocol line before any final table is scored, and print it. The natural choice is 2 of 3 with USED, as for the others."
+  },
+  {
+   "where": "Label 'DEAF listener' for D1; mode 4 in frozen/spk1.py",
+   "problem": "D1's listener is not deaf. Mode 4 clears the episodic memory and its pointer at every bout open. The word still enters the network's input, and the recurrent state is kept across bouts within a life.",
+   "evidence": "`h3.at[:, HG:].set(...)` clears only the part after the GRU state (HG = 1024). hear_proj still puts the word in x[100:108]. The registration does say 'memory wiped at every bout', and wiped S13 reach was .034-.067, so in practice the word is nearly useless to it.",
+   "severity": "changes-wording",
+   "fix": "Write 'trained with a listener whose memory is wiped at every bout'. Do not write 'cannot hear'."
+  },
+  {
+   "where": "spk_main.py bouts(); lives() horizon in frozen/spk1.py",
+   "problem": "Bouts still open at step 3000 are dropped, and a bout closes early when the young reaches the item. So a few late successes are kept while matching failures are dropped. This is a real but very small bias in the training return.",
+   "evidence": "Only cl steps are collected. Lives that never died close their last bout by old age on the final step, so only slots that restarted after a death are affected, for at most 48 of 3000 steps.",
+   "severity": "minor",
+   "fix": "No change needed. Mention it if the return estimator is described as exactly unbiased."
+  },
+  {
+   "where": "score.py docstring 'Written before any final table exists'",
+   "problem": "The statement is true but incomplete. The scorer was written after the 60 random tables were complete and after L1's training curve to update 100 was visible.",
+   "evidence": "File times: score.py 05:50:53, base_b.json finished 05:33:43, L1 reached u = 100 at 05:45:33. The diff of the protocol from the registration commit 649370f to HEAD only adds Amendment 1; no bar was edited. The amendment itself discloses L1's .575 at update 100.",
+   "severity": "minor",
+   "fix": "Add the two facts to the docstring or the result entry."
+  }
+ ],
+ "trainer_verdict": "The trainer is sound. I found nothing in it that invalidates the run. This is from reading the code plus small checks; I did not run the simulator.\n\nBuild: re-running build.py on a copy gives sha256 088ecb9e again, and the pinned source tree is clean at fadf095.\n\n1. Leaks: none found. The listener's input is its own view (the item shows only when adjacent), energy and age, the drawn word, the bout flag, the offset to the bout start, its previous action and its previous reward. The oracle input is off. The parent is drawn only while dem_on and the bout are both active. dem_on is reset at every open from the bout count of this life, so bout 17 onward has no parent, including when it opens on the step that closes bout 16. After a death the count restarts and the new life's first 16 bouts are led, as registered. Other youngs' parents are not visible.\n\n2. Word and credit: correct. The word changes only when a bout opens. The closing step logs the old direction, word, energy and bout index before the new ones are installed, including on a same-step close-and-open and at death. The (N, 8) draw gives independent words per agent and direction (JAX 0.10.0 source read, plus a 4000-row check). Only the used pair is credited.\n\n3. Return: bR runs from the bout's first step to its closing step inclusive, and is zero otherwise. The baseline uses direction, energy at open and bout index, all fixed before the word is drawn. Dropping led bouts does not bias the per-bout gradient, because leading depends only on the count. The gradient is short-sighted: a word's effect on later bouts through memory is not credited, which matches the registration.\n\n4. Arithmetic: policy-gradient, entropy and Adam signs are right (entropy gradient matches finite differences to 1e-11). Resume restores the table, both Adam moments, the step count and the history, and keys depend only on seed and update. The 57,600 training keys are all distinct and none is a scoring key.\n\n5. Mode 3 still shuffles and mode 4 still wipes memory in this build. See the findings for what each one does and does not show.",
+ "scorer_verdict": "Do not run it yet. It needs one guard and one syntax fix; the registered bars themselves are coded faithfully.\n\nMatches the registration:\n- SHAPED: paired bootstrap over the same 32 worlds, 2.5% bound above 0. The registration did not state the level.\n- EMERGES: above the 95th percentile of the 60 random tables, which is .7306.\n- COMPLETE: at least .9 x the mean of perm:0, perm:1 and perm:2, which is .7642.\n- USED: a drop of at least 30% in mode 3, required for every seed that is counted.\n- Life: living steps / (4 starting lives per world + early deaths), the same definition as the training summary.\n- Sampling from the final table, spk-seed 0, 32 worlds.\n\nThe scoring build differs from the frozen one by a single reporting field, and score.py checks that uniform and perm:0 reproduce the reference numbers exactly.\n\nFix before use:\n- Refuse tables that are not final (u, seed, mode).\n- Repair the top-word join.\n- Fix and print a pass rule for YOUNG GAIN.\n\nI found no rule changed after the reference tables were seen. The registration text is unedited since its commit; only Amendment 1 was added, and it changes the machine, not the bars. The registration itself discloses that the life-based gain bar was chosen after seeing the perm:0 and uniform results. The draft plan's different stop rule and its k = 0 and deaf 'must stay at the floor' clauses were changed at registration, before the random tables were run.",
+ "overall": "Let L1 continue. The training code does what the registration says, and nothing found invalidates the run.\n\nThe most serious problem is in scoring: a run cut short leaves a partial table that would be scored as final with no warning. This matters more since Amendment 1 (05:54), because the Modal launcher can stop at its cost cap and leave such a file. Add the check before scoring.\n\nTwo registered rules are weaker than they sound. SHAPED compares three seeds with a single control table, and random tables pass a similar test about 26-30% of the time, or always if the control stays near uniform calls. USED only requires nd of about .14 or more. EMERGES is the rule that carries the evidence, so the result should be worded around it.\n\nNot covered: I did not run the simulator, and I only read the Modal launcher (scripts/modal_spk1.py); I did not test it. My notes, checks and the driver mock are in /Users/overlord/throng-backup/scratch/review_spk1/ (notes.md, c.py, mock/, rebuild/)."
+}

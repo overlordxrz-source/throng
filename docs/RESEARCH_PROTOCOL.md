@@ -12016,6 +12016,11 @@ more expensive, because it produces publishable-looking nulls.
   - RUN-ID: SPK1-D1 | seed 1 | recipe spk1-deaf@088ecb9e | cap $2.5
   - RUN-ID: SPK1-L2 | seed 2 | recipe spk1-learn@088ecb9e | cap $2.5
   - RUN-ID: SPK1-L3 | seed 3 | recipe spk1-learn@088ecb9e | cap $2.5
+- **SPK-1 CODE REVIEW + AMENDMENT 2, before D1, L2 and L3 start and before any final table is scored (Dec 25 05:59:17 EET).** Fresh reviewer, read-only: `docs/data/port_w2/v3/spk1/review_code_dec25.json`. Trainer: sound, nothing invalidates the run. No path was found by which the listener learns the direction except the word, its memory, its own near view or the leading parent. The launcher was read but not tested by the reviewer.
+  - **Scorer fixed:** it accepted a run cut short as final. It now requires 600 updates (or a genuine futility stop, which counts as a failed seed) and the right seed, mode and trainer. Checked on fakes: 2 valid sets pass, 4 broken sets are refused (`test_score.py`). The top-word file list had a join error, also fixed.
+  - **Futility rule** in the Modal launcher now always reads updates 381-400, also after a retry.
+  - **YOUNG GAIN pass rule**, missing from the registration: 2 of 3 seeds, each also USED.
+  - **Wording fixed now.** SHAPED means "beats this one control table": random tables pass a similar test 26-30% of the time, or always if the control stays near uniform. USED shows only that reach depends on a consistent word-direction link; nd of about .14 passes it. **EMERGES carries the claim.** D1 is "trained with a listener whose memory is wiped at every bout", not "deaf": the word still enters its senses.
 - **RESULT (Nov 16 ~01:40): THE LABEL COUNT** (`docs/data/learner_w2/label_count/`; each row is 100 rollout
   iterations, 819k steps, with that checkpoint's weights, world state and frontier, no updates).
   - Definitions: MEMORY-ONLY bout = a later hearing (not the token's first in this life) at d >= 3. By construction

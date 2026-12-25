@@ -52,12 +52,14 @@ def run(name: str, seed: int, mode: int, updates: int, probe: bool = False) -> s
     def state():
         import numpy as np
         if not os.path.exists(F):
-            return 0, None
-        z = np.load(F, allow_pickle=True); H = list(z["hist"])[-20:]; return int(z["u"]), sum(x["nd"] * x["n"] for x in H) / sum(x["n"] for x in H)
+            return 0, None, None
+        z = np.load(F, allow_pickle=True); H = list(z["hist"]); f = lambda w: sum(x["nd"] * x["n"] for x in w) / max(sum(x["n"] for x in w), 1)  # noqa: E731
+        return int(z["u"]), f(H[-20:]), (f(H[380:400]) if len(H) >= 400 else None)                # the registered window: updates 381-400, whatever a retry resumed from
     if probe:                                                                   # device check: a one-to-one code and uniform calls must land on the laptop's reference values; k = 0 gives no gradient; then the speed
         r = [go(["--spk", "eval", "--table", "perm:0,unif", "--modes", "0,3", "--out", f"{out}/ref.json"], f"{out}/ref.log"), go(["--k-kin", "0", "--updates", "2", "--out", f"{out}/k0.npz"], f"{out}/k0.log"),
              go(["--spk-seed", "99", "--updates", "10", "--spk-lr", "0.1", "--spk-ent", "0.003", "--out", F], f"{out}/{name}.log")]
         log.write(f"=== PROBE exits {r} {time.time() - t0:.0f}s\n"); log.close(); volume.commit(); return f"probe {r}"
+    json.dump(dict(seed=seed, mode=mode, trainer=SPK_SHA256[:8], updates=updates, device="modal L4"), open(f"{out}/provenance.json", "w"))
     for target in ([400, updates] if mode == 0 else [updates]):
         while (u := state()[0]) < target:
             rc = go(["--spk", "learn", "--spk-seed", str(seed), "--train-mode", str(mode), "--updates", str(updates), "--chunk", str(target - u), "--resume", F, "--spk-lr", "0.1", "--spk-ent", "0.003", "--out", F], f"{out}/{name}.log")
@@ -65,8 +67,8 @@ def run(name: str, seed: int, mode: int, updates: int, probe: bool = False) -> s
                 return f"{name}: cap time reached at {state()[0]}"
             if rc != 0:
                 log.write(f"=== exit {rc}\n"); log.close(); volume.commit(); raise RuntimeError(f"{name}: exit {rc} (a retry resumes)")
-        u, nd = state(); log.write(f"=== {name} u {u} nd(last20) {nd:.3f} {time.strftime('%H:%M:%S')}\n"); log.flush(); volume.commit()
-        if target == 400 and updates > 400 and nd <= .20:
+        u, nd, nd400 = state(); log.write(f"=== {name} u {u} nd(last20) {nd:.3f} {time.strftime('%H:%M:%S')}\n"); log.flush(); volume.commit()
+        if target == 400 and updates > 400 and nd400 <= .20:
             log.write(f"=== {name} FUTILITY STOP at 400\n"); break
     open(f"{out}/DONE", "w").write(time.strftime("%H:%M:%S")); log.write("=== DONE\n"); log.close(); volume.commit(); return f"{name}: done"
 
