@@ -1,0 +1,69 @@
+{
+ "verdict": "STANDS WITH CORRECTIONS",
+ "allowed_wording": "Eight small networks were given a clean, blurred map of the food's position and trained by REINFORCE (with an entropy bonus) on a frozen young's own drive reduction; each learned to give every one of the eight directions one consistent word. On average the young reached the called food more often than with 60 random committed codes (.636 v .492; joint 95% interval for the gap .10 to .19). The same held with a second young never used in training (.533 v .419), and at two in-between distances (7 and 10) that lie 1 to 2 cells from trained places on the same lines. This is a group average: only 2 of 8 speakers beat the 95th percentile of the random codes, none used all 8 words, and the young relearns the words in every life from 16 parent-led bouts. After the fact, the advantage goes with using more distinct words and with sharing words only between neighbouring directions; smooth sight alone could produce the second, so the whole gap may not be credited to reward.",
+ "findings": [
+  {
+   "severity": "minor",
+   "claim": "Protocol entry: 'the blind SPK-1b tables had 5 of 9' neighbouring sharing pairs. The files show 5 of 10.",
+   "evidence": "COMPUTED from P_next in spk1/b/runs/S1?L?/*.npz. S11L4 2/2, L5 0/0, L6 1/1, L7 0/1, L8 0/1. S13L4 1/1, L5 0/2, L6 0/0, L7 1/1, L8 0/1. Total 5 of 10. No committed script prints the 5 of 9; posthoc_words.py does not read SPK-1b.",
+   "fix": "Add a dated correction: 5 of 10, and name the files. The point of the sentence does not change."
+  },
+  {
+   "severity": "minor",
+   "claim": "Reading 2 must not be told as a pure effect of reward. It amounts to more distinct words plus neighbour-only sharing, against codes drawn with neither.",
+   "evidence": "COMPUTED. Gap within equal word counts: +.051 (S13) and +.042 (S11), so about 64% and 61% of the gap goes with word count. The rest goes with neighbour sharing. In favour of the claim: dealt-credit networks have the same sight, and when forced to commit to their favourite word they reach only .317, below random codes (.492) and learned (.635). So sight plus commitment without the word signal does not give the advantage. That check uses key sets 40 and 41 only, and dealt favourites vary with distance.",
+   "fix": "Keep reading 2 as the claim. Say next to it that part of the +.144 goes with neighbour sharing, which smooth sight can supply without reward. Cite the favourite-word result as the best evidence that the word signal is needed."
+  },
+  {
+   "severity": "minor",
+   "claim": "'Distances never trained' is weaker than it sounds: 7 and 10 are interpolation along the trained lines.",
+   "evidence": "COMPUTED. Every held-out cell is 1.0 to 2.0 cells from a trained cell on its own line; the blur is 3 cells. All 8 learned speakers give the trained word there with probability at least .999, and hiding distance changes nothing (.629 v .628). Random codes ignore distance by construction, so they carry over for free. DESIGN.md says this; the protocol result entry and the short claim do not.",
+   "fix": "Write 'at in-between distances 7 and 10 on the same eight lines, 1 to 2 cells from trained places'. Weakest true statement: the learned word does not depend on distance between 4 and 12 on those lines."
+  },
+  {
+   "severity": "minor",
+   "claim": "Reading 4 is one control, not two, and rests on one key set.",
+   "evidence": "COMPUTED. Swap and direction-hidden give nearly the same reach for each learned speaker (for example .148/.148, .134/.134, .113/.113; means .1222 and .1232), because the words do not vary with distance. The sight and shuffled-call tests were run on key set 40 only (32 worlds).",
+   "fix": "State 'one input control, key set 40, 8 of 8 speakers'. Call it a pipeline check, as DESIGN.md does."
+  },
+  {
+   "severity": "minor",
+   "claim": "'Find food' should be limited to reaching the called item. Total intake barely moves.",
+   "evidence": "COMPUTED. Reach counts only hungry, unled bouts in the second half of a life. Food paid in per world on S13: learned 34.02, random 33.85, one-to-one 33.84, uniform 33.30. Learned against random is p .009 on S13 and .06 on S11. The measure hardly responds to code quality, so this limits the wording and is not evidence against the result. Mean life on S13 does follow code quality: uniform 2280, dealt 2372, random 2607, learned 2748, one-to-one 2878.",
+   "fix": "Say 'reach the called food', not 'eat more' or 'find more food'."
+  },
+  {
+   "severity": "minor",
+   "claim": "Several p values are Monte Carlo or floor values.",
+   "evidence": "COMPUTED with an exact tie-aware rank-sum. Reading 2: .0000322 (scorer .00004). S11 against random: .0000099 (scorer printed 0.00000). Reading 3 against random: .0000313. Reading 1 is 1/12870 = .000078, the smallest value possible with 8 v 8.",
+   "fix": "Quote the exact values, never 0.00000, and note that reading 1 is at its floor."
+  },
+  {
+   "severity": "minor",
+   "claim": "'Trained only on drive reduction' leaves out two parts of the trainer.",
+   "evidence": "READ in spk2.py and net.py. The reward is .5 x bout drive reduction (r = 20 x drive change), but the update also has an entropy bonus of .03, and credit is centred per exact place and adjusted for starting energy and bout number. COMPUTED: the scored table equals the network applied to the 49 receptors to 1e-15 for all 16 speakers, so nothing but sight enters the call.",
+   "fix": "Add 'with an entropy bonus and a baseline that knows the place'. No leak was found."
+  }
+ ],
+ "replayed": [
+  "COMPUTED, integrity: no change to DESIGN.md, score2.py, spk2.py, net.py, spk2_main.py, build2.py, surr2.py or modal_spk2.py from 03361b5 to HEAD. Trainer sha256 afb482ce and both listener hashes match. My sha256 of all 16 npz files matches both scorings. All 18 provenance files carry SHA 9651162. Each run has one container start, 600 updates, and a log equal to its stored history.",
+  "COMPUTED, order: predictions #279 to #283 are stamped before launch. The first four runs ended at .529, .704, .618 and .610 (bar .30) before the second wave started. The guard log shows 32.62 before and 35.94 after, as the entry says.",
+  "COMPUTED, key sets 40 to 45: the only other files using them are in the pre-launch review's box, which my reading of harness.py shows used a toy listener.",
+  "COMPUTED, headline numbers with my own code: every mean, range, p95 count and .9-bar count in the entry reproduces. The learned-over-random gap holds in each key set 40 to 43 on both youngs, in 44 and 45 separately, at 7 and at 10 separately, on hits per world and on mean per-world rate (largest p .0007).",
+  "COMPUTED, shared worlds and finite samples: the rank-sum is valid given these worlds, since all tables share them. Bootstrap of worlds, seeds and codes together (10,000 draws): gap S13 +.144, 95% interval .097 to .191; S11 +.114, .082 to .145; no draw at or below zero. Worlds alone: .136 to .152 and .104 to .124.",
+  "REPLAYED on the laptop, prediction written first: all 8 learned speakers against 20 fresh random codes (rand:60 to rand:79), new key set 90, 32 worlds, S13. Learned .642, fresh codes .510, gap +.133, exact p .0028, joint 95% interval .056 to .212. Uniform .167, one one-to-one code .759.",
+  "COMPUTED, post hoc claim: 15 of 15, 25 of 50 and 65 of 220 reproduce, and line indices i and i+1 (including 7 and 0) are 45 degrees apart.",
+  "COMPUTED, reward against smooth sight, on a simulated listener that has no direction geometry: with the real blurred sight 63 of 67 sharing pairs are neighbours (150 seeds); with sight that makes all lines equally different, 24 of 75 (250 seeds; chance 2 in 7).",
+  "Files: /Users/overlord/throng-backup/scratch/review_spk2_result/ (notes.md, a.py, b.py, c.py, e.py, surr_adj.py, their .txt outputs, replay90.json). Nothing in the repo was changed."
+ ],
+ "not_checked": [
+  "No world bootstrap for reading 3: hits by distance are not stored per world. I report key sets 44 and 45 separately instead.",
+  "No speaker was retrained, and nothing was run or looked up on Modal. Container behaviour and cost are read from the logs.",
+  "S11 was not replayed on the laptop, and neither were the dealt-credit speakers, the sight controls or the distances 7 and 10.",
+  "The dealt-credit null (zero mean gradient, same credit sizes) and the scrambled-label test: I read the code and the earlier review's replay, but did not rerun them.",
+  "Whether the frozen youngs' own training used world keys that overlap the scoring keys.",
+  "Whether reward also contributes to neighbour sharing with the real young. My check shows only that smooth sight is enough in a simulated listener, which also ends with more words (7.5) than the real speakers (6.1).",
+  "Generality beyond one training young (S13), food off the eight lines, clutter, or distances outside 4 to 12."
+ ],
+ "posthoc_assessment": "It may be stated, labelled post hoc, as an association and not a cause. The counts reproduce: 15 of 15 sharing pairs are neighbours in learned speakers, 25 of 50 in dealt, 65 of 220 in random codes. Pairs within a speaker are not independent, so I permuted directions within each speaker: learned p .00005, dealt p .0005 (25 observed, 14.3 expected). The dealt networks, which got no word signal, therefore also lean towards neighbours. Word count accounts for about 64% of the gap on S13 and 61% on S11, by regression and by comparing equal word counts. With both factors the remainder is +.009 (95% interval -.004 to .021) on S13 and +.003 (-.010 to .015) on S11. Say 'no detectable remainder', not 'no remainder': only 3 of the 60 random codes have all their sharing between neighbours, so the fit has thin support there. On cause, smooth sight is sufficient: in a simulated listener with no direction geometry the real sight gives 63 of 67 neighbouring pairs, against 24 of 75 when all lines look equally different. This does not show that reward plays no part with the real young. Suggested sentence: 'Post hoc, the lead over random codes goes with more distinct words (about three fifths) and with sharing words only between neighbouring directions; smooth sight alone can produce the second, and any contribution of reward to it is not separated.' Correct the SPK-1b comparison to 5 of 10."
+}

@@ -1,0 +1,2 @@
+shuf gain 0.47 null 0: adjacent 24 of 75 = 0.32 (chance .286); words [0, 0, 0, 0, 0, 0, 0, 75, 175] mean 7.70; reach 0.814
+eye gain 0.47 null 0: adjacent 63 of 67 = 0.94 (chance .286); words [0, 0, 0, 0, 0, 0, 1, 65, 84] mean 7.55; reach 0.790

@@ -1,0 +1,5 @@
+eye gain 0.47 null 0: adjacent 18 of 19 = 0.95 (chance .286); words [0, 0, 0, 0, 0, 0, 1, 17, 22] mean 7.53; reach 0.786
+eye gain 0.3 null 0: adjacent 14 of 16 = 0.88 (chance .286); words [0, 0, 0, 0, 0, 0, 0, 16, 24] mean 7.60; reach 0.790
+shuf gain 0.47 null 0: adjacent 9 of 15 = 0.60 (chance .286); words [0, 0, 0, 0, 0, 0, 0, 15, 25] mean 7.62; reach 0.803
+shuf gain 0.3 null 0: adjacent 5 of 15 = 0.33 (chance .286); words [0, 0, 0, 0, 0, 0, 0, 15, 25] mean 7.62; reach 0.802
+eye gain 0.47 null 1: adjacent 171 of 423 = 0.40 (chance .286); words [0, 3, 7, 13, 13, 4, 0, 0, 0] mean 3.20; reach 0.130

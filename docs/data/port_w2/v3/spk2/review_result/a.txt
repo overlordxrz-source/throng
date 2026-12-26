@@ -1,0 +1,18 @@
+sec==line True angles [   0.   45.   90.  135.  180. -135.  -90.  -45.]
+held-out cell to nearest trained cell on its line [[np.float64(1.0), np.float64(2.0)], [np.float64(1.41), np.float64(1.41)], [np.float64(1.0), np.float64(2.0)], [np.float64(1.41), np.float64(1.41)], [np.float64(1.0), np.float64(2.0)], [np.float64(1.41), np.float64(1.41)], [np.float64(1.0), np.float64(2.0)], [np.float64(1.41), np.float64(1.41)]]
+S13L20 sha True u 600 600 hist=log True dP 7.8e-16 top/line [5, 2, 4, 4, 6, 6, 3, 3] min P(word) trained 0.999 held 1.000
+S13L21 sha True u 600 600 hist=log True dP 4.4e-16 top/line [4, 5, 1, 2, 0, 0, 6, 7] min P(word) trained 1.000 held 1.000
+S13L22 sha True u 600 600 hist=log True dP 4.4e-16 top/line [1, 2, 3, 7, 6, 0, 0, 1] min P(word) trained 0.996 held 1.000
+S13L23 sha True u 600 600 hist=log True dP 6.7e-16 top/line [1, 4, 3, 3, 0, 6, 6, 2] min P(word) trained 0.999 held 1.000
+S13L24 sha True u 600 600 hist=log True dP 4.4e-16 top/line [0, 7, 6, 5, 2, 2, 4, 4] min P(word) trained 0.986 held 0.999
+S13L25 sha True u 600 600 hist=log True dP 6.7e-16 top/line [2, 0, 0, 5, 7, 1, 3, 3] min P(word) trained 0.998 held 1.000
+S13L26 sha True u 600 600 hist=log True dP 8.9e-16 top/line [3, 3, 5, 6, 2, 0, 7, 1] min P(word) trained 0.997 held 1.000
+S13L27 sha True u 600 600 hist=log True dP 4.4e-16 top/line [6, 3, 5, 2, 4, 4, 0, 0] min P(word) trained 0.999 held 1.000
+S13N30 sha True u 600 600 hist=log True dP 3.3e-16 top/line mixed min P(word) trained 0.002 held 0.007
+S13N31 sha True u 600 600 hist=log True dP 2.2e-16 top/line mixed min P(word) trained 0.003 held 0.006
+S13N32 sha True u 600 600 hist=log True dP 2.2e-16 top/line mixed min P(word) trained 0.004 held 0.006
+S13N33 sha True u 600 600 hist=log True dP 2.2e-16 top/line mixed min P(word) trained 0.057 held 0.130
+S13N34 sha True u 600 600 hist=log True dP 2.2e-16 top/line mixed min P(word) trained 0.002 held 0.009
+S13N35 sha True u 600 600 hist=log True dP 2.2e-16 top/line mixed min P(word) trained 0.025 held 0.056
+S13N36 sha True u 600 600 hist=log True dP 2.8e-16 top/line mixed min P(word) trained 0.027 held 0.046
+S13N37 sha True u 600 600 hist=log True dP 4.4e-16 top/line mixed min P(word) trained 0.014 held 0.034

@@ -1,0 +1,44 @@
+s13 pooled    learned 0.636 [0.543 0.722] dealt 0.194 rand 0.492 gap +0.144 unif 0.128 perm 0.787 p95 0.661 >p95 2 >=.9bar 2 | p1 0.000078 p2 0.0000322 AUC 0.898
+s13 k40       learned 0.628 [0.524 0.712] dealt 0.187 rand 0.490 gap +0.139 unif 0.128 perm 0.795 p95 0.650 >p95 2 >=.9bar 0 | p1 0.000078 p2 0.0000898 AUC 0.879
+s13 k41       learned 0.641 [0.540 0.769] dealt 0.199 rand 0.493 gap +0.148 unif 0.127 perm 0.785 p95 0.653 >p95 3 >=.9bar 1 | p1 0.000078 p2 0.0000807 AUC 0.881
+s13 k42       learned 0.649 [0.566 0.735] dealt 0.195 rand 0.490 gap +0.159 unif 0.134 perm 0.788 p95 0.668 >p95 3 >=.9bar 2 | p1 0.000078 p2 0.0000074 AUC 0.921
+s13 k43       learned 0.627 [0.544 0.723] dealt 0.196 rand 0.493 gap +0.134 unif 0.124 perm 0.774 p95 0.641 >p95 3 >=.9bar 1 | p1 0.000078 p2 0.0001229 AUC 0.873
+s13 hits/world learned 13.583 [9.633 17.719] dealt 2.047 rand 8.641 gap +4.942 unif 1.258 perm 22.458 p95 14.342 >p95 2 >=.9bar 0 | p1 0.000078 p2 0.0000460 AUC 0.892
+s13 mean world rate learned 0.612 [0.512 0.687] dealt 0.187 rand 0.473 gap +0.139 unif 0.104 perm 0.763 p95 0.641 >p95 2 >=.9bar 1 | p1 0.000078 p2 0.0000460 AUC 0.892
+s13 food/world learned 34.024 [33.856 34.295] dealt 33.391 rand 33.850 gap +0.173 unif 33.296 perm 33.835 p95 34.144 >p95 2 >=.9bar 8 | p1 0.000078 p2 0.0088094 AUC 0.756
+  mean n per table learned 2718 dealt 1348 rand 2176
+  gap CI95: worlds only [0.136 0.152] worlds+seeds+codes [0.097 0.191] min 0.053 learned-dealt worlds [0.432 0.452]
+  words 4 random 10 0.358 learned []
+  words 5 random 26 0.464 learned [np.float64(0.543)]
+  words 6 random 19 0.573 learned [np.float64(0.617), np.float64(0.606), np.float64(0.634), np.float64(0.606), np.float64(0.643)]
+  words 7 random 4 0.677 learned [np.float64(0.718), np.float64(0.722)]
+  words 8 random 0  learned []
+  word-count-weighted gap: +0.051
+s11 pooled    learned 0.533 [0.479 0.581] dealt 0.179 rand 0.419 gap +0.114 unif 0.111 perm 0.658 p95 0.544 >p95 2 >=.9bar 0 | p1 0.000078 p2 0.0000099 AUC 0.917
+s11 k40       learned 0.526 [0.485 0.577] dealt 0.181 rand 0.414 gap +0.112 unif 0.133 perm 0.639 p95 0.543 >p95 2 >=.9bar 1 | p1 0.000078 p2 0.0000251 AUC 0.902
+s11 k41       learned 0.541 [0.489 0.586] dealt 0.178 rand 0.424 gap +0.117 unif 0.084 perm 0.649 p95 0.548 >p95 3 >=.9bar 1 | p1 0.000078 p2 0.0000099 AUC 0.917
+s11 k42       learned 0.536 [0.447 0.589] dealt 0.177 rand 0.417 gap +0.119 unif 0.096 perm 0.679 p95 0.536 >p95 4 >=.9bar 0 | p1 0.000078 p2 0.0000517 AUC 0.890
+s11 k43       learned 0.525 [0.437 0.605] dealt 0.184 rand 0.420 gap +0.105 unif 0.133 perm 0.670 p95 0.541 >p95 2 >=.9bar 1 | p1 0.000078 p2 0.0001229 AUC 0.873
+s11 hits/world learned 8.920 [7.391 10.008] dealt 1.793 rand 6.004 gap +2.915 unif 0.938 perm 13.721 p95 9.540 >p95 3 >=.9bar 0 | p1 0.000078 p2 0.0000201 AUC 0.904
+s11 mean world rate learned 0.525 [0.468 0.576] dealt 0.174 rand 0.407 gap +0.119 unif 0.102 perm 0.644 p95 0.511 >p95 5 >=.9bar 0 | p1 0.000078 p2 0.0000021 AUC 0.938
+s11 food/world learned 29.291 [28.968 29.701] dealt 28.812 rand 29.130 gap +0.162 unif 28.649 perm 29.348 p95 29.451 >p95 3 >=.9bar 8 | p1 0.000155 p2 0.0611765 AUC 0.671
+  mean n per table learned 2139 dealt 1276 rand 1791
+  gap CI95: worlds only [0.104 0.124] worlds+seeds+codes [0.082 0.145] min 0.053 learned-dealt worlds [0.341 0.366]
+  words 4 random 10 0.32 learned []
+  words 5 random 26 0.395 learned [np.float64(0.479)]
+  words 6 random 19 0.481 learned [np.float64(0.528), np.float64(0.527), np.float64(0.53), np.float64(0.537), np.float64(0.513)]
+  words 7 random 4 0.565 learned [np.float64(0.581), np.float64(0.57)]
+  words 8 random 0  learned []
+  word-count-weighted gap: +0.042
+new d 7+10  learned 0.633 [0.509 0.739] dealt 0.163 rand 0.487 gap +0.146 unif 0.155 perm 0.788 p95 0.617 >p95 5 >=.9bar 1 | p1 0.000078 p2 0.0000313 AUC 0.898
+new d held44 learned 0.646 [0.532 0.720] dealt 0.180 rand 0.488 gap +0.158 unif 0.170 perm 0.792 p95 0.654 >p95 5 >=.9bar 1 | p1 0.000078 p2 0.0000459 AUC 0.892
+new d held45 learned 0.617 [0.486 0.767] dealt 0.147 rand 0.483 gap +0.133 unif 0.140 perm 0.782 p95 0.667 >p95 2 >=.9bar 2 | p1 0.000078 p2 0.0002638 AUC 0.856
+new d=7 learned 0.624 [0.505 0.771] dealt 0.149 rand 0.493 gap +0.131 unif 0.161 perm 0.810 p95 0.643 >p95 3 >=.9bar 1 | p1 0.000078 p2 0.0006853 AUC 0.831
+new d=10 learned 0.642 [0.513 0.757] dealt 0.177 rand 0.480 gap +0.162 unif 0.146 perm 0.768 p95 0.636 >p95 4 >=.9bar 2 | p1 0.000078 p2 0.0000214 AUC 0.904
+n at 7,10 pooled per learned table [216, 322, 223, 208, 251, 291, 287, 302]
+swap 0.1222 8 ties 0
+nodir 0.1232 8 ties 0
+nodist 0.6288 1 ties 5
+swap vs nodir nd [(0.148, 0.148), (0.134, 0.134), (0.115, 0.126), (0.113, 0.113), (0.094, 0.096), (0.127, 0.127), (0.132, 0.126), (0.114, 0.115)]
+true k40 0.6284792220361642
+top learned 0.635 dealt 0.317 shuffled 0.115 0.122
